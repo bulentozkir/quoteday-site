@@ -5,6 +5,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import urljoin
+from xml.etree.ElementTree import parse
 
 from build import ROOT, build
 
@@ -80,6 +81,24 @@ class SiteTests(unittest.TestCase):
                     links = [a["href"] for a in page.tags["a"] if a.get("class") == "store-link"]
                     self.assertEqual(links, [listing])
 
+    def test_sitemap_and_search_links_cover_the_same_locale_routes(self):
+        public = "https://bulentozkir.github.io/quoteday-site/"
+        canonical_urls = []
+        for route in ROUTES:
+            alternate_urls = {locale: public + url(locale, route).removeprefix(BASE) for locale in self.locales}
+            canonical_urls.extend(alternate_urls.values())
+            for locale, canonical in alternate_urls.items():
+                with self.subTest(locale=locale, route=route):
+                    page = Page(self.output / canonical.removeprefix(public) / "index.html")
+                    links = page.tags["link"]
+                    self.assertEqual([link["href"] for link in links if link["rel"] == "canonical"], [canonical])
+                    alternates = [(link["hreflang"], link["href"]) for link in links if link["rel"] == "alternate"]
+                    self.assertCountEqual(alternates, [*alternate_urls.items(), ("x-default", alternate_urls["en"])])
+
+        sitemap = parse(self.output / "sitemap.xml")
+        paths = sitemap.findall("s:url/s:loc", {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"})
+        self.assertCountEqual([path.text for path in paths], canonical_urls)
+
     def test_every_homepage_has_all_preview_choices_and_local_assets(self):
         choices = {"light", "dark", "contrast-light", "contrast-dark"}
         for locale in self.locales:
@@ -101,9 +120,17 @@ class SiteTests(unittest.TestCase):
                     urljoin(current, image["src"]),
                     BASE + f'wallpapers/{themes[0]["value"]}/dark.webp',
                 )
-                script, = page.tags["script"]
+                candidates = [candidate.strip().split() for candidate in image["srcset"].split(",")]
+                initial = BASE + f'wallpapers/{themes[0]["value"]}/dark'
+                self.assertCountEqual(
+                    [(urljoin(current, src), width) for src, width in candidates],
+                    [(initial + "-768.webp", "768w"), (initial + ".webp", "1280w")],
+                )
+                script, = (script for script in page.tags["script"] if "src" in script)
                 self.assertEqual(urljoin(current, script["src"]), BASE + "preview.js")
                 for theme in themes:
                     for mode in choices:
-                        image = self.output / "wallpapers" / theme["value"] / f"{mode}.webp"
-                        self.assertGreater(image.stat().st_size, 0)
+                        folder = self.output / "wallpapers" / theme["value"]
+                        small = (folder / f"{mode}-768.webp").stat().st_size
+                        full = (folder / f"{mode}.webp").stat().st_size
+                        self.assertTrue(0 < small < full, f'{theme["value"]}/{mode}: {small} vs {full} bytes')

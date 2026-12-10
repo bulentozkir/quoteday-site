@@ -17,8 +17,10 @@ The homepage previews all ten styles from the 0.0.2 Windows release in light,
 dark, and both high-contrast modes. Previews show English wallpapers with
 localized captions. High contrast hides the portraits, as it does in the app.
 The five public-domain quotes and portraits are credited below the preview.
+Each 1280 px WebP has a 768 px `-768.webp` variant for smaller displays.
 The preview switcher runs locally. The site uses no external fonts or analytics.
 
 ## Publish
 
 GitHub Pages uses **GitHub Actions** as its source. The workflow builds and publishes the site on pushes to `main`.
+It generates canonical URLs, language alternates, and the [XML sitemap](https://bulentozkir.github.io/quoteday-site/sitemap.xml).

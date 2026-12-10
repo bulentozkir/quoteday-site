@@ -3,6 +3,7 @@ import posixpath
 from html import escape
 from pathlib import Path
 from shutil import copyfile, copytree
+from xml.etree.ElementTree import Element, ElementTree, SubElement
 
 
 ROOT = Path(__file__).resolve().parent
@@ -10,6 +11,8 @@ PAGES = {"home": 3, "copyright": 2, "privacy": 4, "support": 3, "license": 3}
 RTL = {"ar", "fa", "he", "ur"}
 APP = "QuoteWall"
 APP_TITLE = "QuoteWall - Daily Quote Wallpaper"
+SITE_URL = "https://bulentozkir.github.io/quoteday-site/"
+SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 APPEARANCES = ("light", "dark", "contrast-light", "contrast-dark")
 STORE_URL = "https://apps.microsoft.com/detail/9N9WD1ZC5W95?ocid=pdpshare&hl=en-US&gl=IN"
 ISSUES = "https://github.com/bulentozkir/quoteday-site/issues/new"
@@ -31,6 +34,11 @@ def page_link(start, locale, page):
     return posixpath.relpath(directory(locale, page), start) + "/"
 
 
+def page_url(locale, page):
+    route = directory(locale, page)
+    return SITE_URL if route == "." else f"{SITE_URL}{route}/"
+
+
 def direction(locale):
     return "rtl" if locale in RTL else "ltr"
 
@@ -43,6 +51,7 @@ def wallpaper_preview(current, previews, labels, texts):
     initial_quote = themes[initial][1]
     assets = posixpath.relpath("wallpapers", current)
     script = posixpath.relpath("preview.js", current)
+    wallpaper = f"{assets}/{initial}/dark"
 
     theme_options = "\n          ".join(
         f'<option value="{style}" data-quote="{quote}">{escape(label)}</option>'
@@ -89,7 +98,10 @@ def wallpaper_preview(current, previews, labels, texts):
         </label>
       </div>
       <figure class="wallpaper">
-        <img id="wallpaper-image" src="{assets}/{initial}/dark.webp" width="1280" height="720" alt="">
+        <img id="wallpaper-image" src="{wallpaper}.webp"
+          srcset="{wallpaper}-768.webp 768w, {wallpaper}.webp 1280w"
+          sizes="(min-width: 48rem) 46rem, calc(100vw - 2rem)"
+          width="1280" height="720" alt="">
         <figcaption aria-live="polite">{"".join(captions)}</figcaption>
       </figure>
       <div class="examples" hidden>{"".join(examples)}</div>
@@ -116,7 +128,28 @@ def page_body(text, page, preview, version):
     return "\n    ".join(paragraphs)
 
 
-def render(locales, locale, page, preview, version):
+def home_search_metadata(canonical, locale, description, previews):
+    theme = next(iter(previews["themes"]))
+    image = f"{SITE_URL}wallpapers/{theme}/dark.webp"
+    software = json.dumps({
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": APP_TITLE,
+        "description": description,
+        "url": canonical,
+        "image": image,
+        "inLanguage": locale,
+        "operatingSystem": "Windows 10, Windows 11",
+        "applicationCategory": "UtilitiesApplication",
+        "softwareVersion": previews["version"],
+    }, ensure_ascii=False).replace("<", "\\u003c")
+    return f"""
+  <meta property="og:image" content="{image}">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{software}</script>"""
+
+
+def render(locales, locale, page, preview, previews):
     copy = locales[locale]
     heading, *body = copy[page]
     current = directory(locale, page)
@@ -137,33 +170,46 @@ def render(locales, locale, page, preview, version):
         )
     language_menu = "\n          ".join(languages)
     footer = "\n        ".join(links)
-    title = APP_TITLE if page == "home" and locale == "en" else f"{heading} · {APP}"
+    title = f'{APP} - {copy["home_title"]}' if page == "home" else f"{heading} · {APP}"
+    description = body[1 if page == "support" else 0].replace("{app}", APP)
+    canonical = page_url(locale, page)
+    alternates = "\n  ".join(
+        f'<link rel="alternate" hreflang="{code}" href="{page_url(code, page)}">'
+        for code in locales
+    )
+    home_metadata = home_search_metadata(canonical, locale, description, previews) if page == "home" else ""
 
     return f"""<!doctype html>
 <html lang="{locale}" dir="{direction(locale)}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="{escape(copy["home"][1])}">
+  <meta name="description" content="{escape(description)}">
   <title>{escape(title)}</title>
+  <link rel="canonical" href="{canonical}">
+  {alternates}
+  <link rel="alternate" hreflang="x-default" href="{page_url("en", page)}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{APP}">
+  <meta property="og:url" content="{canonical}">
+  <meta property="og:title" content="{escape(title)}">
+  <meta property="og:description" content="{escape(description)}">{home_metadata}
   <link rel="stylesheet" href="{posixpath.relpath("style.css", current)}">
 </head>
 <body>
   <header class="wrap site-header">
     <a class="brand" href="{page_link(current, locale, "home")}" dir="ltr">{APP}</a>
-    <div class="header-actions">
-      <a class="store-link" href="{escape(STORE_URL)}">{escape(copy["store"])}</a>
-      <details class="language">
-        <summary>{escape(copy["language"])}: <bdi>{escape(copy["name"])}</bdi></summary>
-        <ul>
+    <details class="language">
+      <summary>{escape(copy["language"])}: <bdi>{escape(copy["name"])}</bdi></summary>
+      <ul>
           {language_menu}
-        </ul>
-      </details>
-    </div>
+      </ul>
+    </details>
+    <a class="store-link" href="{escape(STORE_URL)}">{escape(copy["store"])}</a>
   </header>
   <main class="wrap page-{page}">
     <h1>{escape(heading)}</h1>
-    {page_body(body, page, preview, version)}
+    {page_body(body, page, preview, previews["version"])}
   </main>
   <footer class="wrap site-footer">
     <nav>
@@ -177,13 +223,21 @@ def render(locales, locale, page, preview, version):
 """
 
 
+def write_sitemap(output, locales):
+    sitemap = Element("urlset", {"xmlns": SITEMAP_NS})
+    for code in locales:
+        for page in PAGES:
+            SubElement(SubElement(sitemap, "url"), "loc").text = page_url(code, page)
+    ElementTree(sitemap).write(output / "sitemap.xml", encoding="utf-8", xml_declaration=True)
+
+
 def build(output):
     locales = json.loads((ROOT / "locales.json").read_text(encoding="utf-8"))
     previews = json.loads((ROOT / "previews.json").read_text(encoding="utf-8"))
     preview_labels = json.loads((ROOT / "preview-labels.json").read_text(encoding="utf-8"))
     preview_quotes = json.loads((ROOT / "preview-quotes.json").read_text(encoding="utf-8"))
     for code, copy in locales.items():
-        for field in ("name", "language", "store"):
+        for field in ("name", "language", "store", "home_title"):
             if not isinstance(copy.get(field), str) or not copy[field].strip():
                 raise ValueError(f"{code}: {field} must be non-empty text")
         for page, length in PAGES.items():
@@ -199,7 +253,8 @@ def build(output):
             target = output / current / "index.html"
             target.parent.mkdir(parents=True, exist_ok=True)
             preview = wallpaper_preview(current, previews, preview_labels[code], preview_quotes[code]) if page == "home" else ""
-            target.write_text(render(locales, code, page, preview, previews["version"]), encoding="utf-8")
+            target.write_text(render(locales, code, page, preview, previews), encoding="utf-8")
+    write_sitemap(output, locales)
     for asset in ("style.css", "preview.js"):
         copyfile(ROOT / asset, output / asset)
     copytree(ROOT / "wallpapers", output / "wallpapers", dirs_exist_ok=True)

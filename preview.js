@@ -7,7 +7,9 @@ const samples = preview.querySelectorAll("[data-sample]");
 
 function updatePreview() {
   const quote = theme.selectedOptions[0].dataset.quote;
-  image.src = `${preview.dataset.wallpapers}/${theme.value}/${appearance.value}.webp`;
+  const wallpaper = `${preview.dataset.wallpapers}/${theme.value}/${appearance.value}`;
+  image.srcset = `${wallpaper}-768.webp 768w, ${wallpaper}.webp 1280w`;
+  image.src = `${wallpaper}.webp`;
   for (const caption of captions) {
     caption.hidden = caption.dataset.caption !== quote;
   }
