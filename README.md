@@ -1,6 +1,6 @@
 # QuoteWall - Daily Quote Wallpaper
 
-Static GitHub Pages site for QuoteWall, a daily quote wallpaper app for Windows.
+[QuoteWall](https://bulentozkir.github.io/quoteday-site/) is a daily quote wallpaper app for Windows.
 The homepage, copyright, privacy, support, and license pages are available in the app's 40 languages.
 Every page links to the Microsoft Store listing in its header.
 
@@ -23,4 +23,6 @@ The preview switcher runs locally. The site uses no external fonts or analytics.
 ## Publish
 
 GitHub Pages uses **GitHub Actions** as its source. The workflow builds and publishes the site on pushes to `main`.
-It generates canonical URLs, language alternates, and the [XML sitemap](https://bulentozkir.github.io/quoteday-site/sitemap.xml).
+The build generates canonical URLs, language alternates, and a [sitemap](https://bulentozkir.github.io/quoteday-site/sitemap.xml)
+for the pages and wallpaper previews. In Google Search Console, verify the site’s URL-prefix
+property and submit `sitemap.xml`.

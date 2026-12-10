@@ -95,12 +95,28 @@ class SiteTests(unittest.TestCase):
                     alternates = [(link["hreflang"], link["href"]) for link in links if link["rel"] == "alternate"]
                     self.assertCountEqual(alternates, [*alternate_urls.items(), ("x-default", alternate_urls["en"])])
 
+        namespaces = {
+            "s": "http://www.sitemaps.org/schemas/sitemap/0.9",
+            "i": "http://www.google.com/schemas/sitemap-image/1.1",
+        }
         sitemap = parse(self.output / "sitemap.xml")
-        paths = sitemap.findall("s:url/s:loc", {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"})
+        paths = sitemap.findall("s:url/s:loc", namespaces)
         self.assertCountEqual([path.text for path in paths], canonical_urls)
+
+        image_pages = sitemap.findall("s:url[i:image]", namespaces)
+        self.assertEqual([page.findtext("s:loc", namespaces=namespaces) for page in image_pages], [public])
+        images = sitemap.findall("s:url/i:image/i:loc", namespaces)
+        originals = [
+            public + path.relative_to(self.output).as_posix()
+            for path in (self.output / "wallpapers").glob("*/*.webp")
+            if not path.stem.endswith("-768")
+        ]
+        self.assertEqual(len(originals), 40)
+        self.assertCountEqual([image.text for image in images], originals)
 
     def test_every_homepage_has_all_preview_choices_and_local_assets(self):
         choices = {"light", "dark", "contrast-light", "contrast-dark"}
+        labels = json.loads((ROOT / "preview-labels.json").read_text(encoding="utf-8"))
         for locale in self.locales:
             with self.subTest(locale=locale):
                 current = url(locale, "")
@@ -116,6 +132,7 @@ class SiteTests(unittest.TestCase):
                 self.assertEqual(sum("hidden" not in div for div in captions), 1)
 
                 image, = page.tags["img"]
+                self.assertEqual(image["alt"], f"{labels[locale][0]}: Editorial Serif ({labels[locale][4]})")
                 self.assertEqual(
                     urljoin(current, image["src"]),
                     BASE + f'wallpapers/{themes[0]["value"]}/dark.webp',
