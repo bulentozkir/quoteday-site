@@ -6,7 +6,7 @@ from shutil import copyfile, copytree
 
 
 ROOT = Path(__file__).resolve().parent
-PAGES = {"home": 2, "copyright": 2, "privacy": 4, "support": 3, "license": 3}
+PAGES = {"home": 3, "copyright": 2, "privacy": 4, "support": 3, "license": 3}
 RTL = {"ar", "fa", "he", "ur"}
 APP = "QuoteWall"
 APP_TITLE = "QuoteWall - Daily Quote Wallpaper"
@@ -73,8 +73,7 @@ def wallpaper_preview(current, previews, labels, texts):
             f' · <a href="{escape(info["portrait"])}">{escape(info["artist"])}</a></li>'
         )
 
-    return f"""<p class="release"><bdi>{APP} {escape(previews["version"])} · Microsoft Store</bdi></p>
-    <section class="preview" aria-labelledby="preview-title" data-wallpapers="{assets}">
+    return f"""<section class="preview" aria-labelledby="preview-title" data-wallpapers="{assets}">
       <h2 id="preview-title">{heading}</h2>
       <div class="preview-controls" hidden>
         <label>{theme_label}
@@ -101,10 +100,12 @@ def wallpaper_preview(current, previews, labels, texts):
     <script src="{script}" defer></script>"""
 
 
-def page_body(text, page, preview):
+def page_body(text, page, preview, version):
     if page == "home":
-        (intro,) = text
-        return f'<p class="intro">{escape(intro)}</p>\n    {preview}'
+        intro, changes = map(escape, text)
+        return f"""<p class="intro">{intro}</p>
+    <p class="release"><bdi>{APP} {escape(version)}</bdi>: {changes}</p>
+    {preview}"""
     if page == "support":
         label, instructions = map(escape, text)
         return f'<p>{instructions}</p>\n    <p><a href="{ISSUES}">{label}</a></p>'
@@ -114,7 +115,7 @@ def page_body(text, page, preview):
     return "\n    ".join(paragraphs)
 
 
-def render(locales, locale, page, preview):
+def render(locales, locale, page, preview, version):
     copy = locales[locale]
     heading, *body = copy[page]
     current = directory(locale, page)
@@ -158,7 +159,7 @@ def render(locales, locale, page, preview):
   </header>
   <main class="wrap page-{page}">
     <h1>{escape(heading)}</h1>
-    {page_body(body, page, preview)}
+    {page_body(body, page, preview, version)}
   </main>
   <footer class="wrap site-footer">
     <nav>
@@ -194,7 +195,7 @@ def build(output):
             target = output / current / "index.html"
             target.parent.mkdir(parents=True, exist_ok=True)
             preview = wallpaper_preview(current, previews, preview_labels[code], preview_quotes[code]) if page == "home" else ""
-            target.write_text(render(locales, code, page, preview), encoding="utf-8")
+            target.write_text(render(locales, code, page, preview, previews["version"]), encoding="utf-8")
     for asset in ("style.css", "preview.js"):
         copyfile(ROOT / asset, output / asset)
     copytree(ROOT / "wallpapers", output / "wallpapers", dirs_exist_ok=True)

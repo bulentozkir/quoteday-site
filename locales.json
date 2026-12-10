@@ -2,12 +2,12 @@
   "en": {
     "name": "English",
     "language": "Language",
-    "home": ["A quote a day.", "Daily quote wallpapers for Windows 10 and 11, in 40 languages."],
+    "home": ["A quote a day.", "Daily quote wallpapers for Windows 10 and 11, in 40 languages.", "Layout editor, optional author bios, and tabbed settings."],
     "copyright": ["Copyright", "All rights reserved for original app and site content. Third-party content is excluded."],
     "privacy": [
       "Privacy",
       "Settings, favorites, and custom quotes stay on your device. Quote wallpapers work offline.",
-      "If you enable author portraits, {app} fetches them from Wikipedia and {wikimedia}. They receive your IP address.",
+      "When author portraits or short bios are turned on, {app} requests that content from Wikipedia and {wikimedia}. These services receive your IP address.",
       "This site uses no analytics or tracking cookies. {github} hosts it and may log your IP address."
     ],
     "support": ["Support", "Report an issue on GitHub", "Include your Windows version, app version, and what happened. Issues are public, so leave out personal information."],
@@ -16,12 +16,12 @@
   "zh-Hans": {
     "name": "简体中文",
     "language": "语言",
-    "home": ["每日一语。", "适用于 Windows 10 和 11 的每日语录壁纸，支持 40 种语言。"],
+    "home": ["每日一语。", "适用于 Windows 10 和 11 的每日语录壁纸，支持 40 种语言。", "新增布局编辑器、可选作者简介和分页设置。"],
     "copyright": ["版权", "保留应用和本网站原创内容的一切权利。第三方内容不在此列。"],
     "privacy": [
       "隐私",
       "设置、收藏和自定义语录保存在你的设备上。语录壁纸可离线使用。",
-      "启用作者肖像后，{app} 会从维基百科和 {wikimedia} 获取图片。这些服务会收到你的 IP 地址。",
+      "启用作者肖像或简介时，{app} 会从维基百科和 {wikimedia} 获取相关内容。这些服务会收到你的 IP 地址。",
       "本网站不使用数据分析工具或跟踪 Cookie。网站由 {github} 托管，该服务可能会记录你的 IP 地址。"
     ],
     "support": ["支持", "在 GitHub 上报告问题", "请注明 Windows 版本、应用版本和遇到的问题。问题报告是公开的，请勿填写个人信息。"],
@@ -30,12 +30,12 @@
   "zh-Hant": {
     "name": "繁體中文",
     "language": "語言",
-    "home": ["每日一語。", "適用於 Windows 10 和 11 的每日語錄桌布，支援 40 種語言。"],
+    "home": ["每日一語。", "適用於 Windows 10 和 11 的每日語錄桌布，支援 40 種語言。", "新增版面編輯器、可選的作者簡介和分頁設定。"],
     "copyright": ["著作權", "保留應用程式及本網站原創內容的一切權利。第三方內容不在此限。"],
     "privacy": [
       "隱私",
       "設定、收藏及自訂語錄都保存在你的裝置上。語錄桌布可以離線使用。",
-      "啟用作者肖像後，{app} 會向維基百科及 {wikimedia} 取得圖片。這些服務會收到你的 IP 位址。",
+      "啟用作者肖像或簡介時，{app} 會向維基百科及 {wikimedia} 取得相關內容。這些服務會收到你的 IP 位址。",
       "本網站不使用分析工具或追蹤 Cookie。網站由 {github} 託管，該服務可能會記錄你的 IP 位址。"
     ],
     "support": ["支援", "在 GitHub 回報問題", "請附上 Windows 版本、應用程式版本及問題說明。問題回報是公開的，請勿填寫個人資料。"],
@@ -44,12 +44,12 @@
   "hi": {
     "name": "हिन्दी",
     "language": "भाषा",
-    "home": ["हर दिन एक उद्धरण।", "Windows 10 और 11 के लिए 40 भाषाओं में रोज़ नए उद्धरण वाले वॉलपेपर।"],
+    "home": ["हर दिन एक उद्धरण।", "Windows 10 और 11 के लिए 40 भाषाओं में रोज़ नए उद्धरण वाले वॉलपेपर।", "लेआउट बदलें, लेखक का संक्षिप्त परिचय दिखाएँ और टैब में सेटिंग देखें।"],
     "copyright": ["कॉपीराइट", "ऐप और साइट की मूल सामग्री के सभी अधिकार सुरक्षित हैं। तीसरे पक्ष की सामग्री इसमें शामिल नहीं है।"],
     "privacy": [
       "गोपनीयता",
       "सेटिंग, पसंदीदा और आपके जोड़े हुए उद्धरण आपके डिवाइस पर ही रहते हैं। उद्धरण वाले वॉलपेपर ऑफ़लाइन भी काम करते हैं।",
-      "लेखकों की तस्वीरें चालू करने पर {app} उन्हें विकिपीडिया और {wikimedia} से प्राप्त करता है। इन सेवाओं को आपका IP पता मिलता है।",
+      "लेखकों की तस्वीरें या संक्षिप्त परिचय चालू होने पर {app} यह सामग्री विकिपीडिया और {wikimedia} से प्राप्त करता है। इन सेवाओं को आपका IP पता मिलता है।",
       "यह साइट विश्लेषण टूल या ट्रैकिंग कुकी का इस्तेमाल नहीं करती। इसे होस्ट करने वाला {github} आपका IP पता दर्ज कर सकता है।"
     ],
     "support": ["सहायता", "GitHub पर समस्या की रिपोर्ट करें", "Windows का संस्करण, ऐप का संस्करण और समस्या का विवरण दें। रिपोर्ट सार्वजनिक होती हैं, इसलिए निजी जानकारी न दें।"],
@@ -58,12 +58,12 @@
   "es": {
     "name": "Español",
     "language": "Idioma",
-    "home": ["Una cita al día.", "Fondos de pantalla con citas diarias para Windows 10 y 11, en 40 idiomas."],
+    "home": ["Una cita al día.", "Fondos de pantalla con citas diarias para Windows 10 y 11, en 40 idiomas.", "Editor de diseño, biografías opcionales y ajustes por pestañas."],
     "copyright": ["Derechos de autor", "Todos los derechos reservados sobre el contenido original de la aplicación y el sitio. Se excluye el contenido de terceros."],
     "privacy": [
       "Privacidad",
       "Los ajustes, los favoritos y las citas personalizadas se guardan en tu dispositivo. Los fondos con citas funcionan sin conexión.",
-      "Si activas los retratos de autores, {app} los descarga de Wikipedia y {wikimedia}. Estos servicios reciben tu dirección IP.",
+      "Cuando están activados los retratos o las biografías breves, {app} obtiene ese contenido de Wikipedia y {wikimedia}. Estos servicios reciben tu dirección IP.",
       "Este sitio no usa herramientas de análisis ni cookies de seguimiento. {github} lo aloja y puede registrar tu dirección IP."
     ],
     "support": ["Soporte", "Informa de un problema en GitHub", "Indica las versiones de Windows y de la aplicación y describe qué pasó. Los informes son públicos, así que no incluyas datos personales."],
@@ -72,12 +72,12 @@
   "fr": {
     "name": "Français",
     "language": "Langue",
-    "home": ["Une citation par jour.", "Des fonds d’écran avec une citation par jour pour Windows 10 et 11, en 40 langues."],
+    "home": ["Une citation par jour.", "Des fonds d’écran avec une citation par jour pour Windows 10 et 11, en 40 langues.", "Éditeur de mise en page, biographies facultatives et réglages par onglets."],
     "copyright": ["Droits d’auteur", "Tous droits réservés sur le contenu original de l’application et du site. Les contenus de tiers sont exclus."],
     "privacy": [
       "Confidentialité",
       "Les réglages, les favoris et les citations personnalisées restent sur votre appareil. Les fonds d’écran fonctionnent hors ligne.",
-      "Si vous activez les portraits d’auteurs, {app} les récupère sur Wikipédia et {wikimedia}. Ces services reçoivent votre adresse IP.",
+      "Lorsque les portraits ou les courtes biographies sont activés, {app} récupère ces contenus sur Wikipédia et {wikimedia}. Ces services reçoivent votre adresse IP.",
       "Ce site n’utilise ni outil d’analyse ni cookie de suivi. {github} l’héberge et peut enregistrer votre adresse IP."
     ],
     "support": ["Assistance", "Signaler un problème sur GitHub", "Indiquez vos versions de Windows et de l’application et décrivez le problème. Les signalements sont publics : n’y incluez aucune donnée personnelle."],
@@ -86,12 +86,12 @@
   "ar": {
     "name": "العربية",
     "language": "اللغة",
-    "home": ["اقتباس كل يوم.", "خلفيات باقتباسات يومية لنظامي Windows 10 و11، بـ40 لغة."],
+    "home": ["اقتباس كل يوم.", "خلفيات باقتباسات يومية لنظامي Windows 10 و11، بـ40 لغة.", "محرّر للتخطيط، ونبذات اختيارية عن المؤلفين، وإعدادات منظّمة في تبويبات."],
     "copyright": ["حقوق النشر", "جميع الحقوق محفوظة للمحتوى الأصلي في التطبيق والموقع. لا يشمل ذلك محتوى الجهات الأخرى."],
     "privacy": [
       "الخصوصية",
       "تبقى الإعدادات والمفضلة والاقتباسات المخصصة على جهازك. تعمل خلفيات الاقتباسات دون اتصال بالإنترنت.",
-      "إذا فعّلت صور المؤلفين، يجلبها {app} من ويكيبيديا و{wikimedia}. تتلقى هاتان الخدمتان عنوان IP الخاص بك.",
+      "عند تفعيل صور المؤلفين أو النبذات عنهم، يجلب {app} هذا المحتوى من ويكيبيديا و{wikimedia}. تتلقى هاتان الخدمتان عنوان IP الخاص بك.",
       "لا يستخدم هذا الموقع أدوات التحليل أو ملفات تعريف الارتباط للتتبع. يستضيفه {github} وقد يسجّل عنوان IP الخاص بك."
     ],
     "support": ["الدعم", "الإبلاغ عن مشكلة على GitHub", "اذكر إصدار Windows وإصدار التطبيق وصف ما حدث. البلاغات علنية، فلا تذكر معلومات شخصية."],
@@ -100,12 +100,12 @@
   "bn": {
     "name": "বাংলা",
     "language": "ভাষা",
-    "home": ["প্রতিদিন একটি উদ্ধৃতি।", "Windows 10 ও 11-এর জন্য ৪০টি ভাষায় প্রতিদিনের উদ্ধৃতি-সহ ওয়ালপেপার।"],
+    "home": ["প্রতিদিন একটি উদ্ধৃতি।", "Windows 10 ও 11-এর জন্য ৪০টি ভাষায় প্রতিদিনের উদ্ধৃতি-সহ ওয়ালপেপার।", "বিন্যাস বদলানোর সুবিধা, ঐচ্ছিক লেখক পরিচিতি ও ট্যাবে সাজানো সেটিংস।"],
     "copyright": ["কপিরাইট", "অ্যাপ ও সাইটের নিজস্ব বিষয়বস্তুর সব অধিকার সংরক্ষিত। তৃতীয় পক্ষের বিষয়বস্তু এর অন্তর্ভুক্ত নয়।"],
     "privacy": [
       "গোপনীয়তা",
       "সেটিংস, পছন্দের উদ্ধৃতি ও আপনার যোগ করা উদ্ধৃতিগুলি আপনার ডিভাইসেই থাকে। উদ্ধৃতি-সহ ওয়ালপেপার অফলাইনেও কাজ করে।",
-      "লেখকদের ছবি চালু করলে {app} উইকিপিডিয়া ও {wikimedia} থেকে ছবি আনে। এই পরিষেবাগুলি আপনার IP ঠিকানা পায়।",
+      "লেখকদের ছবি বা সংক্ষিপ্ত পরিচিতি চালু থাকলে {app} সেই তথ্য উইকিপিডিয়া ও {wikimedia} থেকে আনে। এই পরিষেবাগুলি আপনার IP ঠিকানা পায়।",
       "এই সাইট বিশ্লেষণ সরঞ্জাম বা ট্র্যাকিং কুকি ব্যবহার করে না। সাইটটি {github}-এ হোস্ট করা হয়, যা আপনার IP ঠিকানা রেকর্ড করতে পারে।"
     ],
     "support": ["সহায়তা", "GitHub-এ সমস্যা জানান", "Windows ও অ্যাপের সংস্করণ এবং কী ঘটেছে তা লিখুন। প্রতিবেদনগুলি সবার জন্য উন্মুক্ত, তাই ব্যক্তিগত তথ্য দেবেন না।"],
@@ -114,12 +114,12 @@
   "pt": {
     "name": "Português",
     "language": "Idioma",
-    "home": ["Uma citação por dia.", "Papéis de parede com citações diárias para Windows 10 e 11, em 40 idiomas."],
+    "home": ["Uma citação por dia.", "Papéis de parede com citações diárias para Windows 10 e 11, em 40 idiomas.", "Editor de layout, biografias opcionais e configurações em abas."],
     "copyright": ["Direitos autorais", "Todos os direitos reservados sobre o conteúdo original do aplicativo e do site. O conteúdo de terceiros não está incluído."],
     "privacy": [
       "Privacidade",
       "Configurações, favoritos e citações personalizadas ficam no seu dispositivo. Os papéis de parede com citações funcionam sem internet.",
-      "Se você ativar os retratos dos autores, o {app} busca as imagens na Wikipédia e no {wikimedia}. Esses serviços recebem seu endereço IP.",
+      "Quando os retratos ou as biografias curtas estão ativados, o {app} busca esse conteúdo na Wikipédia e no {wikimedia}. Esses serviços recebem seu endereço IP.",
       "Este site não usa ferramentas de análise nem cookies de rastreamento. O {github} hospeda o site e pode registrar seu endereço IP."
     ],
     "support": ["Suporte", "Relatar um problema no GitHub", "Informe as versões do Windows e do aplicativo e descreva o que aconteceu. Os relatos são públicos, então não inclua dados pessoais."],
@@ -128,12 +128,12 @@
   "ru": {
     "name": "Русский",
     "language": "Язык",
-    "home": ["Цитата на каждый день.", "Обои с ежедневными цитатами для Windows 10 и 11 на 40 языках."],
+    "home": ["Цитата на каждый день.", "Обои с ежедневными цитатами для Windows 10 и 11 на 40 языках.", "Редактор компоновки, краткие биографии по желанию и настройки с вкладками."],
     "copyright": ["Авторские права", "Все права на оригинальные материалы приложения и сайта защищены. Это не относится к сторонним материалам."],
     "privacy": [
       "Конфиденциальность",
       "Настройки, избранное и ваши цитаты хранятся на устройстве. Обои с цитатами работают без интернета.",
-      "Если включить портреты авторов, {app} загружает их из Википедии и {wikimedia}. Эти сервисы получают ваш IP-адрес.",
+      "Когда включены портреты или краткие биографии авторов, {app} загружает их из Википедии и {wikimedia}. Эти сервисы получают ваш IP-адрес.",
       "На сайте нет инструментов аналитики и файлов cookie для отслеживания. Хостинг {github} может записывать ваш IP-адрес."
     ],
     "support": ["Поддержка", "Сообщить о проблеме на GitHub", "Укажите версии Windows и приложения и опишите, что произошло. Сообщения общедоступны, поэтому не указывайте личные данные."],
@@ -142,12 +142,12 @@
   "ur": {
     "name": "اردو",
     "language": "زبان",
-    "home": ["ہر روز ایک اقتباس۔", "Windows 10 اور 11 کے لیے 40 زبانوں میں روزانہ اقتباس والے وال پیپر۔"],
+    "home": ["ہر روز ایک اقتباس۔", "Windows 10 اور 11 کے لیے 40 زبانوں میں روزانہ اقتباس والے وال پیپر۔", "ترتیب بدلنے کا ایڈیٹر، مصنفین کا اختیاری تعارف اور ٹیبز میں ترتیبات۔"],
     "copyright": ["حقوقِ اشاعت", "ایپ اور ویب سائٹ کے اصل مواد کے تمام حقوق محفوظ ہیں۔ اس میں تیسرے فریق کا مواد شامل نہیں۔"],
     "privacy": [
       "رازداری",
       "ترتیبات، پسندیدہ اقتباسات اور آپ کے شامل کیے ہوئے اقتباسات آپ کے آلے پر رہتے ہیں۔ اقتباس والے وال پیپر انٹرنیٹ کے بغیر بھی کام کرتے ہیں۔",
-      "اگر آپ مصنفین کی تصاویر فعال کریں تو {app} انہیں ویکیپیڈیا اور {wikimedia} سے حاصل کرتا ہے۔ ان سروسز کو آپ کا IP پتہ ملتا ہے۔",
+      "جب مصنفین کی تصاویر یا مختصر تعارف فعال ہوں تو {app} یہ مواد ویکیپیڈیا اور {wikimedia} سے حاصل کرتا ہے۔ ان سروسز کو آپ کا IP پتہ ملتا ہے۔",
       "یہ ویب سائٹ تجزیاتی اوزار یا ٹریکنگ کوکیز استعمال نہیں کرتی۔ اس کی میزبانی {github} کرتا ہے اور وہ آپ کا IP پتہ ریکارڈ کر سکتا ہے۔"
     ],
     "support": ["معاونت", "GitHub پر مسئلے کی اطلاع دیں", "Windows اور ایپ کے ورژن بتائیں اور مسئلے کی تفصیل لکھیں۔ رپورٹیں عوامی ہیں، اس لیے ذاتی معلومات شامل نہ کریں۔"],
@@ -156,12 +156,12 @@
   "id": {
     "name": "Bahasa Indonesia",
     "language": "Bahasa",
-    "home": ["Satu kutipan setiap hari.", "Wallpaper kutipan harian untuk Windows 10 dan 11, dalam 40 bahasa."],
+    "home": ["Satu kutipan setiap hari.", "Wallpaper kutipan harian untuk Windows 10 dan 11, dalam 40 bahasa.", "Editor tata letak, biografi penulis opsional, dan pengaturan bertab."],
     "copyright": ["Hak cipta", "Seluruh hak atas konten asli aplikasi dan situs dilindungi. Ini tidak mencakup konten pihak ketiga."],
     "privacy": [
       "Privasi",
       "Pengaturan, favorit, dan kutipan buatan Anda tetap tersimpan di perangkat. Wallpaper kutipan berfungsi tanpa internet.",
-      "Jika Anda mengaktifkan potret penulis, {app} mengambilnya dari Wikipedia dan {wikimedia}. Layanan tersebut menerima alamat IP Anda.",
+      "Saat potret atau biografi singkat penulis diaktifkan, {app} mengambil konten tersebut dari Wikipedia dan {wikimedia}. Layanan tersebut menerima alamat IP Anda.",
       "Situs ini tidak menggunakan alat analitik atau kuki pelacak. Situs ini dihosting di {github}, yang dapat mencatat alamat IP Anda."
     ],
     "support": ["Dukungan", "Laporkan masalah di GitHub", "Sertakan versi Windows, versi aplikasi, dan penjelasan masalah. Laporan dapat dilihat publik, jadi jangan sertakan informasi pribadi."],
@@ -170,12 +170,12 @@
   "de": {
     "name": "Deutsch",
     "language": "Sprache",
-    "home": ["Jeden Tag ein Zitat.", "Hintergrundbilder mit täglichen Zitaten für Windows 10 und 11, in 40 Sprachen."],
+    "home": ["Jeden Tag ein Zitat.", "Hintergrundbilder mit täglichen Zitaten für Windows 10 und 11, in 40 Sprachen.", "Layout-Editor, optionale Kurzbiografien und Einstellungen mit Registerkarten."],
     "copyright": ["Urheberrecht", "Alle Rechte an den eigenen Inhalten der App und der Website sind vorbehalten. Inhalte Dritter sind davon ausgenommen."],
     "privacy": [
       "Datenschutz",
       "Einstellungen, Favoriten und eigene Zitate bleiben auf deinem Gerät. Die Zitat-Hintergrundbilder funktionieren offline.",
-      "Wenn du Autorenporträts aktivierst, lädt {app} sie von Wikipedia und {wikimedia}. Diese Dienste erhalten deine IP-Adresse.",
+      "Wenn Autorenporträts oder Kurzbiografien aktiviert sind, lädt {app} diese Inhalte von Wikipedia und {wikimedia}. Diese Dienste erhalten deine IP-Adresse.",
       "Diese Website verwendet weder Analysetools noch Tracking-Cookies. Sie wird von {github} gehostet, das deine IP-Adresse protokollieren kann."
     ],
     "support": ["Hilfe", "Ein Problem auf GitHub melden", "Nenne deine Windows- und App-Version und beschreibe, was passiert ist. Meldungen sind öffentlich. Gib daher keine persönlichen Daten an."],
@@ -184,12 +184,12 @@
   "ja": {
     "name": "日本語",
     "language": "言語",
-    "home": ["一日ひとこと。", "40 言語に対応した、Windows 10・11 向けの日替わり名言壁紙。"],
+    "home": ["一日ひとこと。", "40 言語に対応した、Windows 10・11 向けの日替わり名言壁紙。", "レイアウト編集、著者の略歴の表示切り替え、タブ付きの設定画面。"],
     "copyright": ["著作権", "アプリと本サイトのオリジナルコンテンツに関するすべての権利を留保します。第三者のコンテンツは対象外です。"],
     "privacy": [
       "プライバシー",
       "設定、お気に入り、追加した名言は端末内に保存されます。名言の壁紙はオフラインでも使用できます。",
-      "著者の肖像を有効にすると、{app} はウィキペディアと {wikimedia} から画像を取得します。その際、これらのサービスに IP アドレスが伝わります。",
+      "著者の肖像や略歴の表示が有効な場合、{app} はウィキペディアと {wikimedia} から該当する情報を取得します。その際、これらのサービスに IP アドレスが伝わります。",
       "本サイトではアクセス解析やトラッキング Cookie を使用していません。ホスティングを提供する {github} が IP アドレスを記録する場合があります。"
     ],
     "support": ["サポート", "GitHub で問題を報告", "Windows とアプリのバージョン、発生した問題を記載してください。報告は公開されるので、個人情報は含めないでください。"],
@@ -198,12 +198,12 @@
   "sw": {
     "name": "Kiswahili",
     "language": "Lugha",
-    "home": ["Nukuu moja kila siku.", "Mandharinyuma ya Windows 10 na 11 yenye nukuu za kila siku katika lugha 40."],
+    "home": ["Nukuu moja kila siku.", "Mandharinyuma ya Windows 10 na 11 yenye nukuu za kila siku katika lugha 40.", "Hariri mpangilio, chagua kama utaonyesha wasifu wa waandishi, na tumia mipangilio iliyopangwa kwa vichupo."],
     "copyright": ["Hakimiliki", "Haki zote za maudhui asilia ya programu na tovuti zimehifadhiwa. Maudhui ya wahusika wengine hayajumuishwi."],
     "privacy": [
       "Faragha",
       "Mipangilio, nukuu unazopenda na ulizoongeza hubaki kwenye kifaa chako. Mandharinyuma yenye nukuu hufanya kazi bila intaneti.",
-      "Ukiwasha picha za waandishi, {app} huzipata kutoka Wikipedia na {wikimedia}. Huduma hizo hupokea anwani yako ya IP.",
+      "Picha au wasifu mfupi wa waandishi ukiwashwa, {app} hupata maudhui hayo kutoka Wikipedia na {wikimedia}. Huduma hizo hupokea anwani yako ya IP.",
       "Tovuti hii haitumii zana za uchanganuzi au vidakuzi vya ufuatiliaji. Inapangishwa na {github}, ambayo inaweza kurekodi anwani yako ya IP."
     ],
     "support": ["Usaidizi", "Ripoti tatizo kwenye GitHub", "Taja matoleo ya Windows na programu, kisha eleza kilichotokea. Ripoti ni za umma, kwa hivyo usiweke taarifa binafsi."],
@@ -212,12 +212,12 @@
   "mr": {
     "name": "मराठी",
     "language": "भाषा",
-    "home": ["रोज एक सुविचार.", "Windows 10 आणि 11 साठी ४० भाषांमध्ये रोजच्या सुविचारांचे वॉलपेपर."],
+    "home": ["रोज एक सुविचार.", "Windows 10 आणि 11 साठी ४० भाषांमध्ये रोजच्या सुविचारांचे वॉलपेपर.", "मांडणी बदलण्याची सोय, लेखकांचा ऐच्छिक परिचय आणि टॅबमध्ये मांडलेली सेटिंग्ज."],
     "copyright": ["प्रताधिकार", "ॲप आणि संकेतस्थळाच्या मूळ मजकुराचे सर्व हक्क राखीव आहेत. तृतीय पक्षाची सामग्री यात समाविष्ट नाही."],
     "privacy": [
       "गोपनीयता",
       "सेटिंग्ज, आवडते सुविचार आणि तुम्ही जोडलेले सुविचार तुमच्या उपकरणावरच राहतात. सुविचारांचे वॉलपेपर इंटरनेटशिवायही चालतात.",
-      "लेखकांची छायाचित्रे सुरू केल्यास {app} ती विकिपीडिया आणि {wikimedia} वरून आणते. या सेवांना तुमचा IP पत्ता मिळतो.",
+      "लेखकांची छायाचित्रे किंवा संक्षिप्त परिचय सुरू असल्यास {app} ती सामग्री विकिपीडिया आणि {wikimedia} वरून आणते. या सेवांना तुमचा IP पत्ता मिळतो.",
       "हे संकेतस्थळ विश्लेषण साधने किंवा ट्रॅकिंग कुकीज वापरत नाही. {github} हे संकेतस्थळ होस्ट करते आणि तुमचा IP पत्ता नोंदवू शकते."
     ],
     "support": ["मदत", "GitHub वर समस्या नोंदवा", "Windows आणि ॲपची आवृत्ती सांगा आणि काय घडले ते लिहा. अहवाल सार्वजनिक असतात, त्यामुळे वैयक्तिक माहिती देऊ नका."],
@@ -226,12 +226,12 @@
   "te": {
     "name": "తెలుగు",
     "language": "భాష",
-    "home": ["రోజుకో సూక్తి.", "Windows 10, 11 కోసం 40 భాషల్లో రోజువారీ సూక్తులతో వాల్‌పేపర్లు."],
+    "home": ["రోజుకో సూక్తి.", "Windows 10, 11 కోసం 40 భాషల్లో రోజువారీ సూక్తులతో వాల్‌పేపర్లు.", "లేఅవుట్ ఎడిటర్, ఐచ్ఛిక రచయిత పరిచయాలు, ట్యాబ్‌లలో సెట్టింగ్‌లు."],
     "copyright": ["కాపీరైట్", "యాప్, వెబ్‌సైట్‌లోని సొంత కంటెంట్‌పై అన్ని హక్కులూ రిజర్వ్ చేయబడ్డాయి. ఇతరుల కంటెంట్‌కు ఇది వర్తించదు."],
     "privacy": [
       "గోప్యత",
       "సెట్టింగ్‌లు, ఇష్టమైన సూక్తులు, మీరు జోడించిన సూక్తులు మీ పరికరంలోనే ఉంటాయి. సూక్తుల వాల్‌పేపర్లు ఇంటర్నెట్ లేకుండానూ పనిచేస్తాయి.",
-      "రచయితల చిత్రాలను ప్రారంభిస్తే, {app} వాటిని వికీపీడియా, {wikimedia} నుంచి తెస్తుంది. ఆ సేవలకు మీ IP చిరునామా అందుతుంది.",
+      "రచయితల చిత్రాలు లేదా సంక్షిప్త పరిచయాలు ఆన్‌లో ఉంటే, {app} ఆ సమాచారాన్ని వికీపీడియా, {wikimedia} నుంచి తెస్తుంది. ఆ సేవలకు మీ IP చిరునామా అందుతుంది.",
       "ఈ సైట్ విశ్లేషణ సాధనాలు లేదా ట్రాకింగ్ కుకీలను ఉపయోగించదు. సైట్‌ను హోస్ట్ చేసే {github} మీ IP చిరునామాను నమోదు చేయవచ్చు."
     ],
     "support": ["సహాయం", "GitHubలో సమస్యను నివేదించండి", "Windows, యాప్ వెర్షన్‌లను తెలిపి, ఏమి జరిగిందో వివరించండి. నివేదికలు అందరికీ కనిపిస్తాయి. వ్యక్తిగత సమాచారం ఇవ్వవద్దు."],
@@ -240,12 +240,12 @@
   "tr": {
     "name": "Türkçe",
     "language": "Dil",
-    "home": ["Her güne bir söz.", "Windows 10 ve 11 için 40 dilde günlük alıntılar içeren duvar kâğıtları."],
+    "home": ["Her güne bir söz.", "Windows 10 ve 11 için 40 dilde günlük alıntılar içeren duvar kâğıtları.", "Yerleşim düzenleyicisi, isteğe bağlı kısa yazar bilgileri ve sekmeli ayarlar."],
     "copyright": ["Telif hakkı", "Uygulama ve sitedeki özgün içeriğin tüm hakları saklıdır. Üçüncü taraf içerikleri buna dahil değildir."],
     "privacy": [
       "Gizlilik",
       "Ayarlar, favoriler ve eklediğiniz alıntılar cihazınızda kalır. Alıntı içeren duvar kâğıtları çevrimdışı çalışır.",
-      "Yazar portrelerini etkinleştirirseniz {app} bunları Vikipedi ve {wikimedia} üzerinden alır. Bu hizmetler IP adresinizi görür.",
+      "Yazar portreleri veya kısa yazar bilgileri açıkken {app} bu içeriği Vikipedi ve {wikimedia} üzerinden alır. Bu hizmetler IP adresinizi görür.",
       "Bu site analiz araçları veya izleme çerezleri kullanmaz. Siteyi barındıran {github}, IP adresinizi kaydedebilir."
     ],
     "support": ["Destek", "GitHub’da sorun bildirin", "Windows ve uygulama sürümlerini belirtip ne olduğunu açıklayın. Bildirimler herkese açıktır; kişisel bilgi eklemeyin."],
@@ -254,12 +254,12 @@
   "ta": {
     "name": "தமிழ்",
     "language": "மொழி",
-    "home": ["தினம் ஒரு மேற்கோள்.", "Windows 10, 11க்காக 40 மொழிகளில் தினசரி மேற்கோள்களுடன் கூடிய பின்னணிப் படங்கள்."],
+    "home": ["தினம் ஒரு மேற்கோள்.", "Windows 10, 11க்காக 40 மொழிகளில் தினசரி மேற்கோள்களுடன் கூடிய பின்னணிப் படங்கள்.", "தளவமைப்புத் திருத்தி, விருப்பப்படி காட்டக்கூடிய எழுத்தாளர் அறிமுகம், தாவல்களில் அமைப்புகள்."],
     "copyright": ["பதிப்புரிமை", "செயலி மற்றும் தளத்தின் சொந்த உள்ளடக்கத்திற்கான அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை. மூன்றாம் தரப்பு உள்ளடக்கம் இதில் சேராது."],
     "privacy": [
       "தனியுரிமை",
       "அமைப்புகள், பிடித்தவை, நீங்கள் சேர்த்த மேற்கோள்கள் உங்கள் சாதனத்திலேயே இருக்கும். மேற்கோள் பின்னணிப் படங்கள் இணையமின்றியும் செயல்படும்.",
-      "எழுத்தாளர்களின் படங்களை இயக்கினால் {app} அவற்றை விக்கிப்பீடியா மற்றும் {wikimedia} இலிருந்து பெறும். அந்தச் சேவைகள் உங்கள் IP முகவரியைப் பெறும்.",
+      "எழுத்தாளரின் படம் அல்லது சுருக்கமான அறிமுகம் இயக்கப்பட்டிருந்தால், {app} அந்த உள்ளடக்கத்தை விக்கிப்பீடியா மற்றும் {wikimedia} இலிருந்து பெறும். அந்தச் சேவைகள் உங்கள் IP முகவரியைப் பெறும்.",
       "இந்தத் தளம் பகுப்பாய்வுக் கருவிகளையோ கண்காணிப்புக் குக்கீகளையோ பயன்படுத்துவதில்லை. தளத்தை வழங்கும் {github} உங்கள் IP முகவரியைப் பதிவு செய்யக்கூடும்."
     ],
     "support": ["உதவி", "GitHub இல் சிக்கலைத் தெரிவிக்கவும்", "Windows, செயலி ஆகியவற்றின் பதிப்புகளையும் என்ன நடந்தது என்பதையும் குறிப்பிடவும். அறிக்கைகள் பொதுவில் தெரியும். தனிப்பட்ட தகவல்களைச் சேர்க்க வேண்டாம்."],
@@ -268,12 +268,12 @@
   "vi": {
     "name": "Tiếng Việt",
     "language": "Ngôn ngữ",
-    "home": ["Mỗi ngày một câu trích dẫn.", "Hình nền trích dẫn hằng ngày cho Windows 10 và 11, với 40 ngôn ngữ."],
+    "home": ["Mỗi ngày một câu trích dẫn.", "Hình nền trích dẫn hằng ngày cho Windows 10 và 11, với 40 ngôn ngữ.", "Chỉnh bố cục, tùy chọn hiện tiểu sử tác giả và cài đặt theo thẻ."],
     "copyright": ["Bản quyền", "Bảo lưu mọi quyền đối với nội dung gốc của ứng dụng và trang web. Không áp dụng cho nội dung của bên thứ ba."],
     "privacy": [
       "Quyền riêng tư",
       "Cài đặt, mục yêu thích và trích dẫn bạn thêm được lưu trên thiết bị. Hình nền trích dẫn hoạt động khi không có mạng.",
-      "Nếu bạn bật chân dung tác giả, {app} sẽ lấy ảnh từ Wikipedia và {wikimedia}. Các dịch vụ này nhận được địa chỉ IP của bạn.",
+      "Khi bật chân dung hoặc tiểu sử ngắn của tác giả, {app} lấy nội dung đó từ Wikipedia và {wikimedia}. Các dịch vụ này nhận được địa chỉ IP của bạn.",
       "Trang web không dùng công cụ phân tích hay cookie theo dõi. {github} lưu trữ trang web và có thể ghi lại địa chỉ IP của bạn."
     ],
     "support": ["Hỗ trợ", "Báo lỗi trên GitHub", "Hãy ghi phiên bản Windows, phiên bản ứng dụng và mô tả sự cố. Báo cáo được công khai, vì vậy đừng đưa thông tin cá nhân vào."],
@@ -282,12 +282,12 @@
   "ko": {
     "name": "한국어",
     "language": "언어",
-    "home": ["하루 한 문장.", "40개 언어를 지원하는 Windows 10 및 11용 일일 명언 배경 화면."],
+    "home": ["하루 한 문장.", "40개 언어를 지원하는 Windows 10 및 11용 일일 명언 배경 화면.", "레이아웃 편집, 저자 소개 표시 옵션, 탭으로 나눈 설정."],
     "copyright": ["저작권", "앱과 사이트의 자체 콘텐츠에 대한 모든 권리를 보유합니다. 제3자 콘텐츠에는 적용되지 않습니다."],
     "privacy": [
       "개인정보 보호",
       "설정, 즐겨찾기, 직접 추가한 명언은 기기에 저장됩니다. 명언 배경 화면은 오프라인에서도 작동합니다.",
-      "저자 사진을 켜면 {app}가 위키백과와 {wikimedia}에서 사진을 가져옵니다. 이때 해당 서비스에 IP 주소가 전달됩니다.",
+      "저자 사진이나 짧은 소개가 켜져 있으면 {app} 앱이 위키백과와 {wikimedia}에서 해당 콘텐츠를 가져옵니다. 이때 해당 서비스에 IP 주소가 전달됩니다.",
       "이 사이트는 분석 도구나 추적 쿠키를 사용하지 않습니다. 사이트를 호스팅하는 {github}가 IP 주소를 기록할 수 있습니다."
     ],
     "support": ["지원", "GitHub에서 문제 신고", "Windows 버전, 앱 버전, 발생한 문제를 알려 주세요. 신고 내용은 공개되므로 개인정보를 넣지 마세요."],
@@ -296,12 +296,12 @@
   "it": {
     "name": "Italiano",
     "language": "Lingua",
-    "home": ["Una citazione al giorno.", "Sfondi con citazioni quotidiane per Windows 10 e 11, in 40 lingue."],
+    "home": ["Una citazione al giorno.", "Sfondi con citazioni quotidiane per Windows 10 e 11, in 40 lingue.", "Editor del layout, biografie facoltative e impostazioni a schede."],
     "copyright": ["Diritto d’autore", "Tutti i diritti sui contenuti originali dell’app e del sito sono riservati. I contenuti di terzi sono esclusi."],
     "privacy": [
       "Privacy",
       "Impostazioni, preferiti e citazioni personalizzate restano sul tuo dispositivo. Gli sfondi con citazioni funzionano offline.",
-      "Se attivi i ritratti degli autori, {app} li scarica da Wikipedia e {wikimedia}. Questi servizi ricevono il tuo indirizzo IP.",
+      "Quando sono attivi i ritratti o le brevi biografie degli autori, {app} scarica questi contenuti da Wikipedia e {wikimedia}. Questi servizi ricevono il tuo indirizzo IP.",
       "Il sito non usa strumenti di analisi né cookie di tracciamento. È ospitato da {github}, che può registrare il tuo indirizzo IP."
     ],
     "support": ["Assistenza", "Segnala un problema su GitHub", "Indica le versioni di Windows e dell’app e descrivi cosa è successo. Le segnalazioni sono pubbliche: non includere dati personali."],
@@ -310,12 +310,12 @@
   "th": {
     "name": "ไทย",
     "language": "ภาษา",
-    "home": ["วันละหนึ่งคำคม", "วอลเปเปอร์คำคมรายวันสำหรับ Windows 10 และ 11 รองรับ 40 ภาษา"],
+    "home": ["วันละหนึ่งคำคม", "วอลเปเปอร์คำคมรายวันสำหรับ Windows 10 และ 11 รองรับ 40 ภาษา", "ปรับการจัดวาง เลือกแสดงประวัติผู้เขียน และเข้าถึงการตั้งค่าตามแท็บ"],
     "copyright": ["ลิขสิทธิ์", "สงวนสิทธิ์ทั้งหมดในเนื้อหาต้นฉบับของแอปและเว็บไซต์ ไม่รวมเนื้อหาของบุคคลที่สาม"],
     "privacy": [
       "ความเป็นส่วนตัว",
       "การตั้งค่า รายการโปรด และคำคมที่คุณเพิ่มจะเก็บไว้ในอุปกรณ์ของคุณ วอลเปเปอร์คำคมใช้งานได้โดยไม่ต้องเชื่อมต่ออินเทอร์เน็ต",
-      "หากเปิดใช้ภาพผู้เขียน {app} จะดึงภาพจากวิกิพีเดียและ {wikimedia} บริการเหล่านี้จะได้รับที่อยู่ IP ของคุณ",
+      "เมื่อเปิดใช้ภาพหรือประวัติย่อของผู้เขียน {app} จะดึงเนื้อหาดังกล่าวจากวิกิพีเดียและ {wikimedia} บริการเหล่านี้จะได้รับที่อยู่ IP ของคุณ",
       "เว็บไซต์นี้ไม่ใช้เครื่องมือวิเคราะห์หรือคุกกี้ติดตาม {github} เป็นผู้ให้บริการโฮสต์และอาจบันทึกที่อยู่ IP ของคุณ"
     ],
     "support": ["ความช่วยเหลือ", "รายงานปัญหาบน GitHub", "ระบุรุ่นของ Windows และแอป พร้อมอธิบายสิ่งที่เกิดขึ้น รายงานเป็นแบบสาธารณะ จึงไม่ควรใส่ข้อมูลส่วนบุคคล"],
@@ -324,12 +324,12 @@
   "gu": {
     "name": "ગુજરાતી",
     "language": "ભાષા",
-    "home": ["દરરોજ એક સુવિચાર.", "Windows 10 અને 11 માટે 40 ભાષામાં રોજના સુવિચાર સાથેનાં વૉલપેપર."],
+    "home": ["દરરોજ એક સુવિચાર.", "Windows 10 અને 11 માટે 40 ભાષામાં રોજના સુવિચાર સાથેનાં વૉલપેપર.", "ગોઠવણી બદલવાની સુવિધા, વૈકલ્પિક લેખક પરિચય અને ટૅબમાં સેટિંગ."],
     "copyright": ["કૉપિરાઇટ", "ઍપ અને સાઇટની મૂળ સામગ્રીના તમામ હકો અનામત છે. તેમાં તૃતીય પક્ષની સામગ્રી સામેલ નથી."],
     "privacy": [
       "ગોપનીયતા",
       "સેટિંગ, મનપસંદ અને તમે ઉમેરેલા સુવિચાર તમારા ઉપકરણમાં જ રહે છે. સુવિચારવાળાં વૉલપેપર ઇન્ટરનેટ વિના પણ ચાલે છે.",
-      "લેખકોના ફોટા ચાલુ કરશો તો {app} તે વિકિપીડિયા અને {wikimedia} પરથી મેળવશે. આ સેવાઓને તમારું IP સરનામું મળે છે.",
+      "લેખકોના ફોટા અથવા ટૂંકો પરિચય ચાલુ હોય ત્યારે {app} એ સામગ્રી વિકિપીડિયા અને {wikimedia} પરથી મેળવે છે. આ સેવાઓને તમારું IP સરનામું મળે છે.",
       "આ સાઇટ વિશ્લેષણનાં સાધનો કે ટ્રૅકિંગ કૂકીઝ વાપરતી નથી. સાઇટ હોસ્ટ કરતું {github} તમારું IP સરનામું નોંધી શકે છે."
     ],
     "support": ["સહાય", "GitHub પર સમસ્યા જણાવો", "Windows અને ઍપની આવૃત્તિ જણાવો અને શું થયું તેનું વર્ણન કરો. અહેવાલ જાહેર હોય છે, તેથી વ્યક્તિગત માહિતી આપશો નહીં."],
@@ -338,12 +338,12 @@
   "fa": {
     "name": "فارسی",
     "language": "زبان",
-    "home": ["هر روز یک نقل‌قول.", "تصویر پس‌زمینه با نقل‌قول روزانه برای Windows 10 و 11، به ۴۰ زبان."],
+    "home": ["هر روز یک نقل‌قول.", "تصویر پس‌زمینه با نقل‌قول روزانه برای Windows 10 و 11، به ۴۰ زبان.", "ویرایش چیدمان، معرفی اختیاری نویسنده و تنظیمات زبانه‌بندی‌شده."],
     "copyright": ["حق نشر", "تمام حقوق محتوای اصلی برنامه و وب‌سایت محفوظ است. این حکم شامل محتوای اشخاص ثالث نمی‌شود."],
     "privacy": [
       "حریم خصوصی",
       "تنظیمات، موارد دلخواه و نقل‌قول‌های افزوده‌شده روی دستگاه شما می‌مانند. پس‌زمینه‌های نقل‌قول بدون اینترنت هم کار می‌کنند.",
-      "اگر تصویر نویسندگان را فعال کنید، {app} آن‌ها را از ویکی‌پدیا و {wikimedia} دریافت می‌کند. این سرویس‌ها نشانی IP شما را دریافت می‌کنند.",
+      "وقتی تصویر یا معرفی کوتاه نویسندگان فعال باشد، {app} این محتوا را از ویکی‌پدیا و {wikimedia} دریافت می‌کند. این سرویس‌ها نشانی IP شما را دریافت می‌کنند.",
       "این وب‌سایت از ابزار تحلیل یا کوکی ردیابی استفاده نمی‌کند. میزبان آن {github} است و ممکن است نشانی IP شما را ثبت کند."
     ],
     "support": ["پشتیبانی", "گزارش مشکل در GitHub", "نسخهٔ ویندوز، نسخهٔ برنامه و شرح مشکل را بنویسید. گزارش‌ها عمومی‌اند؛ اطلاعات شخصی وارد نکنید."],
@@ -352,12 +352,12 @@
   "pl": {
     "name": "Polski",
     "language": "Język",
-    "home": ["Cytat na każdy dzień.", "Tapety z codziennymi cytatami dla Windows 10 i 11, w 40 językach."],
+    "home": ["Cytat na każdy dzień.", "Tapety z codziennymi cytatami dla Windows 10 i 11, w 40 językach.", "Edytor układu, opcjonalne biogramy autorów i ustawienia na kartach."],
     "copyright": ["Prawa autorskie", "Wszelkie prawa do oryginalnych treści aplikacji i witryny są zastrzeżone. Nie dotyczy to treści osób trzecich."],
     "privacy": [
       "Prywatność",
       "Ustawienia, ulubione i własne cytaty pozostają na Twoim urządzeniu. Tapety z cytatami działają bez internetu.",
-      "Jeśli włączysz portrety autorów, {app} pobierze je z Wikipedii i {wikimedia}. Usługi te otrzymają Twój adres IP.",
+      "Gdy portrety lub krótkie biogramy autorów są włączone, {app} pobiera te treści z Wikipedii i {wikimedia}. Usługi te otrzymują Twój adres IP.",
       "Witryna nie korzysta z narzędzi analitycznych ani śledzących plików cookie. Utrzymuje ją {github}, który może rejestrować Twój adres IP."
     ],
     "support": ["Pomoc", "Zgłoś problem w serwisie GitHub", "Podaj wersje Windows i aplikacji oraz opisz, co się stało. Zgłoszenia są publiczne, więc nie podawaj danych osobowych."],
@@ -366,12 +366,12 @@
   "uk": {
     "name": "Українська",
     "language": "Мова",
-    "home": ["Щодня нова цитата.", "Шпалери зі щоденними цитатами для Windows 10 і 11, 40 мовами."],
+    "home": ["Щодня нова цитата.", "Шпалери зі щоденними цитатами для Windows 10 і 11, 40 мовами.", "Редактор розташування, короткі довідки про авторів за бажанням і налаштування з вкладками."],
     "copyright": ["Авторське право", "Усі права на оригінальний вміст застосунку й сайту захищено. Це не стосується сторонніх матеріалів."],
     "privacy": [
       "Конфіденційність",
       "Налаштування, вибране й власні цитати зберігаються на вашому пристрої. Шпалери з цитатами працюють без інтернету.",
-      "Якщо ввімкнути портрети авторів, {app} завантажуватиме їх із Вікіпедії та {wikimedia}. Ці сервіси отримують вашу IP-адресу.",
+      "Коли увімкнено портрети або короткі довідки про авторів, {app} завантажує ці матеріали з Вікіпедії та {wikimedia}. Ці сервіси отримують вашу IP-адресу.",
       "Цей сайт не використовує засобів аналітики чи файлів cookie для відстеження. Його хостинг-провайдер {github} може записувати вашу IP-адресу."
     ],
     "support": ["Підтримка", "Повідомити про проблему на GitHub", "Укажіть версії Windows і застосунку та опишіть, що сталося. Повідомлення публічні, тому не додавайте особистих даних."],
@@ -380,12 +380,12 @@
   "ml": {
     "name": "മലയാളം",
     "language": "ഭാഷ",
-    "home": ["ദിവസവും ഒരു ഉദ്ധരണി.", "Windows 10, 11 എന്നിവയ്ക്കായി 40 ഭാഷകളിൽ ദിവസേനയുള്ള ഉദ്ധരണി വാൾപേപ്പറുകൾ."],
+    "home": ["ദിവസവും ഒരു ഉദ്ധരണി.", "Windows 10, 11 എന്നിവയ്ക്കായി 40 ഭാഷകളിൽ ദിവസേനയുള്ള ഉദ്ധരണി വാൾപേപ്പറുകൾ.", "ലേഔട്ട് എഡിറ്റർ, വേണമെങ്കിൽ രചയിതാവിന്റെ ചെറു പരിചയം, ടാബുകളിലെ ക്രമീകരണങ്ങൾ."],
     "copyright": ["പകർപ്പവകാശം", "ആപ്പിന്റെയും സൈറ്റിന്റെയും തനത് ഉള്ളടക്കത്തിന്റെ എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം. മൂന്നാം കക്ഷിയുടെ ഉള്ളടക്കം ഇതിൽ ഉൾപ്പെടുന്നില്ല."],
     "privacy": [
       "സ്വകാര്യത",
       "ക്രമീകരണങ്ങളും പ്രിയപ്പെട്ടവയും നിങ്ങൾ ചേർത്ത ഉദ്ധരണികളും നിങ്ങളുടെ ഉപകരണത്തിൽത്തന്നെ സൂക്ഷിക്കും. ഉദ്ധരണി വാൾപേപ്പറുകൾ ഇന്റർനെറ്റ് ഇല്ലാതെയും പ്രവർത്തിക്കും.",
-      "രചയിതാക്കളുടെ ചിത്രങ്ങൾ പ്രവർത്തനക്ഷമമാക്കിയാൽ {app} അവ വിക്കിപീഡിയയിൽ നിന്നും {wikimedia} സേവനത്തിൽ നിന്നും ലഭ്യമാക്കും. ആ സേവനങ്ങൾക്ക് നിങ്ങളുടെ IP വിലാസം ലഭിക്കും.",
+      "രചയിതാക്കളുടെ ചിത്രമോ ചെറു പരിചയമോ പ്രവർത്തനക്ഷമമാണെങ്കിൽ {app} ആ ഉള്ളടക്കം വിക്കിപീഡിയയിൽ നിന്നും {wikimedia} സേവനത്തിൽ നിന്നും ലഭ്യമാക്കും. ആ സേവനങ്ങൾക്ക് നിങ്ങളുടെ IP വിലാസം ലഭിക്കും.",
       "ഈ സൈറ്റ് വിശകലന ഉപകരണങ്ങളോ ട്രാക്കിങ് കുക്കികളോ ഉപയോഗിക്കുന്നില്ല. സൈറ്റ് ഹോസ്റ്റ് ചെയ്യുന്ന {github} നിങ്ങളുടെ IP വിലാസം രേഖപ്പെടുത്തിയേക്കാം."
     ],
     "support": ["സഹായം", "GitHub-ൽ പ്രശ്നം അറിയിക്കുക", "Windows-ന്റെയും ആപ്പിന്റെയും പതിപ്പുകളും എന്താണ് സംഭവിച്ചതെന്നും എഴുതുക. റിപ്പോർട്ടുകൾ പൊതുവിൽ കാണാം; വ്യക്തിഗത വിവരങ്ങൾ നൽകാതിരിക്കുക."],
@@ -394,12 +394,12 @@
   "kn": {
     "name": "ಕನ್ನಡ",
     "language": "ಭಾಷೆ",
-    "home": ["ದಿನಕ್ಕೊಂದು ಉಲ್ಲೇಖ.", "Windows 10 ಮತ್ತು 11 ಗಾಗಿ 40 ಭಾಷೆಗಳಲ್ಲಿ ದಿನನಿತ್ಯದ ಉಲ್ಲೇಖಗಳ ವಾಲ್‌ಪೇಪರ್‌ಗಳು."],
+    "home": ["ದಿನಕ್ಕೊಂದು ಉಲ್ಲೇಖ.", "Windows 10 ಮತ್ತು 11 ಗಾಗಿ 40 ಭಾಷೆಗಳಲ್ಲಿ ದಿನನಿತ್ಯದ ಉಲ್ಲೇಖಗಳ ವಾಲ್‌ಪೇಪರ್‌ಗಳು.", "ವಿನ್ಯಾಸ ಸಂಪಾದಕ, ಐಚ್ಛಿಕ ಲೇಖಕರ ಪರಿಚಯ ಮತ್ತು ಟ್ಯಾಬ್‌ಗಳಲ್ಲಿರುವ ಸೆಟ್ಟಿಂಗ್‌ಗಳು."],
     "copyright": ["ಕೃತಿಸ್ವಾಮ್ಯ", "ಆ್ಯಪ್ ಮತ್ತು ತಾಣದ ಮೂಲ ವಿಷಯದ ಎಲ್ಲ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ. ಮೂರನೇ ವ್ಯಕ್ತಿಯ ವಿಷಯ ಇದಕ್ಕೆ ಒಳಪಡುವುದಿಲ್ಲ."],
     "privacy": [
       "ಗೌಪ್ಯತೆ",
       "ಸೆಟ್ಟಿಂಗ್‌ಗಳು, ಮೆಚ್ಚಿನವುಗಳು ಮತ್ತು ನೀವು ಸೇರಿಸಿದ ಉಲ್ಲೇಖಗಳು ನಿಮ್ಮ ಸಾಧನದಲ್ಲೇ ಉಳಿಯುತ್ತವೆ. ಉಲ್ಲೇಖಗಳ ವಾಲ್‌ಪೇಪರ್‌ಗಳು ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದೆಯೂ ಕೆಲಸ ಮಾಡುತ್ತವೆ.",
-      "ಲೇಖಕರ ಚಿತ್ರಗಳನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿದರೆ, {app} ಅವುಗಳನ್ನು ವಿಕಿಪೀಡಿಯಾ ಮತ್ತು {wikimedia} ದಿಂದ ಪಡೆಯುತ್ತದೆ. ಆ ಸೇವೆಗಳಿಗೆ ನಿಮ್ಮ IP ವಿಳಾಸ ಸಿಗುತ್ತದೆ.",
+      "ಲೇಖಕರ ಚಿತ್ರ ಅಥವಾ ಕಿರುಪರಿಚಯವನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿದಾಗ, {app} ಆ ವಿಷಯವನ್ನು ವಿಕಿಪೀಡಿಯಾ ಮತ್ತು {wikimedia} ದಿಂದ ಪಡೆಯುತ್ತದೆ. ಆ ಸೇವೆಗಳಿಗೆ ನಿಮ್ಮ IP ವಿಳಾಸ ಸಿಗುತ್ತದೆ.",
       "ಈ ತಾಣ ವಿಶ್ಲೇಷಣಾ ಸಾಧನಗಳನ್ನಾಗಲಿ ಟ್ರ್ಯಾಕಿಂಗ್ ಕುಕಿಗಳನ್ನಾಗಲಿ ಬಳಸುವುದಿಲ್ಲ. ತಾಣವನ್ನು ಹೋಸ್ಟ್ ಮಾಡುವ {github} ನಿಮ್ಮ IP ವಿಳಾಸವನ್ನು ದಾಖಲಿಸಬಹುದು."
     ],
     "support": ["ಸಹಾಯ", "GitHub ನಲ್ಲಿ ಸಮಸ್ಯೆಯನ್ನು ವರದಿ ಮಾಡಿ", "Windows ಮತ್ತು ಆ್ಯಪ್ ಆವೃತ್ತಿಗಳನ್ನು ತಿಳಿಸಿ, ಏನಾಯಿತು ಎಂದು ವಿವರಿಸಿ. ವರದಿಗಳು ಸಾರ್ವಜನಿಕವಾಗಿವೆ; ವೈಯಕ್ತಿಕ ಮಾಹಿತಿಯನ್ನು ಸೇರಿಸಬೇಡಿ."],
@@ -408,12 +408,12 @@
   "nl": {
     "name": "Nederlands",
     "language": "Taal",
-    "home": ["Elke dag een citaat.", "Bureaubladachtergronden met dagelijkse citaten voor Windows 10 en 11, in 40 talen."],
+    "home": ["Elke dag een citaat.", "Bureaubladachtergronden met dagelijkse citaten voor Windows 10 en 11, in 40 talen.", "Bewerkbare indeling, optionele auteursbio’s en instellingen in tabbladen."],
     "copyright": ["Auteursrecht", "Alle rechten op de oorspronkelijke inhoud van de app en de site zijn voorbehouden. Inhoud van derden valt hier niet onder."],
     "privacy": [
       "Privacy",
       "Instellingen, favorieten en eigen citaten blijven op je apparaat. De achtergronden met citaten werken offline.",
-      "Als je auteursportretten inschakelt, haalt {app} ze op bij Wikipedia en {wikimedia}. Die diensten ontvangen je IP-adres.",
+      "Als auteursportretten of korte biografieën aanstaan, haalt {app} die inhoud op bij Wikipedia en {wikimedia}. Die diensten ontvangen je IP-adres.",
       "Deze site gebruikt geen analysetools of trackingcookies. {github} host de site en kan je IP-adres vastleggen."
     ],
     "support": ["Ondersteuning", "Meld een probleem op GitHub", "Vermeld de versies van Windows en van de app en beschrijf wat er gebeurde. Meldingen zijn openbaar, dus voeg geen persoonlijke gegevens toe."],
@@ -422,12 +422,12 @@
   "ro": {
     "name": "Română",
     "language": "Limbă",
-    "home": ["Un citat pe zi.", "Imagini de fundal cu citate zilnice pentru Windows 10 și 11, în 40 de limbi."],
+    "home": ["Un citat pe zi.", "Imagini de fundal cu citate zilnice pentru Windows 10 și 11, în 40 de limbi.", "Editor de aranjare, biografii opționale și setări pe file."],
     "copyright": ["Drepturi de autor", "Toate drepturile asupra conținutului original al aplicației și al site-ului sunt rezervate. Conținutul terților nu este inclus."],
     "privacy": [
       "Confidențialitate",
       "Setările, favoritele și citatele adăugate rămân pe dispozitivul tău. Imaginile de fundal cu citate funcționează fără internet.",
-      "Dacă activezi portretele autorilor, {app} le preia de pe Wikipedia și {wikimedia}. Aceste servicii primesc adresa ta IP.",
+      "Când sunt activate portretele sau biografiile scurte ale autorilor, {app} preia conținutul de pe Wikipedia și {wikimedia}. Aceste servicii primesc adresa ta IP.",
       "Acest site nu folosește instrumente de analiză sau cookie-uri de urmărire. {github} îl găzduiește și poate înregistra adresa ta IP."
     ],
     "support": ["Asistență", "Raportează o problemă pe GitHub", "Menționează versiunile de Windows și ale aplicației și descrie ce s-a întâmplat. Rapoartele sunt publice, așa că nu include date personale."],
@@ -436,12 +436,12 @@
   "el": {
     "name": "Ελληνικά",
     "language": "Γλώσσα",
-    "home": ["Ένα απόφθεγμα την ημέρα.", "Ταπετσαρίες με καθημερινά αποφθέγματα για Windows 10 και 11, σε 40 γλώσσες."],
+    "home": ["Ένα απόφθεγμα την ημέρα.", "Ταπετσαρίες με καθημερινά αποφθέγματα για Windows 10 και 11, σε 40 γλώσσες.", "Επεξεργασία διάταξης, προαιρετικά βιογραφικά δημιουργών και ρυθμίσεις σε καρτέλες."],
     "copyright": ["Πνευματικά δικαιώματα", "Με επιφύλαξη όλων των δικαιωμάτων για το πρωτότυπο περιεχόμενο της εφαρμογής και του ιστοτόπου. Εξαιρείται το περιεχόμενο τρίτων."],
     "privacy": [
       "Απόρρητο",
       "Οι ρυθμίσεις, τα αγαπημένα και τα δικά σου αποφθέγματα μένουν στη συσκευή σου. Οι ταπετσαρίες με αποφθέγματα λειτουργούν χωρίς σύνδεση.",
-      "Αν ενεργοποιήσεις τα πορτρέτα των δημιουργών, το {app} τα ανακτά από τη Βικιπαίδεια και το {wikimedia}. Οι υπηρεσίες αυτές λαμβάνουν τη διεύθυνση IP σου.",
+      "Όταν είναι ενεργά τα πορτρέτα ή τα σύντομα βιογραφικά των δημιουργών, το {app} αντλεί το περιεχόμενο από τη Βικιπαίδεια και το {wikimedia}. Οι υπηρεσίες αυτές λαμβάνουν τη διεύθυνση IP σου.",
       "Ο ιστότοπος δεν χρησιμοποιεί εργαλεία ανάλυσης ή cookie παρακολούθησης. Το {github} τον φιλοξενεί και μπορεί να καταγράφει τη διεύθυνση IP σου."
     ],
     "support": ["Υποστήριξη", "Ανάφερε ένα πρόβλημα στο GitHub", "Ανάφερε τις εκδόσεις των Windows και της εφαρμογής και περίγραψε τι συνέβη. Οι αναφορές είναι δημόσιες· μην συμπεριλάβεις προσωπικά στοιχεία."],
@@ -450,12 +450,12 @@
   "cs": {
     "name": "Čeština",
     "language": "Jazyk",
-    "home": ["Každý den jeden citát.", "Tapety s denními citáty pro Windows 10 a 11 ve 40 jazycích."],
+    "home": ["Každý den jeden citát.", "Tapety s denními citáty pro Windows 10 a 11 ve 40 jazycích.", "Editor rozvržení, volitelné medailonky autorů a nastavení na kartách."],
     "copyright": ["Autorská práva", "Všechna práva k původnímu obsahu aplikace a webu jsou vyhrazena. Na obsah třetích stran se to nevztahuje."],
     "privacy": [
       "Soukromí",
       "Nastavení, oblíbené a vlastní citáty zůstávají v zařízení. Tapety s citáty fungují i bez připojení k internetu.",
-      "Pokud povolíte portréty autorů, {app} je stáhne z Wikipedie a {wikimedia}. Tyto služby získají vaši IP adresu.",
+      "Když jsou zapnuté portréty nebo krátké medailonky autorů, {app} získává tento obsah z Wikipedie a {wikimedia}. Tyto služby získají vaši IP adresu.",
       "Tento web nepoužívá analytické nástroje ani sledovací soubory cookie. Hostuje jej {github}, který může zaznamenat vaši IP adresu."
     ],
     "support": ["Podpora", "Nahlásit problém na GitHubu", "Uveďte verze Windows a aplikace a popište, co se stalo. Hlášení jsou veřejná, proto neuvádějte osobní údaje."],
@@ -464,12 +464,12 @@
   "sv": {
     "name": "Svenska",
     "language": "Språk",
-    "home": ["Ett citat om dagen.", "Skrivbordsbakgrunder med dagliga citat för Windows 10 och 11, på 40 språk."],
+    "home": ["Ett citat om dagen.", "Skrivbordsbakgrunder med dagliga citat för Windows 10 och 11, på 40 språk.", "Layoutredigerare, valfria författarpresentationer och inställningar i flikar."],
     "copyright": ["Upphovsrätt", "Alla rättigheter till appens och webbplatsens eget innehåll förbehålls. Innehåll från tredje part omfattas inte."],
     "privacy": [
       "Integritet",
       "Inställningar, favoriter och egna citat stannar på din enhet. Bakgrundsbilderna med citat fungerar utan internet.",
-      "Om du aktiverar författarporträtt hämtar {app} dem från Wikipedia och {wikimedia}. De tjänsterna får din IP-adress.",
+      "När författarporträtt eller korta författarpresentationer är aktiverade hämtar {app} innehållet från Wikipedia och {wikimedia}. De tjänsterna får din IP-adress.",
       "Webbplatsen använder inga analysverktyg eller spårningskakor. {github} är webbhotellet och kan logga din IP-adress."
     ],
     "support": ["Support", "Rapportera ett problem på GitHub", "Ange versionerna av Windows och appen och beskriv vad som hände. Rapporterna är offentliga, så lämna inga personuppgifter."],
@@ -478,12 +478,12 @@
   "hu": {
     "name": "Magyar",
     "language": "Nyelv",
-    "home": ["Naponta egy idézet.", "Háttérképek napi idézetekkel Windows 10 és 11 rendszerre, 40 nyelven."],
+    "home": ["Naponta egy idézet.", "Háttérképek napi idézetekkel Windows 10 és 11 rendszerre, 40 nyelven.", "Elrendezésszerkesztő, választható szerzői bemutatkozás és lapokra osztott beállítások."],
     "copyright": ["Szerzői jog", "Az alkalmazás és a webhely saját tartalmára minden jog fenntartva. Ez mások tartalmaira nem vonatkozik."],
     "privacy": [
       "Adatvédelem",
       "A beállítások, a kedvencek és a saját idézetek az eszközödön maradnak. Az idézetes háttérképek internet nélkül is működnek.",
-      "Ha bekapcsolod a szerzők portréit, a {app} a Wikipédia és a {wikimedia} szolgáltatásaitól tölti le a képeket. Ezek megkapják az IP-címedet.",
+      "Ha a szerzői portrék vagy rövid életrajzok be vannak kapcsolva, a {app} a Wikipédia és a {wikimedia} szolgáltatásaitól tölti le a tartalmat. Ezek megkapják az IP-címedet.",
       "Ez a webhely nem használ elemzőeszközöket és követősütiket. A tárhelyet biztosító {github} naplózhatja az IP-címedet."
     ],
     "support": ["Támogatás", "Hiba bejelentése a GitHubon", "Add meg a Windows és az alkalmazás verzióját, és írd le, mi történt. A bejelentések nyilvánosak, ezért személyes adatot ne adj meg."],
@@ -492,12 +492,12 @@
   "he": {
     "name": "עברית",
     "language": "שפה",
-    "home": ["ציטוט בכל יום.", "תמונות רקע עם ציטוטים יומיים ל־Windows 10 ו־11, ב־40 שפות."],
+    "home": ["ציטוט בכל יום.", "תמונות רקע עם ציטוטים יומיים ל־Windows 10 ו־11, ב־40 שפות.", "עורך פריסה, אפשרות להציג מידע על המחברים והגדרות בלשוניות."],
     "copyright": ["זכויות יוצרים", "כל הזכויות על התוכן המקורי של האפליקציה והאתר שמורות. ההודעה אינה חלה על תוכן של צדדים שלישיים."],
     "privacy": [
       "פרטיות",
       "הגדרות, מועדפים וציטוטים שהוספתם נשארים במכשיר שלכם. תמונות הרקע עם הציטוטים פועלות גם ללא אינטרנט.",
-      "אם תפעילו תמונות מחברים, {app} יוריד אותן מוויקיפדיה ומ־{wikimedia}. השירותים האלה יקבלו את כתובת ה־IP שלכם.",
+      "כשתמונות המחברים או תיאורים קצרים שלהם מופעלים, {app} מוריד את התוכן מוויקיפדיה ומ־{wikimedia}. השירותים האלה מקבלים את כתובת ה־IP שלכם.",
       "האתר אינו משתמש בכלי ניתוח או בעוגיות מעקב. האתר מאוחסן ב־{github}, שעשוי לתעד את כתובת ה־IP שלכם."
     ],
     "support": ["תמיכה", "דיווח על בעיה ב־GitHub", "ציינו את הגרסה של Windows ואת גרסת האפליקציה, ותארו מה קרה. הדיווחים פומביים, לכן אל תכללו מידע אישי."],
@@ -506,12 +506,12 @@
   "fi": {
     "name": "Suomi",
     "language": "Kieli",
-    "home": ["Lainaus päivässä.", "Taustakuvia päivittäisillä lainauksilla Windows 10:lle ja 11:lle, 40 kielellä."],
+    "home": ["Lainaus päivässä.", "Taustakuvia päivittäisillä lainauksilla Windows 10:lle ja 11:lle, 40 kielellä.", "Asettelun muokkaus, valinnaiset kirjailijaesittelyt ja asetukset välilehdillä."],
     "copyright": ["Tekijänoikeus", "Kaikki oikeudet sovelluksen ja sivuston omaan sisältöön pidätetään. Tämä ei koske kolmansien osapuolten sisältöä."],
     "privacy": [
       "Tietosuoja",
       "Asetukset, suosikit ja omat lainaukset pysyvät laitteellasi. Lainauksia näyttävät taustakuvat toimivat ilman verkkoyhteyttä.",
-      "Jos otat käyttöön kirjoittajien muotokuvat, {app} hakee ne Wikipedian ja {wikimedia}n kautta. Nämä palvelut saavat IP-osoitteesi.",
+      "Kun kirjoittajien muotokuvat tai lyhyet esittelyt ovat käytössä, {app} hakee sisällön Wikipedian ja {wikimedia}n kautta. Nämä palvelut saavat IP-osoitteesi.",
       "Sivusto ei käytä analytiikkatyökaluja eikä seurantaevästeitä. Sivuston ylläpitäjä {github} saattaa kirjata IP-osoitteesi."
     ],
     "support": ["Tuki", "Ilmoita ongelmasta GitHubissa", "Kerro Windowsin ja sovelluksen versiot ja kuvaile, mitä tapahtui. Ilmoitukset ovat julkisia, joten älä lisää henkilötietoja."],
@@ -520,12 +520,12 @@
   "da": {
     "name": "Dansk",
     "language": "Sprog",
-    "home": ["Et citat om dagen.", "Baggrunde med daglige citater til Windows 10 og 11 på 40 sprog."],
+    "home": ["Et citat om dagen.", "Baggrunde med daglige citater til Windows 10 og 11 på 40 sprog.", "Redigér layoutet, vælg korte forfatterbiografier, og find indstillingerne i faner."],
     "copyright": ["Ophavsret", "Alle rettigheder til appens og webstedets eget indhold forbeholdes. Tredjepartsindhold er ikke omfattet."],
     "privacy": [
       "Privatliv",
       "Indstillinger, favoritter og egne citater bliver på din enhed. Baggrundene med citater virker uden internet.",
-      "Hvis du slår forfatterportrætter til, henter {app} dem fra Wikipedia og {wikimedia}. De tjenester modtager din IP-adresse.",
+      "Når forfatterportrætter eller korte biografier er slået til, henter {app} indholdet fra Wikipedia og {wikimedia}. De tjenester modtager din IP-adresse.",
       "Webstedet bruger hverken analyseværktøjer eller sporingscookies. {github} er vært for webstedet og kan logge din IP-adresse."
     ],
     "support": ["Support", "Meld et problem på GitHub", "Angiv versionerne af Windows og appen, og beskriv, hvad der skete. Rapporter er offentlige, så undlad personlige oplysninger."],
@@ -534,12 +534,12 @@
   "no": {
     "name": "Norsk",
     "language": "Språk",
-    "home": ["Et sitat om dagen.", "Bakgrunnsbilder med daglige sitater for Windows 10 og 11, på 40 språk."],
+    "home": ["Et sitat om dagen.", "Bakgrunnsbilder med daglige sitater for Windows 10 og 11, på 40 språk.", "Rediger oppsettet, velg korte forfatterbiografier og finn innstillingene i faner."],
     "copyright": ["Opphavsrett", "Alle rettigheter til appens og nettstedets eget innhold er forbeholdt. Dette gjelder ikke innhold fra tredjeparter."],
     "privacy": [
       "Personvern",
       "Innstillinger, favoritter og egne sitater blir på enheten din. Bakgrunnsbildene med sitater fungerer uten internett.",
-      "Hvis du slår på forfatterportretter, henter {app} dem fra Wikipedia og {wikimedia}. Disse tjenestene får IP-adressen din.",
+      "Når forfatterportretter eller korte biografier er slått på, henter {app} innholdet fra Wikipedia og {wikimedia}. Disse tjenestene får IP-adressen din.",
       "Nettstedet bruker verken analyseverktøy eller informasjonskapsler for sporing. {github} er vert for nettstedet og kan logge IP-adressen din."
     ],
     "support": ["Hjelp", "Meld fra om et problem på GitHub", "Oppgi Windows-versjonen og appversjonen, og beskriv hva som skjedde. Rapportene er offentlige, så ikke ta med personopplysninger."],
@@ -548,12 +548,12 @@
   "ms": {
     "name": "Bahasa Melayu",
     "language": "Bahasa",
-    "home": ["Satu petikan sehari.", "Kertas dinding dengan petikan harian untuk Windows 10 dan 11, dalam 40 bahasa."],
+    "home": ["Satu petikan sehari.", "Kertas dinding dengan petikan harian untuk Windows 10 dan 11, dalam 40 bahasa.", "Penyunting reka letak, biografi pengarang pilihan dan tetapan mengikut tab."],
     "copyright": ["Hak cipta", "Hak cipta terpelihara untuk kandungan asal aplikasi dan laman ini. Kandungan pihak ketiga tidak termasuk."],
     "privacy": [
       "Privasi",
       "Tetapan, kegemaran dan petikan yang anda tambah kekal pada peranti anda. Kertas dinding dengan petikan berfungsi tanpa internet.",
-      "Jika anda menghidupkan potret pengarang, {app} mendapatkannya daripada Wikipedia dan {wikimedia}. Perkhidmatan itu menerima alamat IP anda.",
+      "Apabila potret atau biografi ringkas pengarang dihidupkan, {app} mendapatkan kandungan itu daripada Wikipedia dan {wikimedia}. Perkhidmatan tersebut menerima alamat IP anda.",
       "Laman ini tidak menggunakan alat analitik atau kuki penjejakan. Laman dihoskan oleh {github}, yang mungkin merekodkan alamat IP anda."
     ],
     "support": ["Sokongan", "Laporkan masalah di GitHub", "Nyatakan versi Windows, versi aplikasi dan apa yang berlaku. Laporan boleh dilihat oleh umum, jadi jangan sertakan maklumat peribadi."],
