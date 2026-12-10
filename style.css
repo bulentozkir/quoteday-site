@@ -64,10 +64,19 @@ a {
   text-decoration: none;
 }
 
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem 1rem;
+  margin-inline-start: auto;
+  font-size: 0.9375rem;
+}
+
 .language {
   position: relative;
   color: var(--muted);
-  font-size: 0.9375rem;
 }
 
 .language summary {

@@ -2,6 +2,7 @@
   "en": {
     "name": "English",
     "language": "Language",
+    "store": "Buy on Microsoft Store",
     "home": ["A quote a day.", "Daily quote wallpapers for Windows 10 and 11, in 40 languages.", "Layout editor, optional author bios, and tabbed settings."],
     "copyright": ["Copyright", "All rights reserved for original app and site content. Third-party content is excluded."],
     "privacy": [
@@ -16,6 +17,7 @@
   "zh-Hans": {
     "name": "简体中文",
     "language": "语言",
+    "store": "在 Microsoft Store 购买",
     "home": ["每日一语。", "适用于 Windows 10 和 11 的每日语录壁纸，支持 40 种语言。", "新增布局编辑器、可选作者简介和分页设置。"],
     "copyright": ["版权", "保留应用和本网站原创内容的一切权利。第三方内容不在此列。"],
     "privacy": [
@@ -30,6 +32,7 @@
   "zh-Hant": {
     "name": "繁體中文",
     "language": "語言",
+    "store": "在 Microsoft Store 購買",
     "home": ["每日一語。", "適用於 Windows 10 和 11 的每日語錄桌布，支援 40 種語言。", "新增版面編輯器、可選的作者簡介和分頁設定。"],
     "copyright": ["著作權", "保留應用程式及本網站原創內容的一切權利。第三方內容不在此限。"],
     "privacy": [
@@ -44,6 +47,7 @@
   "hi": {
     "name": "हिन्दी",
     "language": "भाषा",
+    "store": "Microsoft Store से खरीदें",
     "home": ["हर दिन एक उद्धरण।", "Windows 10 और 11 के लिए 40 भाषाओं में रोज़ नए उद्धरण वाले वॉलपेपर।", "लेआउट बदलें, लेखक का संक्षिप्त परिचय दिखाएँ और टैब में सेटिंग देखें।"],
     "copyright": ["कॉपीराइट", "ऐप और साइट की मूल सामग्री के सभी अधिकार सुरक्षित हैं। तीसरे पक्ष की सामग्री इसमें शामिल नहीं है।"],
     "privacy": [
@@ -58,6 +62,7 @@
   "es": {
     "name": "Español",
     "language": "Idioma",
+    "store": "Comprar en Microsoft Store",
     "home": ["Una cita al día.", "Fondos de pantalla con citas diarias para Windows 10 y 11, en 40 idiomas.", "Editor de diseño, biografías opcionales y ajustes por pestañas."],
     "copyright": ["Derechos de autor", "Todos los derechos reservados sobre el contenido original de la aplicación y el sitio. Se excluye el contenido de terceros."],
     "privacy": [
@@ -72,6 +77,7 @@
   "fr": {
     "name": "Français",
     "language": "Langue",
+    "store": "Acheter sur le Microsoft Store",
     "home": ["Une citation par jour.", "Des fonds d’écran avec une citation par jour pour Windows 10 et 11, en 40 langues.", "Éditeur de mise en page, biographies facultatives et réglages par onglets."],
     "copyright": ["Droits d’auteur", "Tous droits réservés sur le contenu original de l’application et du site. Les contenus de tiers sont exclus."],
     "privacy": [
@@ -86,6 +92,7 @@
   "ar": {
     "name": "العربية",
     "language": "اللغة",
+    "store": "شراء من Microsoft Store",
     "home": ["اقتباس كل يوم.", "خلفيات باقتباسات يومية لنظامي Windows 10 و11، بـ40 لغة.", "محرّر للتخطيط، ونبذات اختيارية عن المؤلفين، وإعدادات منظّمة في تبويبات."],
     "copyright": ["حقوق النشر", "جميع الحقوق محفوظة للمحتوى الأصلي في التطبيق والموقع. لا يشمل ذلك محتوى الجهات الأخرى."],
     "privacy": [
@@ -100,6 +107,7 @@
   "bn": {
     "name": "বাংলা",
     "language": "ভাষা",
+    "store": "Microsoft Store থেকে কিনুন",
     "home": ["প্রতিদিন একটি উদ্ধৃতি।", "Windows 10 ও 11-এর জন্য ৪০টি ভাষায় প্রতিদিনের উদ্ধৃতি-সহ ওয়ালপেপার।", "বিন্যাস বদলানোর সুবিধা, ঐচ্ছিক লেখক পরিচিতি ও ট্যাবে সাজানো সেটিংস।"],
     "copyright": ["কপিরাইট", "অ্যাপ ও সাইটের নিজস্ব বিষয়বস্তুর সব অধিকার সংরক্ষিত। তৃতীয় পক্ষের বিষয়বস্তু এর অন্তর্ভুক্ত নয়।"],
     "privacy": [
@@ -114,6 +122,7 @@
   "pt": {
     "name": "Português",
     "language": "Idioma",
+    "store": "Comprar na Microsoft Store",
     "home": ["Uma citação por dia.", "Papéis de parede com citações diárias para Windows 10 e 11, em 40 idiomas.", "Editor de layout, biografias opcionais e configurações em abas."],
     "copyright": ["Direitos autorais", "Todos os direitos reservados sobre o conteúdo original do aplicativo e do site. O conteúdo de terceiros não está incluído."],
     "privacy": [
@@ -128,6 +137,7 @@
   "ru": {
     "name": "Русский",
     "language": "Язык",
+    "store": "Купить в Microsoft Store",
     "home": ["Цитата на каждый день.", "Обои с ежедневными цитатами для Windows 10 и 11 на 40 языках.", "Редактор компоновки, краткие биографии по желанию и настройки с вкладками."],
     "copyright": ["Авторские права", "Все права на оригинальные материалы приложения и сайта защищены. Это не относится к сторонним материалам."],
     "privacy": [
@@ -142,6 +152,7 @@
   "ur": {
     "name": "اردو",
     "language": "زبان",
+    "store": "Microsoft Store سے خریدیں",
     "home": ["ہر روز ایک اقتباس۔", "Windows 10 اور 11 کے لیے 40 زبانوں میں روزانہ اقتباس والے وال پیپر۔", "ترتیب بدلنے کا ایڈیٹر، مصنفین کا اختیاری تعارف اور ٹیبز میں ترتیبات۔"],
     "copyright": ["حقوقِ اشاعت", "ایپ اور ویب سائٹ کے اصل مواد کے تمام حقوق محفوظ ہیں۔ اس میں تیسرے فریق کا مواد شامل نہیں۔"],
     "privacy": [
@@ -156,6 +167,7 @@
   "id": {
     "name": "Bahasa Indonesia",
     "language": "Bahasa",
+    "store": "Beli di Microsoft Store",
     "home": ["Satu kutipan setiap hari.", "Wallpaper kutipan harian untuk Windows 10 dan 11, dalam 40 bahasa.", "Editor tata letak, biografi penulis opsional, dan pengaturan bertab."],
     "copyright": ["Hak cipta", "Seluruh hak atas konten asli aplikasi dan situs dilindungi. Ini tidak mencakup konten pihak ketiga."],
     "privacy": [
@@ -170,6 +182,7 @@
   "de": {
     "name": "Deutsch",
     "language": "Sprache",
+    "store": "Im Microsoft Store kaufen",
     "home": ["Jeden Tag ein Zitat.", "Hintergrundbilder mit täglichen Zitaten für Windows 10 und 11, in 40 Sprachen.", "Layout-Editor, optionale Kurzbiografien und Einstellungen mit Registerkarten."],
     "copyright": ["Urheberrecht", "Alle Rechte an den eigenen Inhalten der App und der Website sind vorbehalten. Inhalte Dritter sind davon ausgenommen."],
     "privacy": [
@@ -184,6 +197,7 @@
   "ja": {
     "name": "日本語",
     "language": "言語",
+    "store": "Microsoft Store で購入",
     "home": ["一日ひとこと。", "40 言語に対応した、Windows 10・11 向けの日替わり名言壁紙。", "レイアウト編集、著者の略歴の表示切り替え、タブ付きの設定画面。"],
     "copyright": ["著作権", "アプリと本サイトのオリジナルコンテンツに関するすべての権利を留保します。第三者のコンテンツは対象外です。"],
     "privacy": [
@@ -198,6 +212,7 @@
   "sw": {
     "name": "Kiswahili",
     "language": "Lugha",
+    "store": "Nunua kwenye Microsoft Store",
     "home": ["Nukuu moja kila siku.", "Mandharinyuma ya Windows 10 na 11 yenye nukuu za kila siku katika lugha 40.", "Hariri mpangilio, chagua kama utaonyesha wasifu wa waandishi, na tumia mipangilio iliyopangwa kwa vichupo."],
     "copyright": ["Hakimiliki", "Haki zote za maudhui asilia ya programu na tovuti zimehifadhiwa. Maudhui ya wahusika wengine hayajumuishwi."],
     "privacy": [
@@ -212,6 +227,7 @@
   "mr": {
     "name": "मराठी",
     "language": "भाषा",
+    "store": "Microsoft Store वरून खरेदी करा",
     "home": ["रोज एक सुविचार.", "Windows 10 आणि 11 साठी ४० भाषांमध्ये रोजच्या सुविचारांचे वॉलपेपर.", "मांडणी बदलण्याची सोय, लेखकांचा ऐच्छिक परिचय आणि टॅबमध्ये मांडलेली सेटिंग्ज."],
     "copyright": ["प्रताधिकार", "ॲप आणि संकेतस्थळाच्या मूळ मजकुराचे सर्व हक्क राखीव आहेत. तृतीय पक्षाची सामग्री यात समाविष्ट नाही."],
     "privacy": [
@@ -226,6 +242,7 @@
   "te": {
     "name": "తెలుగు",
     "language": "భాష",
+    "store": "Microsoft Storeలో కొనండి",
     "home": ["రోజుకో సూక్తి.", "Windows 10, 11 కోసం 40 భాషల్లో రోజువారీ సూక్తులతో వాల్‌పేపర్లు.", "లేఅవుట్ ఎడిటర్, ఐచ్ఛిక రచయిత పరిచయాలు, ట్యాబ్‌లలో సెట్టింగ్‌లు."],
     "copyright": ["కాపీరైట్", "యాప్, వెబ్‌సైట్‌లోని సొంత కంటెంట్‌పై అన్ని హక్కులూ రిజర్వ్ చేయబడ్డాయి. ఇతరుల కంటెంట్‌కు ఇది వర్తించదు."],
     "privacy": [
@@ -240,6 +257,7 @@
   "tr": {
     "name": "Türkçe",
     "language": "Dil",
+    "store": "Microsoft Store’dan satın al",
     "home": ["Her güne bir söz.", "Windows 10 ve 11 için 40 dilde günlük alıntılar içeren duvar kâğıtları.", "Yerleşim düzenleyicisi, isteğe bağlı kısa yazar bilgileri ve sekmeli ayarlar."],
     "copyright": ["Telif hakkı", "Uygulama ve sitedeki özgün içeriğin tüm hakları saklıdır. Üçüncü taraf içerikleri buna dahil değildir."],
     "privacy": [
@@ -254,6 +272,7 @@
   "ta": {
     "name": "தமிழ்",
     "language": "மொழி",
+    "store": "Microsoft Store இல் வாங்கவும்",
     "home": ["தினம் ஒரு மேற்கோள்.", "Windows 10, 11க்காக 40 மொழிகளில் தினசரி மேற்கோள்களுடன் கூடிய பின்னணிப் படங்கள்.", "தளவமைப்புத் திருத்தி, விருப்பப்படி காட்டக்கூடிய எழுத்தாளர் அறிமுகம், தாவல்களில் அமைப்புகள்."],
     "copyright": ["பதிப்புரிமை", "செயலி மற்றும் தளத்தின் சொந்த உள்ளடக்கத்திற்கான அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை. மூன்றாம் தரப்பு உள்ளடக்கம் இதில் சேராது."],
     "privacy": [
@@ -268,6 +287,7 @@
   "vi": {
     "name": "Tiếng Việt",
     "language": "Ngôn ngữ",
+    "store": "Mua trên Microsoft Store",
     "home": ["Mỗi ngày một câu trích dẫn.", "Hình nền trích dẫn hằng ngày cho Windows 10 và 11, với 40 ngôn ngữ.", "Chỉnh bố cục, tùy chọn hiện tiểu sử tác giả và cài đặt theo thẻ."],
     "copyright": ["Bản quyền", "Bảo lưu mọi quyền đối với nội dung gốc của ứng dụng và trang web. Không áp dụng cho nội dung của bên thứ ba."],
     "privacy": [
@@ -282,6 +302,7 @@
   "ko": {
     "name": "한국어",
     "language": "언어",
+    "store": "Microsoft Store에서 구매",
     "home": ["하루 한 문장.", "40개 언어를 지원하는 Windows 10 및 11용 일일 명언 배경 화면.", "레이아웃 편집, 저자 소개 표시 옵션, 탭으로 나눈 설정."],
     "copyright": ["저작권", "앱과 사이트의 자체 콘텐츠에 대한 모든 권리를 보유합니다. 제3자 콘텐츠에는 적용되지 않습니다."],
     "privacy": [
@@ -296,6 +317,7 @@
   "it": {
     "name": "Italiano",
     "language": "Lingua",
+    "store": "Acquista su Microsoft Store",
     "home": ["Una citazione al giorno.", "Sfondi con citazioni quotidiane per Windows 10 e 11, in 40 lingue.", "Editor del layout, biografie facoltative e impostazioni a schede."],
     "copyright": ["Diritto d’autore", "Tutti i diritti sui contenuti originali dell’app e del sito sono riservati. I contenuti di terzi sono esclusi."],
     "privacy": [
@@ -310,6 +332,7 @@
   "th": {
     "name": "ไทย",
     "language": "ภาษา",
+    "store": "ซื้อใน Microsoft Store",
     "home": ["วันละหนึ่งคำคม", "วอลเปเปอร์คำคมรายวันสำหรับ Windows 10 และ 11 รองรับ 40 ภาษา", "ปรับการจัดวาง เลือกแสดงประวัติผู้เขียน และเข้าถึงการตั้งค่าตามแท็บ"],
     "copyright": ["ลิขสิทธิ์", "สงวนสิทธิ์ทั้งหมดในเนื้อหาต้นฉบับของแอปและเว็บไซต์ ไม่รวมเนื้อหาของบุคคลที่สาม"],
     "privacy": [
@@ -324,6 +347,7 @@
   "gu": {
     "name": "ગુજરાતી",
     "language": "ભાષા",
+    "store": "Microsoft Store પરથી ખરીદો",
     "home": ["દરરોજ એક સુવિચાર.", "Windows 10 અને 11 માટે 40 ભાષામાં રોજના સુવિચાર સાથેનાં વૉલપેપર.", "ગોઠવણી બદલવાની સુવિધા, વૈકલ્પિક લેખક પરિચય અને ટૅબમાં સેટિંગ."],
     "copyright": ["કૉપિરાઇટ", "ઍપ અને સાઇટની મૂળ સામગ્રીના તમામ હકો અનામત છે. તેમાં તૃતીય પક્ષની સામગ્રી સામેલ નથી."],
     "privacy": [
@@ -338,6 +362,7 @@
   "fa": {
     "name": "فارسی",
     "language": "زبان",
+    "store": "خرید از Microsoft Store",
     "home": ["هر روز یک نقل‌قول.", "تصویر پس‌زمینه با نقل‌قول روزانه برای Windows 10 و 11، به ۴۰ زبان.", "ویرایش چیدمان، معرفی اختیاری نویسنده و تنظیمات زبانه‌بندی‌شده."],
     "copyright": ["حق نشر", "تمام حقوق محتوای اصلی برنامه و وب‌سایت محفوظ است. این حکم شامل محتوای اشخاص ثالث نمی‌شود."],
     "privacy": [
@@ -352,6 +377,7 @@
   "pl": {
     "name": "Polski",
     "language": "Język",
+    "store": "Kup w Microsoft Store",
     "home": ["Cytat na każdy dzień.", "Tapety z codziennymi cytatami dla Windows 10 i 11, w 40 językach.", "Edytor układu, opcjonalne biogramy autorów i ustawienia na kartach."],
     "copyright": ["Prawa autorskie", "Wszelkie prawa do oryginalnych treści aplikacji i witryny są zastrzeżone. Nie dotyczy to treści osób trzecich."],
     "privacy": [
@@ -366,6 +392,7 @@
   "uk": {
     "name": "Українська",
     "language": "Мова",
+    "store": "Купити в Microsoft Store",
     "home": ["Щодня нова цитата.", "Шпалери зі щоденними цитатами для Windows 10 і 11, 40 мовами.", "Редактор розташування, короткі довідки про авторів за бажанням і налаштування з вкладками."],
     "copyright": ["Авторське право", "Усі права на оригінальний вміст застосунку й сайту захищено. Це не стосується сторонніх матеріалів."],
     "privacy": [
@@ -380,6 +407,7 @@
   "ml": {
     "name": "മലയാളം",
     "language": "ഭാഷ",
+    "store": "Microsoft Store-ൽ നിന്ന് വാങ്ങുക",
     "home": ["ദിവസവും ഒരു ഉദ്ധരണി.", "Windows 10, 11 എന്നിവയ്ക്കായി 40 ഭാഷകളിൽ ദിവസേനയുള്ള ഉദ്ധരണി വാൾപേപ്പറുകൾ.", "ലേഔട്ട് എഡിറ്റർ, വേണമെങ്കിൽ രചയിതാവിന്റെ ചെറു പരിചയം, ടാബുകളിലെ ക്രമീകരണങ്ങൾ."],
     "copyright": ["പകർപ്പവകാശം", "ആപ്പിന്റെയും സൈറ്റിന്റെയും തനത് ഉള്ളടക്കത്തിന്റെ എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം. മൂന്നാം കക്ഷിയുടെ ഉള്ളടക്കം ഇതിൽ ഉൾപ്പെടുന്നില്ല."],
     "privacy": [
@@ -394,6 +422,7 @@
   "kn": {
     "name": "ಕನ್ನಡ",
     "language": "ಭಾಷೆ",
+    "store": "Microsoft Store ನಲ್ಲಿ ಖರೀದಿಸಿ",
     "home": ["ದಿನಕ್ಕೊಂದು ಉಲ್ಲೇಖ.", "Windows 10 ಮತ್ತು 11 ಗಾಗಿ 40 ಭಾಷೆಗಳಲ್ಲಿ ದಿನನಿತ್ಯದ ಉಲ್ಲೇಖಗಳ ವಾಲ್‌ಪೇಪರ್‌ಗಳು.", "ವಿನ್ಯಾಸ ಸಂಪಾದಕ, ಐಚ್ಛಿಕ ಲೇಖಕರ ಪರಿಚಯ ಮತ್ತು ಟ್ಯಾಬ್‌ಗಳಲ್ಲಿರುವ ಸೆಟ್ಟಿಂಗ್‌ಗಳು."],
     "copyright": ["ಕೃತಿಸ್ವಾಮ್ಯ", "ಆ್ಯಪ್ ಮತ್ತು ತಾಣದ ಮೂಲ ವಿಷಯದ ಎಲ್ಲ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ. ಮೂರನೇ ವ್ಯಕ್ತಿಯ ವಿಷಯ ಇದಕ್ಕೆ ಒಳಪಡುವುದಿಲ್ಲ."],
     "privacy": [
@@ -408,6 +437,7 @@
   "nl": {
     "name": "Nederlands",
     "language": "Taal",
+    "store": "Kopen in de Microsoft Store",
     "home": ["Elke dag een citaat.", "Bureaubladachtergronden met dagelijkse citaten voor Windows 10 en 11, in 40 talen.", "Bewerkbare indeling, optionele auteursbio’s en instellingen in tabbladen."],
     "copyright": ["Auteursrecht", "Alle rechten op de oorspronkelijke inhoud van de app en de site zijn voorbehouden. Inhoud van derden valt hier niet onder."],
     "privacy": [
@@ -422,6 +452,7 @@
   "ro": {
     "name": "Română",
     "language": "Limbă",
+    "store": "Cumpără din Microsoft Store",
     "home": ["Un citat pe zi.", "Imagini de fundal cu citate zilnice pentru Windows 10 și 11, în 40 de limbi.", "Editor de aranjare, biografii opționale și setări pe file."],
     "copyright": ["Drepturi de autor", "Toate drepturile asupra conținutului original al aplicației și al site-ului sunt rezervate. Conținutul terților nu este inclus."],
     "privacy": [
@@ -436,6 +467,7 @@
   "el": {
     "name": "Ελληνικά",
     "language": "Γλώσσα",
+    "store": "Αγορά από το Microsoft Store",
     "home": ["Ένα απόφθεγμα την ημέρα.", "Ταπετσαρίες με καθημερινά αποφθέγματα για Windows 10 και 11, σε 40 γλώσσες.", "Επεξεργασία διάταξης, προαιρετικά βιογραφικά δημιουργών και ρυθμίσεις σε καρτέλες."],
     "copyright": ["Πνευματικά δικαιώματα", "Με επιφύλαξη όλων των δικαιωμάτων για το πρωτότυπο περιεχόμενο της εφαρμογής και του ιστοτόπου. Εξαιρείται το περιεχόμενο τρίτων."],
     "privacy": [
@@ -450,6 +482,7 @@
   "cs": {
     "name": "Čeština",
     "language": "Jazyk",
+    "store": "Koupit v Microsoft Store",
     "home": ["Každý den jeden citát.", "Tapety s denními citáty pro Windows 10 a 11 ve 40 jazycích.", "Editor rozvržení, volitelné medailonky autorů a nastavení na kartách."],
     "copyright": ["Autorská práva", "Všechna práva k původnímu obsahu aplikace a webu jsou vyhrazena. Na obsah třetích stran se to nevztahuje."],
     "privacy": [
@@ -464,6 +497,7 @@
   "sv": {
     "name": "Svenska",
     "language": "Språk",
+    "store": "Köp i Microsoft Store",
     "home": ["Ett citat om dagen.", "Skrivbordsbakgrunder med dagliga citat för Windows 10 och 11, på 40 språk.", "Layoutredigerare, valfria författarpresentationer och inställningar i flikar."],
     "copyright": ["Upphovsrätt", "Alla rättigheter till appens och webbplatsens eget innehåll förbehålls. Innehåll från tredje part omfattas inte."],
     "privacy": [
@@ -478,6 +512,7 @@
   "hu": {
     "name": "Magyar",
     "language": "Nyelv",
+    "store": "Vásárlás a Microsoft Store-ban",
     "home": ["Naponta egy idézet.", "Háttérképek napi idézetekkel Windows 10 és 11 rendszerre, 40 nyelven.", "Elrendezésszerkesztő, választható szerzői bemutatkozás és lapokra osztott beállítások."],
     "copyright": ["Szerzői jog", "Az alkalmazás és a webhely saját tartalmára minden jog fenntartva. Ez mások tartalmaira nem vonatkozik."],
     "privacy": [
@@ -492,6 +527,7 @@
   "he": {
     "name": "עברית",
     "language": "שפה",
+    "store": "רכישה ב־Microsoft Store",
     "home": ["ציטוט בכל יום.", "תמונות רקע עם ציטוטים יומיים ל־Windows 10 ו־11, ב־40 שפות.", "עורך פריסה, אפשרות להציג מידע על המחברים והגדרות בלשוניות."],
     "copyright": ["זכויות יוצרים", "כל הזכויות על התוכן המקורי של האפליקציה והאתר שמורות. ההודעה אינה חלה על תוכן של צדדים שלישיים."],
     "privacy": [
@@ -506,6 +542,7 @@
   "fi": {
     "name": "Suomi",
     "language": "Kieli",
+    "store": "Osta Microsoft Storesta",
     "home": ["Lainaus päivässä.", "Taustakuvia päivittäisillä lainauksilla Windows 10:lle ja 11:lle, 40 kielellä.", "Asettelun muokkaus, valinnaiset kirjailijaesittelyt ja asetukset välilehdillä."],
     "copyright": ["Tekijänoikeus", "Kaikki oikeudet sovelluksen ja sivuston omaan sisältöön pidätetään. Tämä ei koske kolmansien osapuolten sisältöä."],
     "privacy": [
@@ -520,6 +557,7 @@
   "da": {
     "name": "Dansk",
     "language": "Sprog",
+    "store": "Køb i Microsoft Store",
     "home": ["Et citat om dagen.", "Baggrunde med daglige citater til Windows 10 og 11 på 40 sprog.", "Redigér layoutet, vælg korte forfatterbiografier, og find indstillingerne i faner."],
     "copyright": ["Ophavsret", "Alle rettigheder til appens og webstedets eget indhold forbeholdes. Tredjepartsindhold er ikke omfattet."],
     "privacy": [
@@ -534,6 +572,7 @@
   "no": {
     "name": "Norsk",
     "language": "Språk",
+    "store": "Kjøp i Microsoft Store",
     "home": ["Et sitat om dagen.", "Bakgrunnsbilder med daglige sitater for Windows 10 og 11, på 40 språk.", "Rediger oppsettet, velg korte forfatterbiografier og finn innstillingene i faner."],
     "copyright": ["Opphavsrett", "Alle rettigheter til appens og nettstedets eget innhold er forbeholdt. Dette gjelder ikke innhold fra tredjeparter."],
     "privacy": [
@@ -548,6 +587,7 @@
   "ms": {
     "name": "Bahasa Melayu",
     "language": "Bahasa",
+    "store": "Beli di Microsoft Store",
     "home": ["Satu petikan sehari.", "Kertas dinding dengan petikan harian untuk Windows 10 dan 11, dalam 40 bahasa.", "Penyunting reka letak, biografi pengarang pilihan dan tetapan mengikut tab."],
     "copyright": ["Hak cipta", "Hak cipta terpelihara untuk kandungan asal aplikasi dan laman ini. Kandungan pihak ketiga tidak termasuk."],
     "privacy": [

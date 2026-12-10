@@ -2,6 +2,7 @@
 
 Static GitHub Pages site for QuoteWall, a daily quote wallpaper app for Windows.
 The homepage, copyright, privacy, support, and license pages are available in the app's 40 languages.
+Every page links to the Microsoft Store listing in its header.
 
 ## Preview
 

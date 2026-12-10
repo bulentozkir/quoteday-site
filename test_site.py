@@ -71,6 +71,15 @@ class SiteTests(unittest.TestCase):
                     stylesheets = [link["href"] for link in page.tags["link"] if link["rel"] == "stylesheet"]
                     self.assertEqual([urljoin(current, link) for link in stylesheets], [BASE + "style.css"])
 
+    def test_every_page_links_to_the_shared_store_listing(self):
+        listing = "https://apps.microsoft.com/detail/9N9WD1ZC5W95?ocid=pdpshare&hl=en-US&gl=IN"
+        for locale in self.locales:
+            for route in ROUTES:
+                with self.subTest(locale=locale, route=route):
+                    page = Page(self.output / url(locale, route).removeprefix(BASE) / "index.html")
+                    links = [a["href"] for a in page.tags["a"] if a.get("class") == "store-link"]
+                    self.assertEqual(links, [listing])
+
     def test_every_homepage_has_all_preview_choices_and_local_assets(self):
         choices = {"light", "dark", "contrast-light", "contrast-dark"}
         for locale in self.locales:

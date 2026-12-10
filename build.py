@@ -11,6 +11,7 @@ RTL = {"ar", "fa", "he", "ur"}
 APP = "QuoteWall"
 APP_TITLE = "QuoteWall - Daily Quote Wallpaper"
 APPEARANCES = ("light", "dark", "contrast-light", "contrast-dark")
+STORE_URL = "https://apps.microsoft.com/detail/9N9WD1ZC5W95?ocid=pdpshare&hl=en-US&gl=IN"
 ISSUES = "https://github.com/bulentozkir/quoteday-site/issues/new"
 POLICY_LINKS = {
     "app": f"<bdi>{APP}</bdi>",
@@ -150,12 +151,15 @@ def render(locales, locale, page, preview, version):
 <body>
   <header class="wrap site-header">
     <a class="brand" href="{page_link(current, locale, "home")}" dir="ltr">{APP}</a>
-    <details class="language">
-      <summary>{escape(copy["language"])}: <bdi>{escape(copy["name"])}</bdi></summary>
-      <ul>
+    <div class="header-actions">
+      <a class="store-link" href="{escape(STORE_URL)}">{escape(copy["store"])}</a>
+      <details class="language">
+        <summary>{escape(copy["language"])}: <bdi>{escape(copy["name"])}</bdi></summary>
+        <ul>
           {language_menu}
-      </ul>
-    </details>
+        </ul>
+      </details>
+    </div>
   </header>
   <main class="wrap page-{page}">
     <h1>{escape(heading)}</h1>
@@ -179,7 +183,7 @@ def build(output):
     preview_labels = json.loads((ROOT / "preview-labels.json").read_text(encoding="utf-8"))
     preview_quotes = json.loads((ROOT / "preview-quotes.json").read_text(encoding="utf-8"))
     for code, copy in locales.items():
-        for field in ("name", "language"):
+        for field in ("name", "language", "store"):
             if not isinstance(copy.get(field), str) or not copy[field].strip():
                 raise ValueError(f"{code}: {field} must be non-empty text")
         for page, length in PAGES.items():
