@@ -1,0 +1,57 @@
+{
+  "version": "0.0.1",
+  "themes": {
+    "editorial-serif": ["Editorial Serif", "shakespeare"],
+    "swiss-minimal": ["Swiss Minimal", "austen"],
+    "stoic-monolith": ["Stoic Monolith", "douglass"],
+    "zen-margin": ["Zen Margin", "dickinson"],
+    "gallery-frame": ["Gallery Frame", "wilde"],
+    "manuscript-quote": ["Manuscript Quote", "shakespeare"],
+    "modern-card": ["Modern Card", "austen"],
+    "architectural-grid": ["Architectural Grid", "douglass"],
+    "classic-bookplate": ["Classic Bookplate", "dickinson"],
+    "minimal-split-banner": ["Minimal Split Banner", "wilde"]
+  },
+  "quotes": {
+    "shakespeare": {
+      "author": "William Shakespeare",
+      "category": "Mindset & Reflection",
+      "work": "Julius Caesar",
+      "source": "https://www.gutenberg.org/ebooks/1522",
+      "portrait": "https://commons.wikimedia.org/wiki/File:Shakespeare.jpg",
+      "artist": "attributed to John Taylor"
+    },
+    "austen": {
+      "author": "Jane Austen",
+      "category": "Love & Kindness",
+      "work": "Emma",
+      "source": "https://www.gutenberg.org/ebooks/158",
+      "portrait": "https://commons.wikimedia.org/wiki/File:CassandraAusten-JaneAusten(c.1810)_hires.jpg",
+      "artist": "Cassandra Austen"
+    },
+    "douglass": {
+      "author": "Frederick Douglass",
+      "category": "Success & Action",
+      "work": "West India Emancipation",
+      "source": "https://www.gilderlehrman.org/ap-african-american-studies/unit-2/organizing-for-freedom/west-india-emancipation-1857",
+      "portrait": "https://commons.wikimedia.org/wiki/File:Frederick_Douglass_(circa_1879).jpg",
+      "artist": "George Kendall Warren"
+    },
+    "dickinson": {
+      "author": "Emily Dickinson",
+      "category": "Stoicism & Philosophy",
+      "work": "Poems, Second Series",
+      "source": "https://www.gutenberg.org/ebooks/12242",
+      "portrait": "https://commons.wikimedia.org/wiki/File:Emily_Dickinson_daguerreotype.jpg",
+      "artist": "unknown photographer"
+    },
+    "wilde": {
+      "author": "Oscar Wilde",
+      "category": "Success & Action",
+      "work": "Lady Windermere’s Fan",
+      "source": "https://www.gutenberg.org/ebooks/790",
+      "portrait": "https://commons.wikimedia.org/wiki/File:Oscar_Wilde_by_Napoleon_Sarony,_1882.jpg",
+      "artist": "Napoleon Sarony"
+    }
+  }
+}

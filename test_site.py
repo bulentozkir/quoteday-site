@@ -70,3 +70,31 @@ class SiteTests(unittest.TestCase):
                     )
                     stylesheets = [link["href"] for link in page.tags["link"] if link["rel"] == "stylesheet"]
                     self.assertEqual([urljoin(current, link) for link in stylesheets], [BASE + "style.css"])
+
+    def test_every_homepage_has_all_preview_choices_and_local_assets(self):
+        choices = {"light", "dark", "contrast-light", "contrast-dark"}
+        for locale in self.locales:
+            with self.subTest(locale=locale):
+                current = url(locale, "")
+                page = Page(self.output / current.removeprefix(BASE) / "index.html")
+                themes = [option for option in page.tags["option"] if "data-quote" in option]
+                modes = {option["value"] for option in page.tags["option"] if "data-quote" not in option}
+                self.assertEqual(len(themes), 10)
+                self.assertEqual(modes, choices)
+                quotes = {option["data-quote"] for option in themes}
+                self.assertEqual(len(quotes), 5)
+                captions = [div for div in page.tags["div"] if "data-caption" in div]
+                self.assertEqual({div["data-caption"] for div in captions}, quotes)
+                self.assertEqual(sum("hidden" not in div for div in captions), 1)
+
+                image, = page.tags["img"]
+                self.assertEqual(
+                    urljoin(current, image["src"]),
+                    BASE + f'wallpapers/{themes[0]["value"]}/dark.webp',
+                )
+                script, = page.tags["script"]
+                self.assertEqual(urljoin(current, script["src"]), BASE + "preview.js")
+                for theme in themes:
+                    for mode in choices:
+                        image = self.output / "wallpapers" / theme["value"] / f"{mode}.webp"
+                        self.assertGreater(image.stat().st_size, 0)
