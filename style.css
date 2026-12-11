@@ -35,7 +35,7 @@ body {
 }
 
 .wrap {
-  inline-size: min(100% - 2rem, 46rem);
+  inline-size: min(100% - 2rem, 64rem);
   margin-inline: auto;
 }
 
@@ -50,8 +50,8 @@ a {
 }
 
 .site-header {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem 1rem;
   padding-block: 0.875rem;
@@ -59,10 +59,33 @@ a {
 }
 
 .brand {
-  justify-self: start;
+  margin-inline-end: auto;
   color: var(--ink);
   font-weight: 650;
   text-decoration: none;
+}
+
+.brand,
+.store-link,
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  min-inline-size: 2.75rem;
+}
+
+.store-link {
+  justify-content: center;
+  max-inline-size: 100%;
+  padding: 0.625rem 0.875rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.5rem;
+  text-align: center;
+  text-decoration: none;
+}
+
+.store-link:hover {
+  background: var(--selected);
 }
 
 .store-link,
@@ -72,11 +95,15 @@ a {
 
 .language {
   position: relative;
+  min-inline-size: 0;
+  max-inline-size: min(55vw, 20rem);
   color: var(--muted);
 }
 
 .language summary {
-  padding-block: 0.25rem;
+  min-block-size: 2.75rem;
+  padding-block: 0.625rem;
+  overflow-wrap: anywhere;
   cursor: pointer;
 }
 
@@ -92,18 +119,22 @@ a {
   inset-inline-end: 0;
   max-block-size: min(60vh, 25rem);
   min-inline-size: 100%;
+  max-inline-size: calc(100vw - 2rem);
   overflow: auto;
+  overscroll-behavior: contain;
   padding: 0.25rem;
   border: 1px solid var(--line);
   background: var(--paper);
 }
 
 .language a {
-  display: block;
+  display: flex;
+  align-items: center;
+  min-block-size: 2.75rem;
   padding: 0.375rem 0.75rem;
   color: var(--ink);
   text-decoration: none;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .language a:hover,
@@ -121,13 +152,14 @@ main {
 }
 
 h1,
-.preview h2 {
+h2 {
   font-family: Georgia, "Times New Roman", serif;
   font-weight: 400;
   text-wrap: balance;
 }
 
 h1 {
+  max-inline-size: 24ch;
   margin-block: 0 1rem;
   font-size: clamp(2.125rem, 6.5vw, 3.75rem);
   line-height: 1.16;
@@ -148,13 +180,15 @@ main > p {
   font-size: 0.875rem;
 }
 
-.preview {
-  margin-block-start: 2.5rem;
+.preview,
+.settings,
+.quotes {
+  margin-block-start: clamp(2rem, 5vw, 3.5rem);
 }
 
-.preview h2 {
+h2 {
   margin-block: 0 0.875rem;
-  font-size: 1.5rem;
+  font-size: clamp(1.5rem, 4vw, 2rem);
 }
 
 .preview-controls:not([hidden]) {
@@ -166,7 +200,7 @@ main > p {
 
 .preview-controls label {
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: 1rem;
 }
 
 .preview-controls select {
@@ -208,14 +242,15 @@ main > p {
 .examples:not([hidden]) {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 1rem;
+  gap: 0.5rem;
   border-block-start: 1px solid var(--line);
 }
 
 .examples button {
   min-block-size: 2.75rem;
-  padding: 0;
-  border: 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.375rem;
   background: transparent;
   color: var(--accent);
   font: inherit;
@@ -226,6 +261,8 @@ main > p {
 }
 
 .examples [aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--selected);
   color: var(--ink);
   font-weight: 650;
   text-decoration: none;
@@ -238,7 +275,8 @@ main > p {
 }
 
 .credits summary {
-  padding-block: 0.375rem;
+  min-block-size: 2.75rem;
+  padding-block: 0.625rem;
   cursor: pointer;
 }
 
@@ -247,10 +285,66 @@ main > p {
   padding-inline-start: 1.25rem;
 }
 
+.settings-grid,
+.quote-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1rem;
+}
+
+.settings-grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.settings-grid li,
+.quote-card {
+  min-inline-size: 0;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+
+.quote-card {
+  margin: 0;
+}
+
+.author-portrait {
+  display: block;
+  inline-size: 5rem;
+  block-size: 5rem;
+  border-radius: 50%;
+}
+
+.quote-card blockquote {
+  margin: 1rem 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.125rem;
+}
+
+.quote-card blockquote p {
+  margin: 0;
+}
+
+.quote-card figcaption {
+  display: grid;
+  gap: 0.25rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.quote-author {
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 650;
+}
+
 .site-footer {
   padding-block: 1rem;
   border-block-start: 1px solid var(--line);
   font-size: 0.9375rem;
+  overflow-wrap: anywhere;
 }
 
 .site-footer ul {
@@ -274,27 +368,6 @@ main > p {
     padding-block: 0.5rem;
   }
 
-  .brand,
-  .store-link,
-  .site-footer a {
-    display: inline-flex;
-    align-items: center;
-    min-block-size: 2.75rem;
-    min-inline-size: 2.75rem;
-  }
-
-  .language summary,
-  .credits summary {
-    min-block-size: 2.75rem;
-    padding-block: 0.625rem;
-  }
-
-  .language a {
-    display: flex;
-    align-items: center;
-    min-block-size: 2.75rem;
-  }
-
   .preview-controls select {
     font-size: 1rem;
   }
@@ -302,13 +375,12 @@ main > p {
 
 @media (max-width: 38rem) {
   .site-header {
-    grid-template-columns: minmax(0, 1fr) auto;
     row-gap: 0;
   }
 
   .store-link {
-    grid-column: 1 / -1;
-    justify-self: start;
+    flex-basis: 100%;
+    margin-block-end: 0.5rem;
   }
 
   main {
@@ -317,9 +389,5 @@ main > p {
 
   .intro {
     font-size: 1rem;
-  }
-
-  .preview {
-    margin-block-start: 1.5rem;
   }
 }

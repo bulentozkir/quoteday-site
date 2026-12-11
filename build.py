@@ -7,10 +7,11 @@ from xml.etree.ElementTree import Element, ElementTree, SubElement
 
 
 ROOT = Path(__file__).resolve().parent
-PAGES = {"home": 3, "copyright": 2, "privacy": 4, "support": 3, "license": 3}
+PAGES = {"home": 3, "copyright": 2, "privacy": 5, "support": 3, "license": 3}
 RTL = {"ar", "fa", "he", "ur"}
 APP = "QuoteWall"
 APP_TITLE = "QuoteWall - Daily Quote Wallpaper"
+APP_VERSION = "0.0.5"
 SITE_URL = "https://bulentozkir.github.io/quoteday-site/"
 SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 IMAGE_SITEMAP_NS = "http://www.google.com/schemas/sitemap-image/1.1"
@@ -22,6 +23,7 @@ POLICY_LINKS = {
     "app": f"<bdi>{APP}</bdi>",
     "wikimedia": '<a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy">Wikimedia</a>',
     "github": '<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Pages</a>',
+    "google": '<a href="https://policies.google.com/privacy">Google Translate</a>',
     "ofl": '<a href="https://openfontlicense.org/">SIL Open Font License</a>',
 }
 
@@ -103,7 +105,7 @@ def wallpaper_preview(current, previews, labels, texts):
       <figure class="wallpaper">
         <img id="wallpaper-image" src="{wallpaper}.webp"
           srcset="{wallpaper}-768.webp 768w, {wallpaper}.webp 1280w"
-          sizes="(min-width: 48rem) 46rem, calc(100vw - 2rem)"
+          sizes="(min-width: 66rem) 64rem, calc(100vw - 2rem)"
           width="1280" height="720" alt="{image_alt}" fetchpriority="high">
         <figcaption aria-live="polite">{"".join(captions)}</figcaption>
       </figure>
@@ -116,12 +118,44 @@ def wallpaper_preview(current, previews, labels, texts):
     <script src="{script}" defer></script>"""
 
 
-def page_body(text, page, preview, version):
+def settings_capabilities(text):
+    heading, *items = map(escape, text)
+    capabilities = "\n        ".join(f"<li>{item}</li>" for item in items)
+    return f"""<section class="settings" aria-labelledby="settings-title">
+      <h2 id="settings-title">{heading}</h2>
+      <ul class="settings-grid" role="list">
+        {capabilities}
+      </ul>
+    </section>"""
+
+
+def famous_quotes(current, previews, texts, heading):
+    portraits = posixpath.relpath("images/authors", current)
+    cards = []
+    for quote, info in previews["quotes"].items():
+        author = escape(info["author"])
+        cards.append(f"""<figure class="quote-card">
+          <img class="author-portrait" src="{portraits}/{quote}.webp"
+            width="192" height="192" alt="{author}" loading="lazy" decoding="async">
+          <blockquote cite="{escape(info["source"])}"><p>{escape(texts[quote])}</p></blockquote>
+          <figcaption>
+            <bdi lang="en" class="quote-author">{author}</bdi>
+            <cite lang="en"><a href="{escape(info["source"])}">{escape(info["work"])}</a></cite>
+            <span lang="en"><a href="{escape(info["portrait"])}">{escape(info["artist"])}</a></span>
+          </figcaption>
+        </figure>""")
+    return f"""<section class="quotes" aria-labelledby="quotes-title">
+      <h2 id="quotes-title">{escape(heading)}</h2>
+      <div class="quote-grid">{"".join(cards)}</div>
+    </section>"""
+
+
+def page_body(text, page, home_content):
     if page == "home":
         intro, changes = map(escape, text)
         return f"""<p class="intro">{intro}</p>
-    <p class="release"><bdi>{APP} {escape(version)}</bdi>: {changes}</p>
-    {preview}"""
+    <p class="release"><bdi>{APP} {APP_VERSION}</bdi>: {changes}</p>
+    {home_content}"""
     if page == "support":
         label, instructions = map(escape, text)
         return f'<p>{instructions}</p>\n    <p><a href="{ISSUES}">{label}</a></p>'
@@ -131,32 +165,44 @@ def page_body(text, page, preview, version):
     return "\n    ".join(paragraphs)
 
 
-def home_search_metadata(canonical, locale, description, previews):
+def search_metadata(canonical, locale, title, description, previews, features=None):
     theme = next(iter(previews["themes"]))
     image = f"{SITE_URL}wallpapers/{theme}/{DEFAULT_APPEARANCE}.webp"
-    software = json.dumps({
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": APP_TITLE,
-        "description": description,
-        "url": canonical,
-        "image": image,
-        "screenshot": image,
-        "inLanguage": locale,
-        "operatingSystem": "Windows 10, Windows 11",
-        "applicationCategory": "UtilitiesApplication",
-        "softwareVersion": previews["version"],
-    }, ensure_ascii=False).replace("<", "\\u003c")
+    image_alt = escape(f"{APP_TITLE} - {previews['themes'][theme][0]}")
+    structured_data = ""
+    if features is not None:
+        software = json.dumps({
+            "@context": "https://schema.org",
+            "@type": "SoftwareApplication",
+            "@id": f"{SITE_URL}#app",
+            "name": APP_TITLE,
+            "description": description,
+            "url": canonical,
+            "image": image,
+            "screenshot": image,
+            "inLanguage": locale,
+            "operatingSystem": "Windows 10, Windows 11",
+            "applicationCategory": "UtilitiesApplication",
+            "softwareVersion": APP_VERSION,
+            "installUrl": STORE_URL,
+            "softwareHelp": page_url(locale, "support"),
+            "featureList": features,
+        }, ensure_ascii=False).replace("<", "\\u003c")
+        structured_data = f'\n  <script type="application/ld+json">{software}</script>'
     return f"""
   <meta property="og:image" content="{image}">
   <meta property="og:image:type" content="image/webp">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="{image_alt}">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{software}</script>"""
+  <meta name="twitter:title" content="{escape(title)}">
+  <meta name="twitter:description" content="{escape(description)}">
+  <meta name="twitter:image" content="{image}">
+  <meta name="twitter:image:alt" content="{image_alt}">{structured_data}"""
 
 
-def render(locales, locale, page, preview, previews):
+def render(locales, locale, page, home_content, previews):
     copy = locales[locale]
     heading, *body = copy[page]
     current = directory(locale, page)
@@ -184,7 +230,10 @@ def render(locales, locale, page, preview, previews):
         f'<link rel="alternate" hreflang="{code}" href="{page_url(code, page)}">'
         for code in locales
     )
-    home_metadata = home_search_metadata(canonical, locale, description, previews) if page == "home" else ""
+    metadata = search_metadata(
+        canonical, locale, title, description, previews,
+        copy["settings"][1:] if page == "home" else None,
+    )
 
     return f"""<!doctype html>
 <html lang="{locale}" dir="{direction(locale)}">
@@ -192,6 +241,7 @@ def render(locales, locale, page, preview, previews):
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{escape(description)}">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <title>{escape(title)}</title>
   <link rel="canonical" href="{canonical}">
   {alternates}
@@ -200,7 +250,7 @@ def render(locales, locale, page, preview, previews):
   <meta property="og:site_name" content="{APP}">
   <meta property="og:url" content="{canonical}">
   <meta property="og:title" content="{escape(title)}">
-  <meta property="og:description" content="{escape(description)}">{home_metadata}
+  <meta property="og:description" content="{escape(description)}">{metadata}
   <link rel="stylesheet" href="{posixpath.relpath("style.css", current)}">
 </head>
 <body>
@@ -216,7 +266,7 @@ def render(locales, locale, page, preview, previews):
   </header>
   <main class="wrap page-{page}">
     <h1>{escape(heading)}</h1>
-    {page_body(body, page, preview, previews["version"])}
+    {page_body(body, page, home_content)}
   </main>
   <footer class="wrap site-footer">
     <nav>
@@ -241,6 +291,9 @@ def write_sitemap(output, locales, previews):
                     for appearance in APPEARANCES:
                         image = SubElement(entry, "image:image")
                         SubElement(image, "image:loc").text = f"{SITE_URL}wallpapers/{theme}/{appearance}.webp"
+                for quote in previews["quotes"]:
+                    image = SubElement(entry, "image:image")
+                    SubElement(image, "image:loc").text = f"{SITE_URL}images/authors/{quote}.webp"
     ElementTree(sitemap).write(output / "sitemap.xml", encoding="utf-8", xml_declaration=True)
 
 
@@ -250,7 +303,7 @@ def build(output):
     preview_labels = json.loads((ROOT / "preview-labels.json").read_text(encoding="utf-8"))
     preview_quotes = json.loads((ROOT / "preview-quotes.json").read_text(encoding="utf-8"))
     for code, copy in locales.items():
-        for field in ("name", "language", "store"):
+        for field in ("name", "language", "store", "quotes"):
             if not isinstance(copy.get(field), str) or not copy[field].strip():
                 raise ValueError(f"{code}: {field} must be non-empty text")
         for page, length in PAGES.items():
@@ -259,18 +312,30 @@ def build(output):
                 not isinstance(line, str) or not line.strip() for line in text
             ):
                 raise ValueError(f"{code}: {page} must have {length} non-empty strings")
+        settings = copy.get("settings")
+        if not isinstance(settings, list) or len(settings) != 9 or any(
+            not isinstance(line, str) or not line.strip() for line in settings
+        ):
+            raise ValueError(f"{code}: settings must have 9 non-empty strings")
 
     for code in locales:
         for page in PAGES:
             current = directory(code, page)
             target = output / current / "index.html"
             target.parent.mkdir(parents=True, exist_ok=True)
-            preview = wallpaper_preview(current, previews, preview_labels[code], preview_quotes[code]) if page == "home" else ""
-            target.write_text(render(locales, code, page, preview, previews), encoding="utf-8")
+            home_content = ""
+            if page == "home":
+                home_content = "\n    ".join((
+                    wallpaper_preview(current, previews, preview_labels[code], preview_quotes[code]),
+                    settings_capabilities(locales[code]["settings"]),
+                    famous_quotes(current, previews, preview_quotes[code], locales[code]["quotes"]),
+                ))
+            target.write_text(render(locales, code, page, home_content, previews), encoding="utf-8")
     write_sitemap(output, locales, previews)
     for asset in ("style.css", "preview.js"):
         copyfile(ROOT / asset, output / asset)
     copytree(ROOT / "wallpapers", output / "wallpapers", dirs_exist_ok=True)
+    copytree(ROOT / "images", output / "images", dirs_exist_ok=True)
 
 
 if __name__ == "__main__":

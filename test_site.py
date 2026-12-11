@@ -1,13 +1,14 @@
 import json
 import unittest
 from collections import defaultdict
+from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import urljoin
 from xml.etree.ElementTree import parse
 
-from build import ROOT, build
+from build import APP_VERSION, ROOT, build
 
 
 BASE = "https://example.test/quoteday-site/"
@@ -18,10 +19,25 @@ class Page(HTMLParser):
     def __init__(self, path):
         super().__init__()
         self.tags = defaultdict(list)
-        self.feed(path.read_text(encoding="utf-8"))
+        self.structured_data = []
+        self._json_ld = None
+        self.html = path.read_text(encoding="utf-8")
+        self.feed(self.html)
 
     def handle_starttag(self, tag, attrs):
-        self.tags[tag].append(dict(attrs))
+        attributes = dict(attrs)
+        self.tags[tag].append(attributes)
+        if tag == "script" and attributes.get("type") == "application/ld+json":
+            self._json_ld = []
+
+    def handle_data(self, data):
+        if self._json_ld is not None:
+            self._json_ld.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "script" and self._json_ld is not None:
+            self.structured_data.append(json.loads("".join(self._json_ld)))
+            self._json_ld = None
 
 
 def url(locale, route):
@@ -112,7 +128,89 @@ class SiteTests(unittest.TestCase):
             if not path.stem.endswith("-768")
         ]
         self.assertEqual(len(originals), 40)
-        self.assertCountEqual([image.text for image in images], originals)
+        portraits = [
+            public + path.relative_to(self.output).as_posix()
+            for path in (self.output / "images" / "authors").glob("*.webp")
+        ]
+        self.assertEqual(len(portraits), 5)
+        self.assertCountEqual([image.text for image in images], originals + portraits)
+
+    def test_search_and_social_metadata_match_each_localized_page(self):
+        for locale, copy in self.locales.items():
+            for route in ROUTES:
+                with self.subTest(locale=locale, route=route):
+                    page = Page(self.output / url(locale, route).removeprefix(BASE) / "index.html")
+                    metadata = {
+                        meta.get("name", meta.get("property")): meta["content"]
+                        for meta in page.tags["meta"] if "content" in meta
+                    }
+                    self.assertEqual(metadata["robots"], "index, follow, max-image-preview:large")
+                    self.assertEqual(metadata["twitter:card"], "summary_large_image")
+                    self.assertEqual(metadata["twitter:title"], metadata["og:title"])
+                    self.assertEqual(metadata["twitter:description"], metadata["description"])
+                    self.assertEqual(metadata["og:description"], metadata["description"])
+                    self.assertEqual(metadata["twitter:image"], metadata["og:image"])
+                    self.assertEqual(metadata["twitter:image:alt"], metadata["og:image:alt"])
+                    self.assertTrue(metadata["og:image:alt"].strip())
+                    image = metadata["og:image"].removeprefix("https://bulentozkir.github.io/quoteday-site/")
+                    self.assertTrue((self.output / image).is_file())
+                    if route:
+                        self.assertEqual(page.structured_data, [])
+                    else:
+                        software, = page.structured_data
+                        self.assertEqual(software["softwareVersion"], APP_VERSION)
+                        self.assertIn(f"QuoteWall {APP_VERSION}", page.html)
+                        self.assertEqual(software["featureList"], copy["settings"][1:])
+                        self.assertEqual(software["description"], metadata["description"])
+                        self.assertEqual(software["url"], metadata["og:url"])
+                        self.assertEqual(software["inLanguage"], locale)
+                        self.assertEqual(software["softwareHelp"], metadata["og:url"] + "support/")
+                        store, = (a["href"] for a in page.tags["a"] if a.get("class") == "store-link")
+                        self.assertEqual(software["installUrl"], store)
+
+    def test_settings_and_five_credited_quote_portraits_are_static_and_localized(self):
+        texts = json.loads((ROOT / "preview-quotes.json").read_text(encoding="utf-8"))
+        previews = json.loads((ROOT / "previews.json").read_text(encoding="utf-8"))
+        portrait_bytes = 0
+        for locale, copy in self.locales.items():
+            with self.subTest(locale=locale):
+                current = url(locale, "")
+                page = Page(self.output / current.removeprefix(BASE) / "index.html")
+                self.assertEqual(len(page.tags["h1"]), 1)
+                self.assertEqual(len(page.tags["blockquote"]), 5)
+                self.assertEqual(
+                    [figure["class"] for figure in page.tags["figure"]],
+                    ["wallpaper", *["quote-card"] * 5],
+                )
+                for text in [*copy["settings"], copy["quotes"], *texts[locale].values()]:
+                    self.assertIn(escape(text), page.html)
+                self.assertTrue(all("hidden" not in tag for tag in page.tags["blockquote"]))
+                portraits = [image for image in page.tags["img"] if image.get("class") == "author-portrait"]
+                self.assertEqual(len(portraits), 5)
+                for image, (quote, info) in zip(portraits, previews["quotes"].items(), strict=True):
+                    self.assertEqual(image["alt"], info["author"])
+                    self.assertEqual((image["width"], image["height"]), ("192", "192"))
+                    self.assertEqual(image["loading"], "lazy")
+                    self.assertEqual(image["decoding"], "async")
+                    source = urljoin(current, image["src"])
+                    self.assertEqual(source, BASE + f"images/authors/{quote}.webp")
+                    asset = self.output / source.removeprefix(BASE)
+                    self.assertTrue(asset.is_file())
+                    if locale == "en":
+                        portrait_bytes += asset.stat().st_size
+                    links = [a["href"] for a in page.tags["a"]]
+                    self.assertIn(info["source"], links)
+                    self.assertIn(info["portrait"], links)
+        self.assertLessEqual(portrait_bytes, 128 * 1024)
+
+    def test_custom_quote_translation_privacy_is_disclosed_in_every_language(self):
+        for locale, copy in self.locales.items():
+            with self.subTest(locale=locale):
+                page = Page(self.output / url(locale, "privacy/").removeprefix(BASE) / "index.html")
+                self.assertIn('href="https://policies.google.com/privacy"', page.html)
+                self.assertIn("39", page.html)
+                self.assertNotIn("{google}", page.html)
+                self.assertIn(escape(copy["privacy"][1]), page.html)
 
     def test_every_homepage_has_all_preview_choices_and_local_assets(self):
         choices = {"light", "dark", "contrast-light", "contrast-dark"}
@@ -131,7 +229,7 @@ class SiteTests(unittest.TestCase):
                 self.assertEqual({div["data-caption"] for div in captions}, quotes)
                 self.assertEqual(sum("hidden" not in div for div in captions), 1)
 
-                image, = page.tags["img"]
+                image, = (image for image in page.tags["img"] if image.get("id") == "wallpaper-image")
                 self.assertEqual(image["alt"], f"{labels[locale][0]}: Editorial Serif ({labels[locale][4]})")
                 self.assertEqual(
                     urljoin(current, image["src"]),
