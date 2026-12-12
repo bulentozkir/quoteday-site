@@ -191,19 +191,22 @@ h2 {
   font-size: clamp(1.5rem, 4vw, 2rem);
 }
 
-.preview-controls:not([hidden]) {
+.preview-controls:not([hidden]),
+.quote-controls:not([hidden]) {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
   gap: 0.75rem;
   margin-block-end: 1rem;
 }
 
-.preview-controls label {
+.preview-controls label,
+.quote-controls label {
   color: var(--muted);
   font-size: 1rem;
 }
 
-.preview-controls select {
+.preview-controls select,
+.quote-controls select {
   display: block;
   inline-size: 100%;
   min-block-size: 2.75rem;
@@ -327,6 +330,19 @@ h2 {
   margin: 0;
 }
 
+.quote-translation + .quote-translation {
+  margin-block-start: 0.875rem;
+  padding-block-start: 0.875rem;
+  border-block-start: 1px solid var(--line);
+}
+
+.quote-language {
+  display: block;
+  margin-block-end: 0.25rem;
+  color: var(--muted);
+  font: 600 0.8125rem/1.5 system-ui, sans-serif;
+}
+
 .quote-card figcaption {
   display: grid;
   gap: 0.25rem;
@@ -368,7 +384,8 @@ h2 {
     padding-block: 0.5rem;
   }
 
-  .preview-controls select {
+  .preview-controls select,
+  .quote-controls select {
     font-size: 1rem;
   }
 }

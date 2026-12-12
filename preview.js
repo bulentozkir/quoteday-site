@@ -33,3 +33,38 @@ for (const sample of samples) {
 updatePreview();
 preview.querySelector(".preview-controls").hidden = false;
 preview.querySelector(".examples").hidden = false;
+
+const quotes = document.querySelector(".quotes");
+const languageSelects = Array.from(quotes.querySelectorAll("[data-quote-language-slot]"));
+const quoteTranslations = JSON.parse(document.querySelector("#quote-translations").textContent);
+const quoteBlocks = quotes.querySelectorAll("[data-quote]");
+const quoteLanguages = languageSelects.map(select => select.value);
+
+function updateQuoteLanguages() {
+  for (const block of quoteBlocks) {
+    for (const translation of block.querySelectorAll("[data-quote-language]")) {
+      const code = quoteLanguages[Number(translation.dataset.quoteLanguage)];
+      const data = quoteTranslations[code];
+      const label = translation.querySelector(".quote-language");
+      const text = translation.querySelector("p");
+      label.lang = text.lang = code;
+      label.dir = text.dir = data.dir;
+      label.textContent = data.name;
+      text.textContent = data.quotes[block.dataset.quote];
+    }
+  }
+}
+
+for (const [slot, select] of languageSelects.entries()) {
+  select.addEventListener("change", () => {
+    const duplicate = quoteLanguages.indexOf(select.value);
+    if (duplicate !== -1 && duplicate !== slot) {
+      quoteLanguages[duplicate] = quoteLanguages[slot];
+      languageSelects[duplicate].value = quoteLanguages[duplicate];
+    }
+    quoteLanguages[slot] = select.value;
+    updateQuoteLanguages();
+  });
+}
+updateQuoteLanguages();
+quotes.querySelector(".quote-controls").hidden = false;

@@ -20,7 +20,10 @@ class Page(HTMLParser):
         super().__init__()
         self.tags = defaultdict(list)
         self.structured_data = []
+        self.quote_texts = []
         self._json_ld = None
+        self._quote = None
+        self._quote_paragraph = None
         self.html = path.read_text(encoding="utf-8")
         self.feed(self.html)
 
@@ -29,15 +32,27 @@ class Page(HTMLParser):
         self.tags[tag].append(attributes)
         if tag == "script" and attributes.get("type") == "application/ld+json":
             self._json_ld = []
+        if tag == "blockquote":
+            self._quote = []
+            self.quote_texts.append(self._quote)
+        if tag == "p" and self._quote is not None:
+            self._quote_paragraph = {"attributes": attributes, "text": ""}
+            self._quote.append(self._quote_paragraph)
 
     def handle_data(self, data):
         if self._json_ld is not None:
             self._json_ld.append(data)
+        if self._quote_paragraph is not None:
+            self._quote_paragraph["text"] += data
 
     def handle_endtag(self, tag):
         if tag == "script" and self._json_ld is not None:
             self.structured_data.append(json.loads("".join(self._json_ld)))
             self._json_ld = None
+        if tag == "p":
+            self._quote_paragraph = None
+        if tag == "blockquote":
+            self._quote = None
 
 
 def url(locale, route):
@@ -208,9 +223,45 @@ class SiteTests(unittest.TestCase):
             with self.subTest(locale=locale):
                 page = Page(self.output / url(locale, "privacy/").removeprefix(BASE) / "index.html")
                 self.assertIn('href="https://policies.google.com/privacy"', page.html)
+                self.assertIn('href="https://archive.org/about/terms.php#privacy"', page.html)
                 self.assertIn("39", page.html)
                 self.assertNotIn("{google}", page.html)
                 self.assertIn(escape(copy["privacy"][1]), page.html)
+
+    def test_five_quotes_show_three_distinct_languages_without_javascript(self):
+        texts = json.loads((ROOT / "preview-quotes.json").read_text(encoding="utf-8"))
+        previews = json.loads((ROOT / "previews.json").read_text(encoding="utf-8"))
+        for locale in self.locales:
+            with self.subTest(locale=locale):
+                page = Page(self.output / url(locale, "").removeprefix(BASE) / "index.html")
+                languages = [locale, *(code for code in ("en", "tr", "es") if code != locale)][:3]
+                self.assertEqual(len(page.quote_texts), 5)
+                for paragraphs, quote in zip(page.quote_texts, previews["quotes"], strict=True):
+                    self.assertEqual(len(paragraphs), 3)
+                    self.assertEqual(
+                        [paragraph["attributes"]["lang"] for paragraph in paragraphs], languages,
+                    )
+                    for paragraph, language in zip(paragraphs, languages, strict=True):
+                        self.assertEqual(paragraph["text"], texts[language][quote])
+                        expected_direction = "rtl" if language in {"ar", "fa", "he", "ur"} else "ltr"
+                        self.assertEqual(paragraph["attributes"]["dir"], expected_direction)
+                        self.assertNotIn("hidden", paragraph["attributes"])
+                controls = [
+                    select for select in page.tags["select"] if "data-quote-language-slot" in select
+                ]
+                self.assertEqual(len(controls), 3)
+                options = [option for option in page.tags["option"] if "lang" in option]
+                self.assertEqual(len(options), 3 * len(self.locales))
+                self.assertEqual([option["value"] for option in options if "selected" in option], languages)
+
+    def test_settings_describe_separate_wallpaper_and_author_portrait_retention(self):
+        for locale, copy in self.locales.items():
+            with self.subTest(locale=locale):
+                self.assertEqual(len(copy["settings"][1:]), 10)
+                self.assertIn("3650", copy["settings"][9])
+                self.assertIn("365", copy["settings"][9])
+                self.assertIn("720", copy["settings"][9])
+                self.assertIn("3,415", copy["home"][1])
 
     def test_every_homepage_has_all_preview_choices_and_local_assets(self):
         choices = {"light", "dark", "contrast-light", "contrast-dark"}
@@ -220,7 +271,10 @@ class SiteTests(unittest.TestCase):
                 current = url(locale, "")
                 page = Page(self.output / current.removeprefix(BASE) / "index.html")
                 themes = [option for option in page.tags["option"] if "data-quote" in option]
-                modes = {option["value"] for option in page.tags["option"] if "data-quote" not in option}
+                modes = {
+                    option["value"] for option in page.tags["option"]
+                    if "data-quote" not in option and "lang" not in option
+                }
                 self.assertEqual(len(themes), 10)
                 self.assertEqual(modes, choices)
                 quotes = {option["data-quote"] for option in themes}

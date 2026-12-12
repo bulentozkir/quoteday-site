@@ -11,7 +11,7 @@ PAGES = {"home": 3, "copyright": 2, "privacy": 5, "support": 3, "license": 3}
 RTL = {"ar", "fa", "he", "ur"}
 APP = "QuoteWall"
 APP_TITLE = "QuoteWall - Daily Quote Wallpaper"
-APP_VERSION = "0.0.5"
+APP_VERSION = "0.0.8"
 SITE_URL = "https://bulentozkir.github.io/quoteday-site/"
 SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 IMAGE_SITEMAP_NS = "http://www.google.com/schemas/sitemap-image/1.1"
@@ -22,6 +22,7 @@ ISSUES = "https://github.com/bulentozkir/quoteday-site/issues/new"
 POLICY_LINKS = {
     "app": f"<bdi>{APP}</bdi>",
     "wikimedia": '<a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy">Wikimedia</a>',
+    "archive": '<a href="https://archive.org/about/terms.php#privacy">Internet Archive</a>',
     "github": '<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Pages</a>',
     "google": '<a href="https://policies.google.com/privacy">Google Translate</a>',
     "ofl": '<a href="https://openfontlicense.org/">SIL Open Font License</a>',
@@ -129,25 +130,51 @@ def settings_capabilities(text):
     </section>"""
 
 
-def famous_quotes(current, previews, texts, heading):
+def famous_quotes(current, previews, locales, texts, locale):
     portraits = posixpath.relpath("images/authors", current)
+    languages = [locale, *(code for code in ("en", "tr", "es") if code != locale)][:3]
+    controls = []
+    for slot, language in enumerate(languages):
+        options = "\n            ".join(
+            f'<option value="{code}" lang="{code}" dir="{direction(code)}"'
+            f'{" selected" if code == language else ""}>{escape(copy["name"])}</option>'
+            for code, copy in locales.items()
+        )
+        controls.append(f"""<label>{escape(locales[locale]["language"])} {slot + 1}
+          <select data-quote-language-slot="{slot}">
+            {options}
+          </select>
+        </label>""")
     cards = []
     for quote, info in previews["quotes"].items():
         author = escape(info["author"])
+        translations = "\n            ".join(
+            f'<div class="quote-translation" data-quote-language="{slot}">'
+            f'<span class="quote-language" lang="{code}" dir="{direction(code)}">'
+            f'{escape(locales[code]["name"])}</span>'
+            f'<p lang="{code}" dir="{direction(code)}">{escape(texts[code][quote])}</p></div>'
+            for slot, code in enumerate(languages)
+        )
         cards.append(f"""<figure class="quote-card">
           <img class="author-portrait" src="{portraits}/{quote}.webp"
             width="192" height="192" alt="{author}" loading="lazy" decoding="async">
-          <blockquote cite="{escape(info["source"])}"><p>{escape(texts[quote])}</p></blockquote>
+          <blockquote cite="{escape(info["source"])}" data-quote="{quote}">{translations}</blockquote>
           <figcaption>
             <bdi lang="en" class="quote-author">{author}</bdi>
             <cite lang="en"><a href="{escape(info["source"])}">{escape(info["work"])}</a></cite>
             <span lang="en"><a href="{escape(info["portrait"])}">{escape(info["artist"])}</a></span>
           </figcaption>
         </figure>""")
+    translations = json.dumps({
+        code: {"name": copy["name"], "dir": direction(code), "quotes": texts[code]}
+        for code, copy in locales.items()
+    }, ensure_ascii=False).replace("<", "\\u003c")
     return f"""<section class="quotes" aria-labelledby="quotes-title">
-      <h2 id="quotes-title">{escape(heading)}</h2>
-      <div class="quote-grid">{"".join(cards)}</div>
-    </section>"""
+      <h2 id="quotes-title">{escape(locales[locale]["quotes"])}</h2>
+      <div class="quote-controls" hidden>{"".join(controls)}</div>
+      <div class="quote-grid" aria-live="polite">{"".join(cards)}</div>
+    </section>
+    <script type="application/json" id="quote-translations">{translations}</script>"""
 
 
 def page_body(text, page, home_content):
@@ -313,10 +340,20 @@ def build(output):
             ):
                 raise ValueError(f"{code}: {page} must have {length} non-empty strings")
         settings = copy.get("settings")
-        if not isinstance(settings, list) or len(settings) != 9 or any(
+        if not isinstance(settings, list) or len(settings) != 11 or any(
             not isinstance(line, str) or not line.strip() for line in settings
         ):
-            raise ValueError(f"{code}: settings must have 9 non-empty strings")
+            raise ValueError(f"{code}: settings must have 11 non-empty strings")
+
+    if len(previews["quotes"]) != 5:
+        raise ValueError("previews must have exactly five quotes")
+    if set(preview_quotes) != set(locales):
+        raise ValueError("quote translations must cover every site language")
+    for code, texts in preview_quotes.items():
+        if not isinstance(texts, dict) or set(texts) != set(previews["quotes"]) or any(
+            not isinstance(text, str) or not text.strip() for text in texts.values()
+        ):
+            raise ValueError(f"{code}: quote translations must have five non-empty strings")
 
     for code in locales:
         for page in PAGES:
@@ -328,7 +365,7 @@ def build(output):
                 home_content = "\n    ".join((
                     wallpaper_preview(current, previews, preview_labels[code], preview_quotes[code]),
                     settings_capabilities(locales[code]["settings"]),
-                    famous_quotes(current, previews, preview_quotes[code], locales[code]["quotes"]),
+                    famous_quotes(current, previews, locales, preview_quotes, code),
                 ))
             target.write_text(render(locales, code, page, home_content, previews), encoding="utf-8")
     write_sitemap(output, locales, previews)

@@ -6,17 +6,21 @@ Every page links to the Microsoft Store listing in its header.
 
 ## App capabilities
 
-The site describes the **0.0.5** Windows app, including ten color-coded settings
-tabs, settings search, Help in 40 languages, independent fonts for three display
-languages and author bios, and automatic custom-quote translation into the other
-39 languages. The localized settings overview also covers live layout editing,
-Hold changes, multiple monitors, favorites, portraits, contrast, text sizing,
-refresh and quiet hours, image retention, and JSON backups.
-Settings descriptions reuse the app's 40-language Help translations. Keep
+The site describes the **0.0.8** Windows app and its **3,415** bundled quotes.
+The settings overview covers all ten tabs, using the app's current settings
+captions in all 40 languages. It includes bulk custom-quote entry, hidden quotes
+and authors on Today, independent fonts for three display languages and author
+bios, live layout editing, Hold changes, multiple monitors, favorites, contrast,
+text sizing, schedules, an independent lock-screen picture, and JSON backups.
+Rendered wallpapers stay for 1–720 days (default 2); downloaded author portraits
+have a separate 1–3650-day retention setting (default 365).
+Settings descriptions reuse the app's 40-language settings and Help translations. Keep
 `APP_VERSION` and the release and settings copy in `locales.json` aligned with
 the app when publishing a new version.
 
-Quote wallpapers work offline. Saving a custom quote uses Google Translate
+Quote wallpapers work offline. Optional app portraits and bios use Wikipedia,
+Wikimedia, and Internet Archive; the localized privacy pages disclose these services.
+Saving a custom quote uses Google Translate
 online; each localized privacy page discloses the text sent and links to Google's
 privacy policy. The website itself makes no translation or portrait API requests.
 
@@ -33,14 +37,20 @@ The homepage previews all ten wallpaper styles in light, dark, and both
 high-contrast modes. The preview images were rendered with 0.0.2; the app version
 shown in release copy and structured data is maintained separately as
 `APP_VERSION` in `build.py`. Previews show English wallpapers with
-localized captions. High contrast hides the portraits, as it does in the app.
-Five classic quotes also appear as static, localized cards with author portraits,
-readable without JavaScript. Quote sources and portrait artists link to their
+localized captions. These older preview images do not reflect the current app's
+high-contrast portrait support.
+Five classic quotes also appear with author portraits and **three languages
+visible at once**, even without JavaScript. English pages start with English,
+Turkish, and Spanish; other pages keep their own language first. Three language
+pickers let visitors choose from all 40 languages, including right-to-left text.
+Selecting a language already in another slot swaps the slots, keeping three
+distinct languages visible. These website controls demonstrate quote display;
+they do not change the Windows app's settings.
+Quote sources and portrait artists link to their
 original credits. The locally hosted public-domain portraits in `images/authors/`
 are cropped to 192 × 192 WebP images and lazy-loaded; all five total about 31 KB.
-The three matching quotes use the app's refreshed translation corpus; the Austen
-and Douglass excerpts retain separate translations because they are not in the
-current app database.
+Examples that match the current app database use its refreshed translations.
+Other classic excerpts retain their separate translations.
 Each 1280 px WebP has a 768 px `-768.webp` variant for smaller displays.
 The preview switcher runs locally. Responsive grids, wrapping language menus,
 44 px primary touch targets, and a full-width Store link on phones support small
