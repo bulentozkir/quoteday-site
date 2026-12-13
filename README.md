@@ -90,14 +90,18 @@ uses H.264 Main / YUV 4:2:0 and 64 kbps AAC stereo audio. Capped video bitrate
 (256 kbps, 256 kbit buffer) and fast-start MP4 metadata support slow connections.
 The trailer is approximately 1.0 MB, down from 8.0 MB. The tests enforce a
 1 MiB video budget, a 64 KiB poster budget, and metadata before video data.
-The supplied trailer's English marketing copy is unchanged.
+Numeric price callouts are removed from the intro, feature banners, and closing
+card. The poster uses the same price-free footage; the soundtrack is retained.
+Price-free asset filenames prevent browsers from reusing older priced media.
 
-To regenerate from the original, run these commands from this repository with
-FFmpeg installed, adjusting the app repository path if needed:
+To regenerate, first render the app's price-free master, then encode the web
+assets. Run these commands from this repository with the app renderer's Python
+dependencies and FFmpeg installed, adjusting the app repository path if needed:
 
 ```powershell
-ffmpeg -i "..\quoteday\screenshots\QuoteWall-Store-Trailer.mp4" -map 0:v:0 -map 0:a:0 -vf "scale=1280:-2:flags=lanczos,fps=24" -c:v libx264 -threads 2 -preset slow -crf 29 -maxrate 256k -bufsize 256k -pix_fmt yuv420p -profile:v main -level:v 3.1 -g 48 -c:a aac -b:a 64k -ar 44100 -movflags +faststart -map_metadata -1 "media\quotewall-trailer.mp4"
-ffmpeg -ss 2 -i "..\quoteday\screenshots\QuoteWall-Store-Trailer.mp4" -frames:v 1 -vf "scale=1280:-2:flags=lanczos" -c:v libwebp -quality 72 -compression_level 6 -an "media\quotewall-trailer-poster.webp"
+python "..\quoteday\tools\generate_store_trailer.py"
+ffmpeg -i "..\quoteday\screenshots\QuoteWall-Store-Trailer.mp4" -map 0:v:0 -map 0:a:0 -vf "scale=1280:-2:flags=lanczos,fps=24" -c:v libx264 -threads 2 -preset slow -crf 29 -maxrate 256k -bufsize 256k -pix_fmt yuv420p -profile:v main -level:v 3.1 -g 48 -c:a aac -b:a 64k -ar 44100 -movflags +faststart -map_metadata -1 "media\quotewall-trailer-price-free.mp4"
+ffmpeg -ss 2 -i "..\quoteday\screenshots\QuoteWall-Store-Trailer.mp4" -frames:v 1 -vf "scale=1280:-2:flags=lanczos" -c:v libwebp -quality 72 -compression_level 6 -an "media\quotewall-trailer-price-free-poster.webp"
 ```
 
 Translate the `trailer` heading in `locales.json` when adding a site language.

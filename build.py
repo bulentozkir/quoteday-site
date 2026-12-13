@@ -103,10 +103,10 @@ def app_trailer(current, label):
     return f"""<section class="trailer" aria-labelledby="trailer-title">
       <h2 id="trailer-title">{escape(label)}</h2>
       <video controls playsinline preload="none" lang="en"
-        poster="{assets}/quotewall-trailer-poster.webp"
+        poster="{assets}/quotewall-trailer-price-free-poster.webp"
         width="1280" height="720" aria-labelledby="trailer-title">
-        <source src="{assets}/quotewall-trailer.mp4" type="video/mp4">
-        <a class="trailer-download" href="{assets}/quotewall-trailer.mp4">{APP} (MP4)</a>
+        <source src="{assets}/quotewall-trailer-price-free.mp4" type="video/mp4">
+        <a class="trailer-download" href="{assets}/quotewall-trailer-price-free.mp4">{APP} (MP4)</a>
       </video>
     </section>"""
 

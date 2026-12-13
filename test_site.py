@@ -232,10 +232,13 @@ For licensing, attribution, or support inquiries, contact: Bulent Ozkir (bulento
                     )
                     source, = page.tags["source"]
                     self.assertEqual(source["type"], "video/mp4")
-                    self.assertEqual(urljoin(current, source["src"]), BASE + "media/quotewall-trailer.mp4")
+                    self.assertEqual(
+                        urljoin(current, source["src"]),
+                        BASE + "media/quotewall-trailer-price-free.mp4",
+                    )
                     self.assertEqual(
                         urljoin(current, video["poster"]),
-                        BASE + "media/quotewall-trailer-poster.webp",
+                        BASE + "media/quotewall-trailer-price-free-poster.webp",
                     )
                     fallback, = (a for a in page.tags["a"] if a.get("class") == "trailer-download")
                     self.assertEqual(fallback["href"], source["src"])
@@ -243,10 +246,12 @@ For licensing, attribution, or support inquiries, contact: Bulent Ozkir (bulento
                         self.assertTrue((self.output / urljoin(current, href).removeprefix(BASE)).is_file())
 
     def test_trailer_assets_stay_small_and_mp4_metadata_precedes_video_data(self):
-        video = self.output / "media" / "quotewall-trailer.mp4"
-        poster = self.output / "media" / "quotewall-trailer-poster.webp"
+        video = self.output / "media" / "quotewall-trailer-price-free.mp4"
+        poster = self.output / "media" / "quotewall-trailer-price-free-poster.webp"
         self.assertTrue(0 < video.stat().st_size <= 1024 * 1024)
         self.assertTrue(0 < poster.stat().st_size <= 64 * 1024)
+        self.assertFalse((self.output / "media" / "quotewall-trailer.mp4").exists())
+        self.assertFalse((self.output / "media" / "quotewall-trailer-poster.webp").exists())
         for asset in (video, poster):
             self.assertEqual(asset.read_bytes(), (ROOT / "media" / asset.name).read_bytes())
 
