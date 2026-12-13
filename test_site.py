@@ -13,6 +13,7 @@ from build import APP_VERSION, ROOT, build
 
 BASE = "https://example.test/quoteday-site/"
 ROUTES = ("", "copyright/", "privacy/", "support/", "license/")
+NEW_LANGUAGES = ("fil", "sk", "sl", "hr", "lt", "et", "lv", "ca", "bg", "pa")
 
 
 class Page(HTMLParser):
@@ -70,7 +71,9 @@ class SiteTests(unittest.TestCase):
         build(cls.output)
 
     def test_every_page_preserves_its_route_when_switching_language(self):
-        self.assertEqual(len(list(self.output.rglob("index.html"))), 200)
+        self.assertEqual(len(self.locales), 50)
+        self.assertTrue(set(NEW_LANGUAGES).issubset(self.locales))
+        self.assertEqual(len(list(self.output.rglob("index.html"))), 250)
         for locale in self.locales:
             for route in ROUTES:
                 with self.subTest(locale=locale, route=route):
@@ -79,7 +82,7 @@ class SiteTests(unittest.TestCase):
                     direction = "rtl" if locale in {"ar", "fa", "he", "ur"} else "ltr"
                     self.assertEqual(page.tags["html"], [{"lang": locale, "dir": direction}])
                     translations = [a for a in page.tags["a"] if "hreflang" in a]
-                    self.assertEqual(len(translations), 40)
+                    self.assertEqual(len(translations), 50)
                     self.assertEqual(
                         {a["hreflang"]: urljoin(current, a["href"]) for a in translations},
                         {code: url(code, route) for code in self.locales},
@@ -271,7 +274,7 @@ class SiteTests(unittest.TestCase):
                 page = Page(self.output / url(locale, "privacy/").removeprefix(BASE) / "index.html")
                 self.assertIn('href="https://policies.google.com/privacy"', page.html)
                 self.assertIn('href="https://archive.org/about/terms.php#privacy"', page.html)
-                self.assertIn("39", page.html)
+                self.assertIn("49", page.html)
                 self.assertNotIn("{google}", page.html)
                 self.assertIn(escape(copy["privacy"][1]), page.html)
 
@@ -299,7 +302,30 @@ class SiteTests(unittest.TestCase):
                 self.assertEqual(len(controls), 3)
                 options = [option for option in page.tags["option"] if "lang" in option]
                 self.assertEqual(len(options), 3 * len(self.locales))
+                self.assertEqual({option["value"] for option in options}, set(self.locales))
                 self.assertEqual([option["value"] for option in options if "selected" in option], languages)
+
+    def test_added_languages_have_localized_copy_and_preview_translations(self):
+        labels = json.loads((ROOT / "preview-labels.json").read_text(encoding="utf-8"))
+        texts = json.loads((ROOT / "preview-quotes.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(labels), set(self.locales))
+        for locale in NEW_LANGUAGES:
+            with self.subTest(locale=locale):
+                self.assertTrue(locale in self.locales, f"{locale}: missing page translations")
+                self.assertTrue(locale in labels, f"{locale}: missing preview labels")
+                self.assertTrue(locale in texts, f"{locale}: missing quote translations")
+                copy = self.locales[locale]
+                for field in ("name", "language", "store", "quotes"):
+                    self.assertNotEqual(copy[field], self.locales["en"][field])
+                for field in ("settings", "home", "copyright", "privacy", "support", "license"):
+                    self.assertEqual(len(copy[field]), len(self.locales["en"][field]))
+                    for translated, english in zip(copy[field], self.locales["en"][field], strict=True):
+                        self.assertNotEqual(translated, english)
+                self.assertEqual(len(labels[locale]), 8)
+                for translated, english in zip(labels[locale], labels["en"], strict=True):
+                    self.assertNotEqual(translated, english)
+                for quote, translated in texts[locale].items():
+                    self.assertNotEqual(translated, texts["en"][quote])
 
     def test_settings_describe_separate_wallpaper_and_author_portrait_retention(self):
         for locale, copy in self.locales.items():
@@ -309,6 +335,8 @@ class SiteTests(unittest.TestCase):
                 self.assertIn("365", copy["settings"][9])
                 self.assertIn("720", copy["settings"][9])
                 self.assertIn("3,415", copy["home"][1])
+                self.assertIn("50", copy["home"][1])
+                self.assertIn("49", copy["settings"][2])
 
     def test_every_homepage_has_all_preview_choices_and_local_assets(self):
         choices = {"light", "dark", "contrast-light", "contrast-dark"}

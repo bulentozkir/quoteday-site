@@ -1,20 +1,23 @@
 # QuoteWall - Daily Quote Wallpaper
 
 [QuoteWall](https://bulentozkir.github.io/quoteday-site/) is a daily quote wallpaper app for Windows.
-The homepage, copyright, privacy, support, and license pages are available in the app's 40 languages.
+The homepage, copyright, privacy, support, and license pages are available in 50 languages.
 Every page links to the Microsoft Store listing in its header.
+The latest additions are Filipino (`fil`), Slovak (`sk`), Slovenian (`sl`),
+Croatian (`hr`), Lithuanian (`lt`), Estonian (`et`), Latvian (`lv`),
+Catalan (`ca`), Bulgarian (`bg`), and Punjabi (`pa`, Gurmukhi).
 
 ## App capabilities
 
 The site describes the **0.0.8** Windows app and its **3,415** bundled quotes.
-The settings overview covers all ten tabs, using the app's current settings
-captions in all 40 languages. It includes bulk custom-quote entry, hidden quotes
+The settings overview covers all ten tabs with localized captions in all
+50 languages. It includes bulk custom-quote entry, hidden quotes
 and authors on Today, independent fonts for three display languages and author
 bios, live layout editing, Hold changes, multiple monitors, favorites, contrast,
 text sizing, schedules, an independent lock-screen picture, and JSON backups.
 Rendered wallpapers stay for 1–720 days (default 2); downloaded author portraits
 have a separate 1–3650-day retention setting (default 365).
-Settings descriptions reuse the app's 40-language settings and Help translations. Keep
+Settings descriptions follow the app's settings and Help copy. Keep
 `APP_VERSION` and the release and settings copy in `locales.json` aligned with
 the app when publishing a new version.
 Each of the ten settings cards includes a real app screenshot with a localized
@@ -46,7 +49,7 @@ high-contrast portrait support.
 Five classic quotes also appear with author portraits and **three languages
 visible at once**, even without JavaScript. English pages start with English,
 Turkish, and Spanish; other pages keep their own language first. Three language
-pickers let visitors choose from all 40 languages, including right-to-left text.
+pickers let visitors choose from all 50 languages, including right-to-left text.
 Selecting a language already in another slot swaps the slots, keeping three
 distinct languages visible. These website controls demonstrate quote display;
 they do not change the Windows app's settings.
@@ -65,7 +68,7 @@ fonts or analytics.
 
 GitHub Pages uses **GitHub Actions** as its source. The workflow builds and publishes the site on pushes to `main`.
 The build generates canonical URLs, language alternates, and a [sitemap](https://bulentozkir.github.io/quoteday-site/sitemap.xml)
-for all 200 pages, wallpaper previews, settings screenshots, and author portraits. Every page includes
+for all 250 pages, wallpaper previews, settings screenshots, and author portraits. Every page includes
 localized search descriptions, Open Graph and Twitter sharing metadata, and
 permission for large search image previews. Homepages include `SoftwareApplication`
 structured data with the current app version, visible settings capabilities,

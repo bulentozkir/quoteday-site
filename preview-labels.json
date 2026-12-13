@@ -38,5 +38,15 @@
   "fi": ["Taustakuvan esikatselu", "Teema", "Ulkoasu", "Vaalea", "Tumma", "Suuri kontrasti (vaalea)", "Suuri kontrasti (tumma)", "Lainausten ja muotokuvien lähteet"],
   "da": ["Forhåndsvisning af baggrund", "Tema", "Udseende", "Lys", "Mørk", "Høj kontrast (lys)", "Høj kontrast (mørk)", "Kilder til citater og portrætter"],
   "no": ["Forhåndsvisning av bakgrunn", "Tema", "Utseende", "Lys", "Mørk", "Høy kontrast (lys)", "Høy kontrast (mørk)", "Kilder til sitater og portretter"],
-  "ms": ["Pratonton kertas dinding", "Tema", "Rupa", "Cerah", "Gelap", "Kontras tinggi (cerah)", "Kontras tinggi (gelap)", "Sumber petikan dan potret"]
+  "ms": ["Pratonton kertas dinding", "Tema", "Rupa", "Cerah", "Gelap", "Kontras tinggi (cerah)", "Kontras tinggi (gelap)", "Sumber petikan dan potret"],
+  "fil": ["Paunang tingin sa wallpaper", "Tema", "Anyo", "Maliwanag", "Madilim", "Mataas na contrast (maliwanag)", "Mataas na contrast (madilim)", "Mga pinagmulan ng sipi at larawan"],
+  "sk": ["Náhľad tapety", "Téma", "Vzhľad", "Svetlý", "Tmavý", "Vysoký kontrast (svetlý)", "Vysoký kontrast (tmavý)", "Zdroje citátov a portrétov"],
+  "sl": ["Predogled ozadja", "Tema", "Videz", "Svetlo", "Temno", "Visok kontrast (svetlo)", "Visok kontrast (temno)", "Viri citatov in portretov"],
+  "hr": ["Pregled pozadine", "Tema", "Izgled", "Svijetlo", "Tamno", "Visoki kontrast (svijetlo)", "Visoki kontrast (tamno)", "Izvori citata i portreta"],
+  "lt": ["Darbalaukio fono peržiūra", "Tema", "Išvaizda", "Šviesi", "Tamsi", "Didelis kontrastas (šviesi)", "Didelis kontrastas (tamsi)", "Citatų ir portretų šaltiniai"],
+  "et": ["Taustapildi eelvaade", "Teema", "Välimus", "Hele", "Tume", "Suur kontrast (hele)", "Suur kontrast (tume)", "Tsitaatide ja portreede allikad"],
+  "lv": ["Darbvirsmas fona priekšskatījums", "Tēma", "Izskats", "Gaišs", "Tumšs", "Augsts kontrasts (gaišs)", "Augsts kontrasts (tumšs)", "Citātu un portretu avoti"],
+  "ca": ["Previsualització del fons de pantalla", "Tema", "Aparença", "Clar", "Fosc", "Contrast alt (clar)", "Contrast alt (fosc)", "Fonts de les citacions i els retrats"],
+  "bg": ["Преглед на тапета", "Тема", "Изглед", "Светъл", "Тъмен", "Висок контраст (светъл)", "Висок контраст (тъмен)", "Източници на цитатите и портретите"],
+  "pa": ["ਵਾਲਪੇਪਰ ਦੀ ਝਲਕ", "ਥੀਮ", "ਦਿੱਖ", "ਹਲਕਾ", "ਗੂੜ੍ਹਾ", "ਉੱਚ ਕਾਂਟਰਾਸਟ (ਹਲਕਾ)", "ਉੱਚ ਕਾਂਟਰਾਸਟ (ਗੂੜ੍ਹਾ)", "ਹਵਾਲਿਆਂ ਅਤੇ ਤਸਵੀਰਾਂ ਦੇ ਸਰੋਤ"]
 }
