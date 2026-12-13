@@ -119,9 +119,22 @@ def wallpaper_preview(current, previews, labels, texts):
     <script src="{script}" defer></script>"""
 
 
-def settings_capabilities(text):
+def settings_capabilities(current, text):
     heading, *items = map(escape, text)
-    capabilities = "\n        ".join(f"<li>{item}</li>" for item in items)
+    assets = posixpath.relpath("images/settings", current)
+    capabilities = "\n        ".join(
+        f"""<li><figure class="settings-card">
+          <a class="settings-screenshot-link" href="{assets}/tab-{index:02}.webp"
+            aria-labelledby="settings-caption-{index}">
+            <img class="settings-screenshot" src="{assets}/tab-{index:02}-960.webp"
+              srcset="{assets}/tab-{index:02}-960.webp 960w, {assets}/tab-{index:02}.webp 1920w"
+              sizes="(min-width: 60rem) 31rem, calc(100vw - 2rem)"
+              width="1920" height="1080" alt="" loading="lazy" decoding="async">
+          </a>
+          <figcaption id="settings-caption-{index}">{item}</figcaption>
+        </figure></li>"""
+        for index, item in enumerate(items, 1)
+    )
     return f"""<section class="settings" aria-labelledby="settings-title">
       <h2 id="settings-title">{heading}</h2>
       <ul class="settings-grid" role="list">
@@ -321,6 +334,9 @@ def write_sitemap(output, locales, previews):
                 for quote in previews["quotes"]:
                     image = SubElement(entry, "image:image")
                     SubElement(image, "image:loc").text = f"{SITE_URL}images/authors/{quote}.webp"
+                for index in range(1, len(locales["en"]["settings"])):
+                    image = SubElement(entry, "image:image")
+                    SubElement(image, "image:loc").text = f"{SITE_URL}images/settings/tab-{index:02}.webp"
     ElementTree(sitemap).write(output / "sitemap.xml", encoding="utf-8", xml_declaration=True)
 
 
@@ -364,7 +380,7 @@ def build(output):
             if page == "home":
                 home_content = "\n    ".join((
                     wallpaper_preview(current, previews, preview_labels[code], preview_quotes[code]),
-                    settings_capabilities(locales[code]["settings"]),
+                    settings_capabilities(current, locales[code]["settings"]),
                     famous_quotes(current, previews, locales, preview_quotes, code),
                 ))
             target.write_text(render(locales, code, page, home_content, previews), encoding="utf-8")

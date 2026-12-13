@@ -17,6 +17,10 @@ have a separate 1–3650-day retention setting (default 365).
 Settings descriptions reuse the app's 40-language settings and Help translations. Keep
 `APP_VERSION` and the release and settings copy in `locales.json` aligned with
 the app when publishing a new version.
+Each of the ten settings cards includes a real app screenshot with a localized
+caption. Select an image to open its full-size 1920 x 1080 screenshot.
+The English screenshots use an isolated sample profile, not personal app data.
+Locally hosted WebP images in `images/settings/` have lazy-loaded 960 px variants.
 
 Quote wallpapers work offline. Optional app portraits and bios use Wikipedia,
 Wikimedia, and Internet Archive; the localized privacy pages disclose these services.
@@ -61,7 +65,7 @@ fonts or analytics.
 
 GitHub Pages uses **GitHub Actions** as its source. The workflow builds and publishes the site on pushes to `main`.
 The build generates canonical URLs, language alternates, and a [sitemap](https://bulentozkir.github.io/quoteday-site/sitemap.xml)
-for all 200 pages, wallpaper previews, and author portraits. Every page includes
+for all 200 pages, wallpaper previews, settings screenshots, and author portraits. Every page includes
 localized search descriptions, Open Graph and Twitter sharing metadata, and
 permission for large search image previews. Homepages include `SoftwareApplication`
 structured data with the current app version, visible settings capabilities,

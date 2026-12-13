@@ -95,7 +95,10 @@ class SiteTests(unittest.TestCase):
                 with self.subTest(locale=locale, route=route):
                     current = url(locale, route)
                     page = Page(self.output / current.removeprefix(BASE) / "index.html")
-                    links = [a["href"] for a in page.tags["a"] if "hreflang" not in a]
+                    links = [
+                        a["href"] for a in page.tags["a"]
+                        if "hreflang" not in a and a.get("class") != "settings-screenshot-link"
+                    ]
                     self.assertEqual(
                         [link for link in (urljoin(current, href) for href in links) if link.startswith(BASE)],
                         [url(locale, target) for target in ROUTES],
@@ -148,7 +151,11 @@ class SiteTests(unittest.TestCase):
             for path in (self.output / "images" / "authors").glob("*.webp")
         ]
         self.assertEqual(len(portraits), 5)
-        self.assertCountEqual([image.text for image in images], originals + portraits)
+        settings = [
+            public + f"images/settings/tab-{index:02}.webp"
+            for index in range(1, 11)
+        ]
+        self.assertCountEqual([image.text for image in images], originals + portraits + settings)
 
     def test_search_and_social_metadata_match_each_localized_page(self):
         for locale, copy in self.locales.items():
@@ -195,7 +202,7 @@ class SiteTests(unittest.TestCase):
                 self.assertEqual(len(page.tags["blockquote"]), 5)
                 self.assertEqual(
                     [figure["class"] for figure in page.tags["figure"]],
-                    ["wallpaper", *["quote-card"] * 5],
+                    ["wallpaper", *["settings-card"] * 10, *["quote-card"] * 5],
                 )
                 for text in [*copy["settings"], copy["quotes"], *texts[locale].values()]:
                     self.assertIn(escape(text), page.html)
@@ -217,6 +224,46 @@ class SiteTests(unittest.TestCase):
                     self.assertIn(info["source"], links)
                     self.assertIn(info["portrait"], links)
         self.assertLessEqual(portrait_bytes, 128 * 1024)
+
+    def test_every_homepage_has_ten_accessible_responsive_settings_screenshots(self):
+        for locale, copy in self.locales.items():
+            with self.subTest(locale=locale):
+                current = url(locale, "")
+                page = Page(self.output / current.removeprefix(BASE) / "index.html")
+                images = [
+                    image for image in page.tags["img"]
+                    if image.get("class") == "settings-screenshot"
+                ]
+                links = [
+                    link for link in page.tags["a"]
+                    if link.get("class") == "settings-screenshot-link"
+                ]
+                self.assertEqual(len(images), 10)
+                self.assertEqual(len(links), 10)
+                for index, (image, link) in enumerate(zip(images, links, strict=True), 1):
+                    full = BASE + f"images/settings/tab-{index:02}.webp"
+                    small = BASE + f"images/settings/tab-{index:02}-960.webp"
+                    self.assertEqual(urljoin(current, link["href"]), full)
+                    self.assertEqual(urljoin(current, image["src"]), small)
+                    self.assertEqual((image["width"], image["height"]), ("1920", "1080"))
+                    self.assertEqual(image["loading"], "lazy")
+                    self.assertEqual(image["decoding"], "async")
+                    self.assertEqual(image["alt"], "")
+                    self.assertIn(
+                        f'<figcaption id="{link["aria-labelledby"]}">'
+                        f'{escape(copy["settings"][index])}</figcaption>',
+                        page.html,
+                    )
+                    candidates = [
+                        candidate.strip().split() for candidate in image["srcset"].split(",")
+                    ]
+                    self.assertCountEqual(
+                        [(urljoin(current, src), width) for src, width in candidates],
+                        [(small, "960w"), (full, "1920w")],
+                    )
+                    small_asset = self.output / small.removeprefix(BASE)
+                    full_asset = self.output / full.removeprefix(BASE)
+                    self.assertTrue(0 < small_asset.stat().st_size < full_asset.stat().st_size)
 
     def test_custom_quote_translation_privacy_is_disclosed_in_every_language(self):
         for locale, copy in self.locales.items():

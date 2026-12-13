@@ -296,6 +296,7 @@ h2 {
 }
 
 .settings-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
   margin: 0;
   padding: 0;
   list-style: none;
@@ -311,6 +312,31 @@ h2 {
 
 .quote-card {
   margin: 0;
+}
+
+.settings-grid li {
+  padding: 0;
+}
+
+.settings-card {
+  margin: 0;
+}
+
+.settings-screenshot-link,
+.settings-screenshot {
+  display: block;
+  border-start-start-radius: 0.5rem;
+  border-start-end-radius: 0.5rem;
+}
+
+.settings-screenshot {
+  inline-size: 100%;
+  block-size: auto;
+  border-block-end: 1px solid var(--line);
+}
+
+.settings-card figcaption {
+  padding: clamp(1rem, 3vw, 1.5rem);
 }
 
 .author-portrait {
