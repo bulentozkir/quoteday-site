@@ -61,7 +61,8 @@ localized captions. Both high-contrast modes show English, Turkish, and Spanish
 selected together, with author portraits, using the current app's renderer.
 High-contrast dark is the initial preview; all ten styles have both high-contrast
 variants. Select the screenshot to open its full-size image. The new
-`three-languages-contrast-*` filenames avoid cached single-language previews.
+`three-languages-contrast-*` filenames and versioned preview script avoid cached
+single-language previews.
 Five classic quotes also appear with author portraits and **three languages
 visible at once**, even without JavaScript. English pages start with English,
 Turkish, and Spanish; other pages keep their own language first. Three language

@@ -527,7 +527,7 @@ For licensing, attribution, or support inquiries, contact: Bulent Ozkir (bulento
                 fullsize, = (a for a in page.tags["a"] if a.get("id") == "wallpaper-fullsize")
                 self.assertEqual(fullsize["href"], image["src"])
                 script, = (script for script in page.tags["script"] if "src" in script)
-                self.assertEqual(urljoin(current, script["src"]), BASE + "preview.js")
+                self.assertEqual(urljoin(current, script["src"]), BASE + "preview.js?v=three-languages")
                 for theme in themes:
                     for mode in choices:
                         folder = self.output / "wallpapers" / theme["value"]

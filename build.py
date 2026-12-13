@@ -123,7 +123,7 @@ def wallpaper_preview(current, previews, labels, texts, contrast_languages):
     initial = next(iter(themes))
     initial_quote = themes[initial][1]
     assets = posixpath.relpath("wallpapers", current)
-    script = posixpath.relpath("preview.js", current)
+    script = posixpath.relpath("preview.js", current) + "?v=three-languages"
     wallpaper = f"{assets}/{initial}/{appearance_asset(DEFAULT_APPEARANCE)}"
     image_alt = f"{heading}: {escape(themes[initial][0])} ({mode_labels[APPEARANCES.index(DEFAULT_APPEARANCE)]})"
     if DEFAULT_APPEARANCE.startswith("contrast-"):
