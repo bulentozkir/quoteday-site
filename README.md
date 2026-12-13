@@ -112,8 +112,6 @@ Translate the `trailer` heading in `locales.json` when adding a site language.
 ## Publish
 
 GitHub Pages uses **GitHub Actions** as its source. The workflow builds and publishes the site on pushes to `main`.
-The Pages archive contains regular files only, without empty directory markers
-that can mask the homepage.
 The build generates canonical URLs, language alternates, and a [sitemap](https://bulentozkir.github.io/quoteday-site/sitemap.xml)
 for all 250 pages, wallpaper previews, settings screenshots, and author portraits. Every page includes
 localized search descriptions, Open Graph and Twitter sharing metadata, and
