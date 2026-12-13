@@ -19,9 +19,25 @@ jobs:
       - uses: actions/checkout@v7
       - run: python3 -m unittest
       - run: python3 build.py
-      - uses: actions/upload-pages-artifact@v5
+      - name: Archive site files
+        run: |
+          python3 - <<'PY'
+          import os
+          import tarfile
+          from pathlib import Path
+          root = Path("_site")
+          with tarfile.open(Path(os.environ["RUNNER_TEMP"]) / "artifact.tar", "w", dereference=True) as archive:
+              for path in root.rglob("*"):
+                  relative = path.relative_to(root)
+                  if path.is_file() and not any(part.startswith(".") for part in relative.parts):
+                      archive.add(path, arcname=relative.as_posix(), recursive=False)
+          PY
+      - uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
         with:
-          path: _site
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
 
   deploy:
     needs: build

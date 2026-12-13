@@ -2,6 +2,7 @@ const preview = document.querySelector("[data-wallpapers]");
 const theme = preview.querySelector("#wallpaper-theme");
 const appearance = preview.querySelector("#wallpaper-appearance");
 const image = preview.querySelector("#wallpaper-image");
+const fullsize = preview.querySelector("#wallpaper-fullsize");
 const previewTitle = preview.querySelector("#preview-title").textContent;
 const captions = preview.querySelectorAll("[data-caption]");
 const samples = preview.querySelectorAll("[data-sample]");
@@ -10,10 +11,14 @@ function updatePreview() {
   const selectedTheme = theme.selectedOptions[0];
   const modeLabel = appearance.selectedOptions[0].text;
   const quote = selectedTheme.dataset.quote;
-  const wallpaper = `${preview.dataset.wallpapers}/${theme.value}/${appearance.value}`;
+  const highContrast = appearance.value.startsWith("contrast-");
+  const asset = highContrast ? `three-languages-${appearance.value}` : appearance.value;
+  const wallpaper = `${preview.dataset.wallpapers}/${theme.value}/${asset}`;
   image.srcset = `${wallpaper}-768.webp 768w, ${wallpaper}.webp 1280w`;
   image.src = `${wallpaper}.webp`;
-  image.alt = `${previewTitle}: ${selectedTheme.text} (${modeLabel})`;
+  fullsize.href = `${wallpaper}.webp`;
+  const languages = highContrast ? ` — ${preview.dataset.contrastLanguages}` : "";
+  image.alt = `${previewTitle}: ${selectedTheme.text} (${modeLabel})${languages}`;
   for (const caption of captions) {
     caption.hidden = caption.dataset.caption !== quote;
   }

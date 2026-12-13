@@ -16,7 +16,8 @@ SITE_URL = "https://bulentozkir.github.io/quoteday-site/"
 SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 IMAGE_SITEMAP_NS = "http://www.google.com/schemas/sitemap-image/1.1"
 APPEARANCES = ("light", "dark", "contrast-light", "contrast-dark")
-DEFAULT_APPEARANCE = "dark"
+DEFAULT_APPEARANCE = "contrast-dark"
+EXAMPLE_LANGUAGES = ("en", "tr", "es")
 STORE_URL = "https://apps.microsoft.com/detail/9N9WD1ZC5W95?ocid=pdpshare&hl=en-US&gl=IN"
 ISSUES = "https://github.com/bulentozkir/quoteday-site/issues/new"
 CONTACT = (
@@ -111,7 +112,11 @@ def app_trailer(current, label):
     </section>"""
 
 
-def wallpaper_preview(current, previews, labels, texts):
+def appearance_asset(appearance):
+    return f"three-languages-{appearance}" if appearance.startswith("contrast-") else appearance
+
+
+def wallpaper_preview(current, previews, labels, texts, contrast_languages):
     heading, theme_label, appearance_label, *mode_labels, credits_label = map(escape, labels)
     themes = previews["themes"]
     quotes = previews["quotes"]
@@ -119,8 +124,10 @@ def wallpaper_preview(current, previews, labels, texts):
     initial_quote = themes[initial][1]
     assets = posixpath.relpath("wallpapers", current)
     script = posixpath.relpath("preview.js", current)
-    wallpaper = f"{assets}/{initial}/{DEFAULT_APPEARANCE}"
+    wallpaper = f"{assets}/{initial}/{appearance_asset(DEFAULT_APPEARANCE)}"
     image_alt = f"{heading}: {escape(themes[initial][0])} ({mode_labels[APPEARANCES.index(DEFAULT_APPEARANCE)]})"
+    if DEFAULT_APPEARANCE.startswith("contrast-"):
+        image_alt += f" — {escape(contrast_languages)}"
 
     theme_options = "\n          ".join(
         f'<option value="{style}" data-quote="{quote}">{escape(label)}</option>'
@@ -152,7 +159,8 @@ def wallpaper_preview(current, previews, labels, texts):
             f' · <a href="{escape(info["portrait"])}">{escape(info["artist"])}</a></li>'
         )
 
-    return f"""<section class="preview" aria-labelledby="preview-title" data-wallpapers="{assets}">
+    return f"""<section class="preview" aria-labelledby="preview-title" data-wallpapers="{assets}"
+      data-contrast-languages="{escape(contrast_languages)}">
       <h2 id="preview-title">{heading}</h2>
       <div class="preview-controls" hidden>
         <label>{theme_label}
@@ -167,10 +175,12 @@ def wallpaper_preview(current, previews, labels, texts):
         </label>
       </div>
       <figure class="wallpaper">
-        <img id="wallpaper-image" src="{wallpaper}.webp"
-          srcset="{wallpaper}-768.webp 768w, {wallpaper}.webp 1280w"
-          sizes="(min-width: 66rem) 64rem, calc(100vw - 2rem)"
-          width="1280" height="720" alt="{image_alt}" fetchpriority="high">
+        <a id="wallpaper-fullsize" class="wallpaper-screenshot-link" href="{wallpaper}.webp">
+          <img id="wallpaper-image" src="{wallpaper}.webp"
+            srcset="{wallpaper}-768.webp 768w, {wallpaper}.webp 1280w"
+            sizes="(min-width: 66rem) 64rem, calc(100vw - 2rem)"
+            width="1280" height="720" alt="{image_alt}" fetchpriority="high">
+        </a>
         <figcaption aria-live="polite">{"".join(captions)}</figcaption>
       </figure>
       <div class="examples" hidden>{"".join(examples)}</div>
@@ -208,7 +218,7 @@ def settings_capabilities(current, text):
 
 def famous_quotes(current, previews, locales, texts, locale):
     portraits = posixpath.relpath("images/authors", current)
-    languages = [locale, *(code for code in ("en", "tr", "es") if code != locale)][:3]
+    languages = [locale, *(code for code in EXAMPLE_LANGUAGES if code != locale)][:3]
     controls = []
     for slot, language in enumerate(languages):
         options = "\n            ".join(
@@ -273,7 +283,7 @@ def page_body(text, page, home_content):
 
 def search_metadata(canonical, locale, title, description, previews, features=None):
     theme = next(iter(previews["themes"]))
-    image = f"{SITE_URL}wallpapers/{theme}/{DEFAULT_APPEARANCE}.webp"
+    image = f"{SITE_URL}wallpapers/{theme}/{appearance_asset(DEFAULT_APPEARANCE)}.webp"
     image_alt = escape(f"{APP_TITLE} - {previews['themes'][theme][0]}")
     structured_data = ""
     if features is not None:
@@ -406,7 +416,9 @@ def write_sitemap(output, locales, previews):
                 for theme in previews["themes"]:
                     for appearance in APPEARANCES:
                         image = SubElement(entry, "image:image")
-                        SubElement(image, "image:loc").text = f"{SITE_URL}wallpapers/{theme}/{appearance}.webp"
+                        SubElement(image, "image:loc").text = (
+                            f"{SITE_URL}wallpapers/{theme}/{appearance_asset(appearance)}.webp"
+                        )
                 for quote in previews["quotes"]:
                     image = SubElement(entry, "image:image")
                     SubElement(image, "image:loc").text = f"{SITE_URL}images/authors/{quote}.webp"
@@ -447,6 +459,7 @@ def build(output):
         ):
             raise ValueError(f"{code}: quote translations must have five non-empty strings")
 
+    contrast_languages = ", ".join(locales[code]["name"] for code in EXAMPLE_LANGUAGES)
     for code in locales:
         for page in PAGES:
             current = directory(code, page)
@@ -456,7 +469,9 @@ def build(output):
             if page == "home":
                 home_content = "\n    ".join((
                     app_trailer(current, locales[code]["trailer"]),
-                    wallpaper_preview(current, previews, preview_labels[code], preview_quotes[code]),
+                    wallpaper_preview(
+                        current, previews, preview_labels[code], preview_quotes[code], contrast_languages,
+                    ),
                     settings_capabilities(current, locales[code]["settings"]),
                     famous_quotes(current, previews, locales, preview_quotes, code),
                 ))

@@ -259,6 +259,10 @@ h2 {
   margin: 0;
 }
 
+.wallpaper-screenshot-link {
+  display: block;
+}
+
 .wallpaper img {
   display: block;
   inline-size: 100%;

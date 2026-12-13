@@ -105,6 +105,7 @@ class SiteTests(unittest.TestCase):
                         if "hreflang" not in a
                         and a.get("class") not in {
                             "settings-screenshot-link", "trailer-download", "header-link",
+                            "wallpaper-screenshot-link",
                         }
                     ]
                     self.assertEqual(
@@ -508,22 +509,52 @@ For licensing, attribution, or support inquiries, contact: Bulent Ozkir (bulento
                 self.assertEqual(sum("hidden" not in div for div in captions), 1)
 
                 image, = (image for image in page.tags["img"] if image.get("id") == "wallpaper-image")
-                self.assertEqual(image["alt"], f"{labels[locale][0]}: Editorial Serif ({labels[locale][4]})")
+                languages = ", ".join(self.locales[code]["name"] for code in ("en", "tr", "es"))
+                self.assertEqual(
+                    image["alt"],
+                    f"{labels[locale][0]}: Editorial Serif ({labels[locale][6]}) — {languages}",
+                )
                 self.assertEqual(
                     urljoin(current, image["src"]),
-                    BASE + f'wallpapers/{themes[0]["value"]}/dark.webp',
+                    BASE + f'wallpapers/{themes[0]["value"]}/three-languages-contrast-dark.webp',
                 )
                 candidates = [candidate.strip().split() for candidate in image["srcset"].split(",")]
-                initial = BASE + f'wallpapers/{themes[0]["value"]}/dark'
+                initial = BASE + f'wallpapers/{themes[0]["value"]}/three-languages-contrast-dark'
                 self.assertCountEqual(
                     [(urljoin(current, src), width) for src, width in candidates],
                     [(initial + "-768.webp", "768w"), (initial + ".webp", "1280w")],
                 )
+                fullsize, = (a for a in page.tags["a"] if a.get("id") == "wallpaper-fullsize")
+                self.assertEqual(fullsize["href"], image["src"])
                 script, = (script for script in page.tags["script"] if "src" in script)
                 self.assertEqual(urljoin(current, script["src"]), BASE + "preview.js")
                 for theme in themes:
                     for mode in choices:
                         folder = self.output / "wallpapers" / theme["value"]
-                        small = (folder / f"{mode}-768.webp").stat().st_size
-                        full = (folder / f"{mode}.webp").stat().st_size
+                        asset = f"three-languages-{mode}" if mode.startswith("contrast-") else mode
+                        small = (folder / f"{asset}-768.webp").stat().st_size
+                        full = (folder / f"{asset}.webp").stat().st_size
                         self.assertTrue(0 < small < full, f'{theme["value"]}/{mode}: {small} vs {full} bytes')
+
+    def test_high_contrast_examples_show_three_languages_and_stay_small(self):
+        previews = json.loads((ROOT / "previews.json").read_text(encoding="utf-8"))
+        names = ", ".join(self.locales[code]["name"] for code in ("en", "tr", "es"))
+        for locale in self.locales:
+            with self.subTest(locale=locale):
+                page = Page(self.output / url(locale, "").removeprefix(BASE) / "index.html")
+                section, = (tag for tag in page.tags["section"] if tag.get("class") == "preview")
+                self.assertEqual(section["data-contrast-languages"], names)
+                selected = [
+                    option["value"] for option in page.tags["option"]
+                    if "selected" in option and option["value"] in {"light", "dark", "contrast-light", "contrast-dark"}
+                ]
+                self.assertEqual(selected, ["contrast-dark"])
+        for theme in previews["themes"]:
+            for mode in ("contrast-light", "contrast-dark"):
+                with self.subTest(theme=theme, mode=mode):
+                    folder = self.output / "wallpapers" / theme
+                    full = folder / f"three-languages-{mode}.webp"
+                    small = folder / f"three-languages-{mode}-768.webp"
+                    self.assertTrue(0 < small.stat().st_size < full.stat().st_size <= 96 * 1024)
+                    self.assertLessEqual(small.stat().st_size, 64 * 1024)
+                    self.assertFalse((folder / f"{mode}.webp").exists())

@@ -54,11 +54,14 @@ python -m http.server --bind 127.0.0.1 --directory _site 8000
 
 Open <http://127.0.0.1:8000/>. Edit `locales.json` for copy and translations.
 The homepage previews all ten wallpaper styles in light, dark, and both
-high-contrast modes. The preview images were rendered with 0.0.2; the app version
+high-contrast modes. The light and dark preview images were rendered with 0.0.2; the app version
 shown in structured data is maintained separately as
-`APP_VERSION` in `build.py`. Previews show English wallpapers with
-localized captions. These older preview images do not reflect the current app's
-high-contrast portrait support.
+`APP_VERSION` in `build.py`. Light and dark previews show English wallpapers with
+localized captions. Both high-contrast modes show English, Turkish, and Spanish
+selected together, with author portraits, using the current app's renderer.
+High-contrast dark is the initial preview; all ten styles have both high-contrast
+variants. Select the screenshot to open its full-size image. The new
+`three-languages-contrast-*` filenames avoid cached single-language previews.
 Five classic quotes also appear with author portraits and **three languages
 visible at once**, even without JavaScript. English pages start with English,
 Turkish, and Spanish; other pages keep their own language first. Three language
@@ -109,6 +112,8 @@ Translate the `trailer` heading in `locales.json` when adding a site language.
 ## Publish
 
 GitHub Pages uses **GitHub Actions** as its source. The workflow builds and publishes the site on pushes to `main`.
+The Pages archive contains regular files only, without empty directory markers
+that can mask the homepage.
 The build generates canonical URLs, language alternates, and a [sitemap](https://bulentozkir.github.io/quoteday-site/sitemap.xml)
 for all 250 pages, wallpaper previews, settings screenshots, and author portraits. Every page includes
 localized search descriptions, Open Graph and Twitter sharing metadata, and
