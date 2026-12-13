@@ -1,8 +1,19 @@
 # QuoteWall - Daily Quote Wallpaper
 
 [QuoteWall](https://bulentozkir.github.io/quoteday-site/) is a daily quote wallpaper app for Windows.
-The homepage, copyright, privacy, support, and license pages are available in 50 languages.
+The homepage, privacy, support, and license pages are available in 50 languages.
+Copyright pages use localized headings and navigation with the owner's supplied
+English legal terms, explicitly marked as English and left-to-right.
 Every page links to the Microsoft Store listing in its header.
+All page footers include the owner's copyright notice and email link.
+The copyright pages include the same ownership notice, plus the license grant,
+third-party attributions, optional network features, warranty disclaimer, and
+contact information. Keep the supplied legal wording in `COPYRIGHT_TERMS` in
+`build.py`; the localized copyright summaries remain in `locales.json` for search
+descriptions.
+Support pages offer an email link to the owner alongside GitHub issue reporting.
+The email link opens the visitor's default mail app; the website itself sends no
+email.
 The latest additions are Filipino (`fil`), Slovak (`sk`), Slovenian (`sl`),
 Croatian (`hr`), Lithuanian (`lt`), Estonian (`et`), Latvian (`lv`),
 Catalan (`ca`), Bulgarian (`bg`), and Punjabi (`pa`, Gurmukhi).
@@ -18,7 +29,7 @@ text sizing, schedules, an independent lock-screen picture, and JSON backups.
 Rendered wallpapers stay for 1–720 days (default 2); downloaded author portraits
 have a separate 1–3650-day retention setting (default 365).
 Settings descriptions follow the app's settings and Help copy. Keep
-`APP_VERSION` and the release and settings copy in `locales.json` aligned with
+`APP_VERSION` and the homepage introduction and settings copy in `locales.json` aligned with
 the app when publishing a new version.
 Each of the ten settings cards includes a real app screenshot with a localized
 caption. Select an image to open its full-size 1920 x 1080 screenshot.
@@ -42,7 +53,7 @@ python -m http.server --bind 127.0.0.1 --directory _site 8000
 Open <http://127.0.0.1:8000/>. Edit `locales.json` for copy and translations.
 The homepage previews all ten wallpaper styles in light, dark, and both
 high-contrast modes. The preview images were rendered with 0.0.2; the app version
-shown in release copy and structured data is maintained separately as
+shown in structured data is maintained separately as
 `APP_VERSION` in `build.py`. Previews show English wallpapers with
 localized captions. These older preview images do not reflect the current app's
 high-contrast portrait support.
@@ -63,6 +74,31 @@ The preview switcher runs locally. Responsive grids, wrapping language menus,
 44 px primary touch targets, and a full-width Store link on phones support small
 screens and tablets, including right-to-left languages. The site uses no external
 fonts or analytics.
+
+## App trailer
+
+Every localized homepage includes the English, 26-second app trailer above the
+wallpaper previews. The native player has playback controls, inline mobile
+playback, a small WebP poster, and `preload="none"`: it does not autoplay or
+download the video before the visitor presses play.
+
+Only the web-optimized assets in `media/` are published, not the original
+1080p Store trailer from the app's `screenshots/` folder. The 720p, 24 fps MP4
+uses H.264 Main / YUV 4:2:0 and 64 kbps AAC stereo audio. Capped video bitrate
+(256 kbps, 256 kbit buffer) and fast-start MP4 metadata support slow connections.
+The trailer is approximately 1.0 MB, down from 8.0 MB. The tests enforce a
+1 MiB video budget, a 64 KiB poster budget, and metadata before video data.
+The supplied trailer's English marketing copy is unchanged.
+
+To regenerate from the original, run these commands from this repository with
+FFmpeg installed, adjusting the app repository path if needed:
+
+```powershell
+ffmpeg -i "..\quoteday\screenshots\QuoteWall-Store-Trailer.mp4" -map 0:v:0 -map 0:a:0 -vf "scale=1280:-2:flags=lanczos,fps=24" -c:v libx264 -threads 2 -preset slow -crf 29 -maxrate 256k -bufsize 256k -pix_fmt yuv420p -profile:v main -level:v 3.1 -g 48 -c:a aac -b:a 64k -ar 44100 -movflags +faststart -map_metadata -1 "media\quotewall-trailer.mp4"
+ffmpeg -ss 2 -i "..\quoteday\screenshots\QuoteWall-Store-Trailer.mp4" -frames:v 1 -vf "scale=1280:-2:flags=lanczos" -c:v libwebp -quality 72 -compression_level 6 -an "media\quotewall-trailer-poster.webp"
+```
+
+Translate the `trailer` heading in `locales.json` when adding a site language.
 
 ## Publish
 

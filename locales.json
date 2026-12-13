@@ -1,5 +1,6 @@
 {
   "en": {
+    "trailer": "Watch QuoteWall in action",
     "name": "English",
     "language": "Language",
     "store": "Buy on Microsoft Store",
@@ -30,6 +31,7 @@
     "license": ["License", "{app} and this site are not released under an open-source license.", "Bundled fonts use the {ofl}. Other third-party components retain their own licenses."]
   },
   "zh-Hans": {
+    "trailer": "观看 QuoteWall 演示",
     "name": "简体中文",
     "language": "语言",
     "store": "在 Microsoft Store 购买",
@@ -60,6 +62,7 @@
     "license": ["许可", "{app} 和本网站未采用开源许可证发布。", "随附字体采用 {ofl}。其他第三方组件仍适用各自的许可证。"]
   },
   "zh-Hant": {
+    "trailer": "觀看 QuoteWall 示範",
     "name": "繁體中文",
     "language": "語言",
     "store": "在 Microsoft Store 購買",
@@ -90,6 +93,7 @@
     "license": ["授權", "{app} 和本網站並非以開放原始碼授權發布。", "隨附字型採用 {ofl}。其他第三方元件仍適用各自的授權條款。"]
   },
   "hi": {
+    "trailer": "QuoteWall को काम करते देखें",
     "name": "हिन्दी",
     "language": "भाषा",
     "store": "Microsoft Store से खरीदें",
@@ -120,6 +124,7 @@
     "license": ["लाइसेंस", "{app} और यह साइट ओपन सोर्स लाइसेंस के तहत जारी नहीं किए गए हैं।", "साथ दिए गए फ़ॉन्ट {ofl} के तहत हैं। तीसरे पक्ष के अन्य घटकों पर उनके अपने लाइसेंस लागू होते हैं।"]
   },
   "es": {
+    "trailer": "Mira QuoteWall en acción",
     "name": "Español",
     "language": "Idioma",
     "store": "Comprar en Microsoft Store",
@@ -150,6 +155,7 @@
     "license": ["Licencia", "{app} y este sitio no se publican con una licencia de código abierto.", "Las fuentes incluidas se rigen por la {ofl}. Los demás componentes de terceros conservan sus propias licencias."]
   },
   "fr": {
+    "trailer": "Découvrez QuoteWall en action",
     "name": "Français",
     "language": "Langue",
     "store": "Acheter sur le Microsoft Store",
@@ -180,6 +186,7 @@
     "license": ["Licence", "{app} et ce site ne sont pas publiés sous une licence libre.", "Les polices fournies sont sous licence {ofl}. Les autres composants tiers conservent leurs propres licences."]
   },
   "ar": {
+    "trailer": "شاهد QuoteWall أثناء العمل",
     "name": "العربية",
     "language": "اللغة",
     "store": "شراء من Microsoft Store",
@@ -210,6 +217,7 @@
     "license": ["الترخيص", "لم يُنشر {app} أو هذا الموقع بموجب ترخيص مفتوح المصدر.", "تخضع الخطوط المضمّنة لترخيص {ofl}. وتحتفظ مكوّنات الجهات الأخرى بتراخيصها الخاصة."]
   },
   "bn": {
+    "trailer": "QuoteWall কীভাবে কাজ করে দেখুন",
     "name": "বাংলা",
     "language": "ভাষা",
     "store": "Microsoft Store থেকে কিনুন",
@@ -240,6 +248,7 @@
     "license": ["লাইসেন্স", "{app} ও এই সাইট ওপেন সোর্স লাইসেন্সে প্রকাশিত নয়।", "সঙ্গে দেওয়া ফন্টগুলি {ofl}-এর আওতায় পড়ে। অন্য তৃতীয় পক্ষের উপাদানগুলির নিজস্ব লাইসেন্স প্রযোজ্য।"]
   },
   "pt": {
+    "trailer": "Veja o QuoteWall em ação",
     "name": "Português",
     "language": "Idioma",
     "store": "Comprar na Microsoft Store",
@@ -270,6 +279,7 @@
     "license": ["Licença", "O {app} e este site não são publicados sob uma licença de código aberto.", "As fontes incluídas usam a {ofl}. Os outros componentes de terceiros mantêm suas próprias licenças."]
   },
   "ru": {
+    "trailer": "Посмотрите QuoteWall в действии",
     "name": "Русский",
     "language": "Язык",
     "store": "Купить в Microsoft Store",
@@ -300,6 +310,7 @@
     "license": ["Лицензия", "{app} и этот сайт не распространяются по лицензии с открытым исходным кодом.", "Для встроенных шрифтов действует {ofl}. У остальных сторонних компонентов свои лицензии."]
   },
   "ur": {
+    "trailer": "QuoteWall کو کام کرتے دیکھیں",
     "name": "اردو",
     "language": "زبان",
     "store": "Microsoft Store سے خریدیں",
@@ -330,6 +341,7 @@
     "license": ["لائسنس", "{app} اور یہ ویب سائٹ اوپن سورس لائسنس کے تحت جاری نہیں کیے گئے۔", "شامل فونٹس {ofl} کے تحت ہیں۔ تیسرے فریق کے دیگر اجزا پر ان کے اپنے لائسنس لاگو ہوتے ہیں۔"]
   },
   "id": {
+    "trailer": "Lihat QuoteWall beraksi",
     "name": "Bahasa Indonesia",
     "language": "Bahasa",
     "store": "Beli di Microsoft Store",
@@ -360,6 +372,7 @@
     "license": ["Lisensi", "{app} dan situs ini tidak dirilis dengan lisensi sumber terbuka.", "Font yang disertakan memakai {ofl}. Komponen pihak ketiga lainnya tetap memakai lisensi masing-masing."]
   },
   "de": {
+    "trailer": "QuoteWall in Aktion erleben",
     "name": "Deutsch",
     "language": "Sprache",
     "store": "Im Microsoft Store kaufen",
@@ -390,6 +403,7 @@
     "license": ["Lizenz", "{app} und diese Website werden nicht unter einer Open-Source-Lizenz veröffentlicht.", "Für die mitgelieferten Schriften gilt die {ofl}. Andere Komponenten von Drittanbietern behalten ihre eigenen Lizenzen."]
   },
   "ja": {
+    "trailer": "QuoteWall の動作を見る",
     "name": "日本語",
     "language": "言語",
     "store": "Microsoft Store で購入",
@@ -420,6 +434,7 @@
     "license": ["ライセンス", "{app} と本サイトはオープンソースライセンスで公開されていません。", "同梱のフォントには {ofl} が適用されます。他の第三者製コンポーネントには、それぞれのライセンスが適用されます。"]
   },
   "sw": {
+    "trailer": "Tazama QuoteWall ikifanya kazi",
     "name": "Kiswahili",
     "language": "Lugha",
     "store": "Nunua kwenye Microsoft Store",
@@ -450,6 +465,7 @@
     "license": ["Leseni", "{app} na tovuti hii hazijatolewa chini ya leseni ya programu huria.", "Fonti zilizojumuishwa zinatumia {ofl}. Vipengele vingine vya wahusika wengine vinabaki na leseni zao."]
   },
   "mr": {
+    "trailer": "QuoteWall कसे काम करते ते पाहा",
     "name": "मराठी",
     "language": "भाषा",
     "store": "Microsoft Store वरून खरेदी करा",
@@ -480,6 +496,7 @@
     "license": ["परवाना", "{app} आणि हे संकेतस्थळ मुक्त स्रोत परवान्याखाली प्रकाशित केलेले नाहीत.", "सोबतचे फॉन्ट {ofl} अंतर्गत आहेत. तृतीय पक्षाच्या इतर घटकांना त्यांचे स्वतःचे परवाने लागू आहेत."]
   },
   "te": {
+    "trailer": "QuoteWall ఎలా పనిచేస్తుందో చూడండి",
     "name": "తెలుగు",
     "language": "భాష",
     "store": "Microsoft Storeలో కొనండి",
@@ -510,6 +527,7 @@
     "license": ["లైసెన్స్", "{app}, ఈ సైట్ ఓపెన్ సోర్స్ లైసెన్స్ కింద విడుదల కాలేదు.", "అందించిన ఫాంట్లకు {ofl} వర్తిస్తుంది. మూడో పక్షానికి చెందిన ఇతర భాగాలకు వాటి సొంత లైసెన్స్‌లు వర్తిస్తాయి."]
   },
   "tr": {
+    "trailer": "QuoteWall'u çalışırken izleyin",
     "name": "Türkçe",
     "language": "Dil",
     "store": "Microsoft Store’dan satın al",
@@ -540,6 +558,7 @@
     "license": ["Lisans", "{app} ve bu site açık kaynak lisansıyla yayımlanmamıştır.", "Birlikte gelen yazı tipleri {ofl} kapsamındadır. Diğer üçüncü taraf bileşenleri kendi lisanslarına tabidir."]
   },
   "ta": {
+    "trailer": "QuoteWall செயல்படுவதைப் பாருங்கள்",
     "name": "தமிழ்",
     "language": "மொழி",
     "store": "Microsoft Store இல் வாங்கவும்",
@@ -570,6 +589,7 @@
     "license": ["உரிமம்", "{app} மற்றும் இந்தத் தளம் திறந்த மூல உரிமத்தின் கீழ் வெளியிடப்படவில்லை.", "உடன் வழங்கப்படும் எழுத்துருக்கள் {ofl} உரிமத்தின் கீழ் உள்ளன. மற்ற மூன்றாம் தரப்புக் கூறுகளுக்கு அவற்றின் சொந்த உரிமங்கள் பொருந்தும்."]
   },
   "vi": {
+    "trailer": "Xem QuoteWall hoạt động",
     "name": "Tiếng Việt",
     "language": "Ngôn ngữ",
     "store": "Mua trên Microsoft Store",
@@ -600,6 +620,7 @@
     "license": ["Giấy phép", "{app} và trang web này không được phát hành theo giấy phép nguồn mở.", "Phông chữ đi kèm dùng giấy phép {ofl}. Các thành phần khác của bên thứ ba giữ giấy phép riêng."]
   },
   "ko": {
+    "trailer": "QuoteWall 작동 모습 보기",
     "name": "한국어",
     "language": "언어",
     "store": "Microsoft Store에서 구매",
@@ -630,6 +651,7 @@
     "license": ["라이선스", "{app}와 이 사이트는 오픈 소스 라이선스로 배포되지 않습니다.", "포함된 글꼴에는 {ofl}가 적용됩니다. 다른 제3자 구성 요소에는 각자의 라이선스가 적용됩니다."]
   },
   "it": {
+    "trailer": "Guarda QuoteWall in azione",
     "name": "Italiano",
     "language": "Lingua",
     "store": "Acquista su Microsoft Store",
@@ -660,6 +682,7 @@
     "license": ["Licenza", "{app} e questo sito non sono pubblicati con una licenza open source.", "I caratteri inclusi usano la {ofl}. Gli altri componenti di terze parti mantengono le proprie licenze."]
   },
   "th": {
+    "trailer": "ดูการทำงานของ QuoteWall",
     "name": "ไทย",
     "language": "ภาษา",
     "store": "ซื้อใน Microsoft Store",
@@ -690,6 +713,7 @@
     "license": ["สัญญาอนุญาต", "{app} และเว็บไซต์นี้ไม่ได้เผยแพร่ภายใต้สัญญาอนุญาตโอเพนซอร์ส", "แบบอักษรที่มาพร้อมแอปใช้ {ofl} ส่วนประกอบอื่นของบุคคลที่สามยังคงใช้สัญญาอนุญาตของตนเอง"]
   },
   "gu": {
+    "trailer": "QuoteWall કેવી રીતે કાર્ય કરે છે તે જુઓ",
     "name": "ગુજરાતી",
     "language": "ભાષા",
     "store": "Microsoft Store પરથી ખરીદો",
@@ -720,6 +744,7 @@
     "license": ["લાઇસન્સ", "{app} અને આ સાઇટ ઓપન સોર્સ લાઇસન્સ હેઠળ પ્રકાશિત નથી.", "સાથે આપેલા ફોન્ટ {ofl} હેઠળ આવે છે. તૃતીય પક્ષના અન્ય ઘટકોને તેમના પોતાના લાઇસન્સ લાગુ પડે છે."]
   },
   "fa": {
+    "trailer": "QuoteWall را در عمل ببینید",
     "name": "فارسی",
     "language": "زبان",
     "store": "خرید از Microsoft Store",
@@ -750,6 +775,7 @@
     "license": ["مجوز", "{app} و این وب‌سایت با مجوز متن‌باز منتشر نشده‌اند.", "قلم‌های همراه تحت مجوز {ofl} هستند. سایر اجزای اشخاص ثالث مجوزهای خود را دارند."]
   },
   "pl": {
+    "trailer": "Zobacz QuoteWall w akcji",
     "name": "Polski",
     "language": "Język",
     "store": "Kup w Microsoft Store",
@@ -780,6 +806,7 @@
     "license": ["Licencja", "{app} i ta witryna nie są udostępniane na licencji open source.", "Dołączone kroje pisma są objęte licencją {ofl}. Pozostałe elementy stron trzecich zachowują własne licencje."]
   },
   "uk": {
+    "trailer": "Подивіться на QuoteWall у дії",
     "name": "Українська",
     "language": "Мова",
     "store": "Купити в Microsoft Store",
@@ -810,6 +837,7 @@
     "license": ["Ліцензія", "{app} і цей сайт не опубліковані за ліцензією з відкритим кодом.", "До шрифтів у комплекті застосовується {ofl}. Інші сторонні компоненти мають власні ліцензії."]
   },
   "ml": {
+    "trailer": "QuoteWall പ്രവർത്തിക്കുന്നത് കാണുക",
     "name": "മലയാളം",
     "language": "ഭാഷ",
     "store": "Microsoft Store-ൽ നിന്ന് വാങ്ങുക",
@@ -840,6 +868,7 @@
     "license": ["ലൈസൻസ്", "{app}-ഉം ഈ സൈറ്റും ഓപ്പൺ സോഴ്‌സ് ലൈസൻസിൽ പുറത്തിറക്കിയിട്ടില്ല.", "ഉൾപ്പെടുത്തിയ ഫോണ്ടുകൾക്ക് {ofl} ബാധകമാണ്. മൂന്നാം കക്ഷിയുടെ മറ്റ് ഘടകങ്ങൾക്ക് അവയുടെ സ്വന്തം ലൈസൻസുകളാണ് ബാധകം."]
   },
   "kn": {
+    "trailer": "QuoteWall ಹೇಗೆ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ ನೋಡಿ",
     "name": "ಕನ್ನಡ",
     "language": "ಭಾಷೆ",
     "store": "Microsoft Store ನಲ್ಲಿ ಖರೀದಿಸಿ",
@@ -870,6 +899,7 @@
     "license": ["ಪರವಾನಗಿ", "{app} ಮತ್ತು ಈ ತಾಣವನ್ನು ಮುಕ್ತ ಮೂಲ ಪರವಾನಗಿಯಡಿ ಬಿಡುಗಡೆ ಮಾಡಿಲ್ಲ.", "ಒದಗಿಸಲಾದ ಫಾಂಟ್‌ಗಳಿಗೆ {ofl} ಅನ್ವಯಿಸುತ್ತದೆ. ಇತರ ಮೂರನೇ ಪಕ್ಷದ ಘಟಕಗಳಿಗೆ ಅವುಗಳದೇ ಪರವಾನಗಿಗಳು ಅನ್ವಯಿಸುತ್ತವೆ."]
   },
   "nl": {
+    "trailer": "Bekijk QuoteWall in actie",
     "name": "Nederlands",
     "language": "Taal",
     "store": "Kopen in de Microsoft Store",
@@ -900,6 +930,7 @@
     "license": ["Licentie", "{app} en deze site zijn niet uitgebracht onder een opensourcelicentie.", "De meegeleverde lettertypen vallen onder de {ofl}. Andere onderdelen van derden behouden hun eigen licenties."]
   },
   "ro": {
+    "trailer": "Vezi QuoteWall în acțiune",
     "name": "Română",
     "language": "Limbă",
     "store": "Cumpără din Microsoft Store",
@@ -930,6 +961,7 @@
     "license": ["Licență", "{app} și acest site nu sunt distribuite sub o licență cu sursă deschisă.", "Fonturile incluse folosesc {ofl}. Alte componente de la terți își păstrează licențele proprii."]
   },
   "el": {
+    "trailer": "Δείτε το QuoteWall σε δράση",
     "name": "Ελληνικά",
     "language": "Γλώσσα",
     "store": "Αγορά από το Microsoft Store",
@@ -960,6 +992,7 @@
     "license": ["Άδεια χρήσης", "Το {app} και αυτός ο ιστότοπος δεν διατίθενται με άδεια ανοιχτού κώδικα.", "Οι γραμματοσειρές που περιλαμβάνονται χρησιμοποιούν την άδεια {ofl}. Τα άλλα στοιχεία τρίτων διατηρούν τις δικές τους άδειες."]
   },
   "cs": {
+    "trailer": "Podívejte se na QuoteWall v akci",
     "name": "Čeština",
     "language": "Jazyk",
     "store": "Koupit v Microsoft Store",
@@ -990,6 +1023,7 @@
     "license": ["Licence", "{app} ani tento web nejsou vydány pod licencí s otevřeným zdrojovým kódem.", "Přibalená písma jsou pod licencí {ofl}. Ostatní součásti třetích stran si ponechávají vlastní licence."]
   },
   "sv": {
+    "trailer": "Se QuoteWall i praktiken",
     "name": "Svenska",
     "language": "Språk",
     "store": "Köp i Microsoft Store",
@@ -1020,6 +1054,7 @@
     "license": ["Licens", "{app} och den här webbplatsen är inte publicerade under en licens för öppen källkod.", "De medföljande typsnitten omfattas av {ofl}. Övriga komponenter från tredje part behåller sina egna licenser."]
   },
   "hu": {
+    "trailer": "Nézze meg a QuoteWall működését",
     "name": "Magyar",
     "language": "Nyelv",
     "store": "Vásárlás a Microsoft Store-ban",
@@ -1050,6 +1085,7 @@
     "license": ["Licenc", "A {app} és ez a webhely nem nyílt forráskódú licenc alatt jelent meg.", "A mellékelt betűtípusokra az {ofl} vonatkozik. A külső felek egyéb összetevői megtartják saját licencüket."]
   },
   "he": {
+    "trailer": "צפו ב־QuoteWall בפעולה",
     "name": "עברית",
     "language": "שפה",
     "store": "רכישה ב־Microsoft Store",
@@ -1080,6 +1116,7 @@
     "license": ["רישיון", "{app} והאתר הזה אינם מופצים ברישיון קוד פתוח.", "הגופנים הכלולים מופצים ברישיון {ofl}. רכיבים אחרים של צדדים שלישיים כפופים לרישיונות שלהם."]
   },
   "fi": {
+    "trailer": "Katso QuoteWall toiminnassa",
     "name": "Suomi",
     "language": "Kieli",
     "store": "Osta Microsoft Storesta",
@@ -1110,6 +1147,7 @@
     "license": ["Lisenssi", "{app}ia ja tätä sivustoa ei ole julkaistu avoimen lähdekoodin lisenssillä.", "Mukana tulevien fonttien lisenssi on {ofl}. Muilla kolmansien osapuolten komponenteilla on omat lisenssinsä."]
   },
   "da": {
+    "trailer": "Se QuoteWall i aktion",
     "name": "Dansk",
     "language": "Sprog",
     "store": "Køb i Microsoft Store",
@@ -1140,6 +1178,7 @@
     "license": ["Licens", "{app} og dette websted er ikke udgivet under en open source-licens.", "De medfølgende skrifttyper bruger {ofl}. Andre tredjepartskomponenter beholder deres egne licenser."]
   },
   "no": {
+    "trailer": "Se QuoteWall i aksjon",
     "name": "Norsk",
     "language": "Språk",
     "store": "Kjøp i Microsoft Store",
@@ -1170,6 +1209,7 @@
     "license": ["Lisens", "{app} og dette nettstedet er ikke utgitt med en lisens for åpen kildekode.", "Skrifttypene som følger med, bruker {ofl}. Andre tredjepartskomponenter beholder sine egne lisenser."]
   },
   "ms": {
+    "trailer": "Lihat QuoteWall beraksi",
     "name": "Bahasa Melayu",
     "language": "Bahasa",
     "store": "Beli di Microsoft Store",
@@ -1200,6 +1240,7 @@
     "license": ["Lesen", "{app} dan laman ini tidak diterbitkan di bawah lesen sumber terbuka.", "Fon yang disertakan menggunakan {ofl}. Komponen pihak ketiga yang lain kekal di bawah lesen masing-masing."]
   },
   "fil": {
+    "trailer": "Panoorin ang QuoteWall habang gumagana",
     "name": "Filipino",
     "language": "Wika",
     "store": "Bumili sa Microsoft Store",
@@ -1230,6 +1271,7 @@
     "license": ["Lisensiya", "Hindi inilabas ang {app} at ang site na ito sa ilalim ng isang open-source na lisensiya.", "Gumagamit ng {ofl} ang mga kasamang font. Nananatili sa kani-kanilang lisensiya ang ibang bahagi mula sa mga ikatlong partido."]
   },
   "sk": {
+    "trailer": "Pozrite si QuoteWall v akcii",
     "name": "Slovenčina",
     "language": "Jazyk",
     "store": "Kúpiť v Microsoft Store",
@@ -1260,6 +1302,7 @@
     "license": ["Licencia", "{app} ani tento web nie sú vydané pod licenciou s otvoreným zdrojovým kódom.", "Pribalené písma používajú {ofl}. Ostatné súčasti tretích strán si zachovávajú svoje licencie."]
   },
   "sl": {
+    "trailer": "Oglejte si QuoteWall v delovanju",
     "name": "Slovenščina",
     "language": "Jezik",
     "store": "Kupite v Microsoft Store",
@@ -1290,6 +1333,7 @@
     "license": ["Licenca", "{app} in to spletno mesto nista izdana pod odprtokodno licenco.", "Priložene pisave uporabljajo {ofl}. Druge komponente tretjih oseb ohranijo svoje licence."]
   },
   "hr": {
+    "trailer": "Pogledajte QuoteWall na djelu",
     "name": "Hrvatski",
     "language": "Jezik",
     "store": "Kupite u Microsoft Storeu",
@@ -1320,6 +1364,7 @@
     "license": ["Licenca", "{app} i ovo web-mjesto nisu objavljeni pod licencom otvorenog koda.", "Priloženi fontovi koriste {ofl}. Ostale komponente trećih strana zadržavaju vlastite licence."]
   },
   "lt": {
+    "trailer": "Pamatykite, kaip veikia QuoteWall",
     "name": "Lietuvių",
     "language": "Kalba",
     "store": "Pirkti iš Microsoft Store",
@@ -1350,6 +1395,7 @@
     "license": ["Licencija", "{app} ir ši svetainė nėra išleistos pagal atvirojo kodo licenciją.", "Pridėtiems šriftams taikoma {ofl}. Kiti trečiųjų šalių komponentai išlaiko savo licencijas."]
   },
   "et": {
+    "trailer": "Vaata QuoteWalli töötamas",
     "name": "Eesti",
     "language": "Keel",
     "store": "Osta Microsoft Store'ist",
@@ -1380,6 +1426,7 @@
     "license": ["Litsents", "{app} ja see veebisait ei ole avaldatud avatud lähtekoodiga litsentsi alusel.", "Kaasasolevad fondid kasutavad litsentsi {ofl}. Muud kolmandate osapoolte komponendid säilitavad oma litsentsid."]
   },
   "lv": {
+    "trailer": "Skatiet QuoteWall darbībā",
     "name": "Latviešu",
     "language": "Valoda",
     "store": "Pirkt Microsoft Store",
@@ -1410,6 +1457,7 @@
     "license": ["Licence", "{app} un šī vietne nav publicētas ar atvērtā pirmkoda licenci.", "Komplektā iekļautajiem fontiem tiek izmantota {ofl}. Citi trešo pušu komponenti saglabā savas licences."]
   },
   "ca": {
+    "trailer": "Mira QuoteWall en acció",
     "name": "Català",
     "language": "Llengua",
     "store": "Compra a Microsoft Store",
@@ -1440,6 +1488,7 @@
     "license": ["Llicència", "{app} i aquest lloc web no es publiquen amb una llicència de codi obert.", "Les tipografies incloses utilitzen la {ofl}. Els altres components de tercers mantenen les seves pròpies llicències."]
   },
   "bg": {
+    "trailer": "Вижте QuoteWall в действие",
     "name": "Български",
     "language": "Език",
     "store": "Купете от Microsoft Store",
@@ -1470,6 +1519,7 @@
     "license": ["Лиценз", "{app} и този сайт не са публикувани под лиценз с отворен код.", "Включените шрифтове използват {ofl}. Другите компоненти на трети страни запазват собствените си лицензи."]
   },
   "pa": {
+    "trailer": "QuoteWall ਨੂੰ ਕੰਮ ਕਰਦੇ ਦੇਖੋ",
     "name": "ਪੰਜਾਬੀ",
     "language": "ਭਾਸ਼ਾ",
     "store": "Microsoft Store ਤੋਂ ਖਰੀਦੋ",

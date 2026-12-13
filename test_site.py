@@ -20,6 +20,7 @@ class Page(HTMLParser):
     def __init__(self, path):
         super().__init__()
         self.tags = defaultdict(list)
+        self.text = []
         self.structured_data = []
         self.quote_texts = []
         self._json_ld = None
@@ -41,6 +42,7 @@ class Page(HTMLParser):
             self._quote.append(self._quote_paragraph)
 
     def handle_data(self, data):
+        self.text.append(data)
         if self._json_ld is not None:
             self._json_ld.append(data)
         if self._quote_paragraph is not None:
@@ -100,7 +102,8 @@ class SiteTests(unittest.TestCase):
                     page = Page(self.output / current.removeprefix(BASE) / "index.html")
                     links = [
                         a["href"] for a in page.tags["a"]
-                        if "hreflang" not in a and a.get("class") != "settings-screenshot-link"
+                        if "hreflang" not in a
+                        and a.get("class") not in {"settings-screenshot-link", "trailer-download"}
                     ]
                     self.assertEqual(
                         [link for link in (urljoin(current, href) for href in links) if link.startswith(BASE)],
@@ -117,6 +120,124 @@ class SiteTests(unittest.TestCase):
                     page = Page(self.output / url(locale, route).removeprefix(BASE) / "index.html")
                     links = [a["href"] for a in page.tags["a"] if a.get("class") == "store-link"]
                     self.assertEqual(links, [listing])
+
+    def test_owner_copyright_and_email_appear_on_every_localized_page(self):
+        notice = '<bdi dir="ltr">&copy; 2026 Bulent Ozkir '
+        email = "mailto:bulentozkir@hotmail.com"
+        for locale in self.locales:
+            for route in ROUTES:
+                with self.subTest(locale=locale, route=route):
+                    page = Page(self.output / url(locale, route).removeprefix(BASE) / "index.html")
+                    expected = 2 if route == "copyright/" else 1
+                    self.assertEqual(page.html.count(notice), expected)
+                    self.assertEqual(
+                        [a["href"] for a in page.tags["a"] if a["href"].startswith("mailto:")],
+                        [email] * {"copyright/": 3, "support/": 2}.get(route, 1),
+                    )
+                    self.assertNotIn("&copy; 2026 QuoteWall", page.html)
+
+    def test_support_offers_email_and_preserves_localized_github_reporting(self):
+        for locale, copy in self.locales.items():
+            with self.subTest(locale=locale):
+                page = Page(self.output / url(locale, "support/").removeprefix(BASE) / "index.html")
+                links = [a["href"] for a in page.tags["a"]]
+                self.assertIn("mailto:bulentozkir@hotmail.com", links)
+                self.assertIn("https://github.com/bulentozkir/quoteday-site/issues/new", links)
+                expected = (
+                    f'{copy["support"][2]} Bulent Ozkir (bulentozkir@hotmail.com) '
+                    f'{copy["support"][1]}'
+                )
+                self.assertTrue(
+                    " ".join(expected.split()) in " ".join("".join(page.text).split()),
+                    f"{locale}: email contact or localized GitHub support missing",
+                )
+
+    def test_copyright_pages_preserve_the_supplied_english_legal_terms(self):
+        expected = """QuoteWall — Daily Quote Wallpaper
+Copyright © 2026 Bulent Ozkir (bulentozkir@hotmail.com). All rights reserved.
+
+1. License Grant
+In addition to the Microsoft Store Standard Application License Terms, Bulent Ozkir grants you a non-exclusive, non-transferable, revocable license to install and use QuoteWall on compatible Windows devices associated with your Microsoft account for personal use. You may not redistribute, resell, sublicense, or commercially repackage the software or its bundled assets without prior written permission from the copyright holder, except as permitted by applicable law.
+
+2. Third-Party Content & Open-Source Attributions
+Bundled Fonts: Inter, Noto font family, and Atkinson Hyperlegible Next are licensed under the SIL Open Font License (OFL) 1.1.
+Open-Source Libraries: Built with .NET, SkiaSharp, Topten.RichTextKit, and SQLitePCLRaw under their respective open-source licenses.
+Quotations & Author Media: Quotations remain attributed to their respective authors and source works (with documented citations sourced via Wikiquote). Optional author biographies and portraits fetched on demand from Wikipedia, Wikimedia Commons, Wikidata, and Internet Archive remain subject to their respective licenses (such as Creative Commons Attribution-ShareAlike 4.0, CC0, or public domain); source and license links are available inside the app.
+
+3. Privacy & Optional Network Features
+QuoteWall runs offline-first with no user account, no advertisements, and no telemetry. Network connections are made only when you enable optional author portrait/biography lookups or choose to translate your own custom quotes.
+
+4. Disclaimer of Warranty & Limitation of Liability
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL BULENT OZKIR BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR EXEMPLARY DAMAGES ARISING OUT OF OR IN CONNECTION WITH YOUR USE OF THE SOFTWARE.
+
+5. Contact
+For licensing, attribution, or support inquiries, contact: Bulent Ozkir (bulentozkir@hotmail.com)."""
+        expected = " ".join(expected.split())
+        for locale in self.locales:
+            with self.subTest(locale=locale):
+                page = Page(self.output / url(locale, "copyright/").removeprefix(BASE) / "index.html")
+                article, = page.tags["article"]
+                self.assertEqual(article["lang"], "en")
+                self.assertEqual(article["dir"], "ltr")
+                self.assertEqual(len(page.tags["h3"]), 5)
+                self.assertTrue(
+                    expected in " ".join("".join(page.text).split()),
+                    f"{locale}: supplied copyright terms changed or incomplete",
+                )
+
+    def test_trailer_is_localized_and_downloads_only_on_play_on_homepages(self):
+        for locale, copy in self.locales.items():
+            for route in ROUTES:
+                with self.subTest(locale=locale, route=route):
+                    current = url(locale, route)
+                    page = Page(self.output / current.removeprefix(BASE) / "index.html")
+                    if route:
+                        self.assertEqual(page.tags["video"], [])
+                        self.assertEqual(page.tags["source"], [])
+                        continue
+
+                    video, = page.tags["video"]
+                    self.assertIn("controls", video)
+                    self.assertIn("playsinline", video)
+                    self.assertNotIn("autoplay", video)
+                    self.assertNotIn("loop", video)
+                    self.assertEqual(video["preload"], "none")
+                    self.assertEqual(video["lang"], "en")
+                    self.assertEqual((video["width"], video["height"]), ("1280", "720"))
+                    self.assertTrue(
+                        f'<h2 id="{video["aria-labelledby"]}">{escape(copy["trailer"])}</h2>' in page.html,
+                        f"{locale}: localized trailer heading missing",
+                    )
+                    source, = page.tags["source"]
+                    self.assertEqual(source["type"], "video/mp4")
+                    self.assertEqual(urljoin(current, source["src"]), BASE + "media/quotewall-trailer.mp4")
+                    self.assertEqual(
+                        urljoin(current, video["poster"]),
+                        BASE + "media/quotewall-trailer-poster.webp",
+                    )
+                    fallback, = (a for a in page.tags["a"] if a.get("class") == "trailer-download")
+                    self.assertEqual(fallback["href"], source["src"])
+                    for href in (source["src"], video["poster"]):
+                        self.assertTrue((self.output / urljoin(current, href).removeprefix(BASE)).is_file())
+
+    def test_trailer_assets_stay_small_and_mp4_metadata_precedes_video_data(self):
+        video = self.output / "media" / "quotewall-trailer.mp4"
+        poster = self.output / "media" / "quotewall-trailer-poster.webp"
+        self.assertTrue(0 < video.stat().st_size <= 1024 * 1024)
+        self.assertTrue(0 < poster.stat().st_size <= 64 * 1024)
+        for asset in (video, poster):
+            self.assertEqual(asset.read_bytes(), (ROOT / "media" / asset.name).read_bytes())
+
+        data = video.read_bytes()
+        atoms = {}
+        offset = 0
+        while offset < len(data):
+            size = int.from_bytes(data[offset:offset + 4], "big")
+            self.assertGreaterEqual(size, 8)
+            self.assertLessEqual(offset + size, len(data))
+            atoms[data[offset + 4:offset + 8]] = offset
+            offset += size
+        self.assertLess(atoms[b"moov"], atoms[b"mdat"])
 
     def test_sitemap_and_search_links_cover_the_same_locale_routes(self):
         public = "https://bulentozkir.github.io/quoteday-site/"
@@ -184,7 +305,8 @@ class SiteTests(unittest.TestCase):
                     else:
                         software, = page.structured_data
                         self.assertEqual(software["softwareVersion"], APP_VERSION)
-                        self.assertIn(f"QuoteWall {APP_VERSION}", page.html)
+                        self.assertNotIn(f"QuoteWall {APP_VERSION}:", "".join(page.text))
+                        self.assertNotIn(copy["home"][2], "".join(page.text))
                         self.assertEqual(software["featureList"], copy["settings"][1:])
                         self.assertEqual(software["description"], metadata["description"])
                         self.assertEqual(software["url"], metadata["og:url"])

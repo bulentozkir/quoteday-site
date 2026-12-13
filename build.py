@@ -19,6 +19,56 @@ APPEARANCES = ("light", "dark", "contrast-light", "contrast-dark")
 DEFAULT_APPEARANCE = "dark"
 STORE_URL = "https://apps.microsoft.com/detail/9N9WD1ZC5W95?ocid=pdpshare&hl=en-US&gl=IN"
 ISSUES = "https://github.com/bulentozkir/quoteday-site/issues/new"
+CONTACT = (
+    'Bulent Ozkir '
+    '(<a href="mailto:bulentozkir@hotmail.com">bulentozkir@hotmail.com</a>)'
+)
+COPYRIGHT = f'<bdi dir="ltr">&copy; 2026 {CONTACT}</bdi>'
+COPYRIGHT_TERMS = f"""<article class="legal" lang="en" dir="ltr" aria-labelledby="copyright-app-title">
+      <h2 id="copyright-app-title">QuoteWall — Daily Quote Wallpaper</h2>
+      <p>Copyright {COPYRIGHT}. All rights reserved.</p>
+
+      <h3>1. License Grant</h3>
+      <p>In addition to the Microsoft Store Standard Application License Terms,
+        Bulent Ozkir grants you a non-exclusive, non-transferable, revocable license
+        to install and use QuoteWall on compatible Windows devices associated with
+        your Microsoft account for personal use. You may not redistribute, resell,
+        sublicense, or commercially repackage the software or its bundled assets
+        without prior written permission from the copyright holder, except as
+        permitted by applicable law.</p>
+
+      <h3>2. Third-Party Content &amp; Open-Source Attributions</h3>
+      <ul>
+        <li>Bundled Fonts: Inter, Noto font family, and Atkinson Hyperlegible Next
+          are licensed under the SIL Open Font License (OFL) 1.1.</li>
+        <li>Open-Source Libraries: Built with .NET, SkiaSharp, Topten.RichTextKit,
+          and SQLitePCLRaw under their respective open-source licenses.</li>
+        <li>Quotations &amp; Author Media: Quotations remain attributed to their
+          respective authors and source works (with documented citations sourced
+          via Wikiquote). Optional author biographies and portraits fetched on
+          demand from Wikipedia, Wikimedia Commons, Wikidata, and Internet Archive
+          remain subject to their respective licenses (such as Creative Commons
+          Attribution-ShareAlike 4.0, CC0, or public domain); source and license
+          links are available inside the app.</li>
+      </ul>
+
+      <h3>3. Privacy &amp; Optional Network Features</h3>
+      <p>QuoteWall runs offline-first with no user account, no advertisements, and
+        no telemetry. Network connections are made only when you enable optional
+        author portrait/biography lookups or choose to translate your own custom
+        quotes.</p>
+
+      <h3>4. Disclaimer of Warranty &amp; Limitation of Liability</h3>
+      <p>THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+        IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+        FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. TO THE MAXIMUM
+        EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL BULENT OZKIR BE LIABLE
+        FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR EXEMPLARY DAMAGES
+        ARISING OUT OF OR IN CONNECTION WITH YOUR USE OF THE SOFTWARE.</p>
+
+      <h3>5. Contact</h3>
+      <p>For licensing, attribution, or support inquiries, contact: {CONTACT}.</p>
+    </article>"""
 POLICY_LINKS = {
     "app": f"<bdi>{APP}</bdi>",
     "wikimedia": '<a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy">Wikimedia</a>',
@@ -46,6 +96,19 @@ def page_url(locale, page):
 
 def direction(locale):
     return "rtl" if locale in RTL else "ltr"
+
+
+def app_trailer(current, label):
+    assets = posixpath.relpath("media", current)
+    return f"""<section class="trailer" aria-labelledby="trailer-title">
+      <h2 id="trailer-title">{escape(label)}</h2>
+      <video controls playsinline preload="none" lang="en"
+        poster="{assets}/quotewall-trailer-poster.webp"
+        width="1280" height="720" aria-labelledby="trailer-title">
+        <source src="{assets}/quotewall-trailer.mp4" type="video/mp4">
+        <a class="trailer-download" href="{assets}/quotewall-trailer.mp4">{APP} (MP4)</a>
+      </video>
+    </section>"""
 
 
 def wallpaper_preview(current, previews, labels, texts):
@@ -192,16 +255,19 @@ def famous_quotes(current, previews, locales, texts, locale):
 
 def page_body(text, page, home_content):
     if page == "home":
-        intro, changes = map(escape, text)
+        intro = escape(text[0])
         return f"""<p class="intro">{intro}</p>
-    <p class="release"><bdi>{APP} {APP_VERSION}</bdi>: {changes}</p>
     {home_content}"""
+    if page == "copyright":
+        return COPYRIGHT_TERMS
     if page == "support":
         label, instructions = map(escape, text)
-        return f'<p>{instructions}</p>\n    <p><a href="{ISSUES}">{label}</a></p>'
+        return (
+            f'<p>{instructions}</p>\n    <p><bdi dir="ltr">{CONTACT}</bdi></p>'
+            f'\n    <p><a href="{ISSUES}">{label}</a></p>'
+        )
 
-    paragraphs = [f'<p><bdi>&copy; 2026 {APP}</bdi></p>'] if page == "copyright" else []
-    paragraphs.extend(f"<p>{escape(line).format_map(POLICY_LINKS)}</p>" for line in text)
+    paragraphs = [f"<p>{escape(line).format_map(POLICY_LINKS)}</p>" for line in text]
     return "\n    ".join(paragraphs)
 
 
@@ -314,6 +380,7 @@ def render(locales, locale, page, home_content, previews):
         {footer}
       </ul>
     </nav>
+    <p class="copyright">{COPYRIGHT}</p>
   </footer>
 </body>
 </html>
@@ -346,7 +413,7 @@ def build(output):
     preview_labels = json.loads((ROOT / "preview-labels.json").read_text(encoding="utf-8"))
     preview_quotes = json.loads((ROOT / "preview-quotes.json").read_text(encoding="utf-8"))
     for code, copy in locales.items():
-        for field in ("name", "language", "store", "quotes"):
+        for field in ("name", "language", "store", "quotes", "trailer"):
             if not isinstance(copy.get(field), str) or not copy[field].strip():
                 raise ValueError(f"{code}: {field} must be non-empty text")
         for page, length in PAGES.items():
@@ -379,6 +446,7 @@ def build(output):
             home_content = ""
             if page == "home":
                 home_content = "\n    ".join((
+                    app_trailer(current, locales[code]["trailer"]),
                     wallpaper_preview(current, previews, preview_labels[code], preview_quotes[code]),
                     settings_capabilities(current, locales[code]["settings"]),
                     famous_quotes(current, previews, locales, preview_quotes, code),
@@ -389,6 +457,7 @@ def build(output):
         copyfile(ROOT / asset, output / asset)
     copytree(ROOT / "wallpapers", output / "wallpapers", dirs_exist_ok=True)
     copytree(ROOT / "images", output / "images", dirs_exist_ok=True)
+    copytree(ROOT / "media", output / "media", dirs_exist_ok=True)
 
 
 if __name__ == "__main__":

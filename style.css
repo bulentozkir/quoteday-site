@@ -175,15 +175,33 @@ main > p {
   font-size: 1.125rem;
 }
 
-.release {
-  color: var(--muted);
-  font-size: 0.875rem;
+.legal {
+  max-inline-size: 75ch;
 }
 
+.legal h3 {
+  margin-block: 1.75rem 0.5rem;
+  font-size: 1.125rem;
+}
+
+.legal li + li {
+  margin-block-start: 0.75rem;
+}
+
+.trailer,
 .preview,
 .settings,
 .quotes {
   margin-block-start: clamp(2rem, 5vw, 3.5rem);
+}
+
+.trailer video {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: #000;
 }
 
 h2 {
@@ -397,6 +415,11 @@ h2 {
 }
 
 .site-footer a {
+  color: var(--muted);
+}
+
+.copyright {
+  margin-block: 0.75rem 0;
   color: var(--muted);
 }
 
