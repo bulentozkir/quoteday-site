@@ -103,7 +103,9 @@ class SiteTests(unittest.TestCase):
                     links = [
                         a["href"] for a in page.tags["a"]
                         if "hreflang" not in a
-                        and a.get("class") not in {"settings-screenshot-link", "trailer-download"}
+                        and a.get("class") not in {
+                            "settings-screenshot-link", "trailer-download", "header-link",
+                        }
                     ]
                     self.assertEqual(
                         [link for link in (urljoin(current, href) for href in links) if link.startswith(BASE)],
@@ -111,6 +113,26 @@ class SiteTests(unittest.TestCase):
                     )
                     stylesheets = [link["href"] for link in page.tags["link"] if link["rel"] == "stylesheet"]
                     self.assertEqual([urljoin(current, link) for link in stylesheets], [BASE + "style.css"])
+
+    def test_header_buttons_preserve_language_and_mark_the_current_page(self):
+        routes = ("copyright/", "privacy/", "support/")
+        for locale in self.locales:
+            for route in ROUTES:
+                with self.subTest(locale=locale, route=route):
+                    current = url(locale, route)
+                    page = Page(self.output / current.removeprefix(BASE) / "index.html")
+                    buttons = [a for a in page.tags["a"] if a.get("class") == "header-link"]
+                    self.assertEqual(
+                        [urljoin(current, button["href"]) for button in buttons],
+                        [url(locale, target) for target in routes],
+                    )
+                    self.assertEqual(
+                        [urljoin(current, button["href"]) for button in buttons if "aria-current" in button],
+                        [current] if route in routes else [],
+                    )
+                    self.assertTrue(all(
+                        button.get("aria-current") in {None, "page"} for button in buttons
+                    ))
 
     def test_every_page_links_to_the_shared_store_listing(self):
         listing = "https://apps.microsoft.com/detail/9N9WD1ZC5W95?ocid=pdpshare&hl=en-US&gl=IN"

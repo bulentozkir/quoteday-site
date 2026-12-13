@@ -67,6 +67,7 @@ a {
 
 .brand,
 .store-link,
+.header-link,
 .site-footer a {
   display: inline-flex;
   align-items: center;
@@ -74,7 +75,8 @@ a {
   min-inline-size: 2.75rem;
 }
 
-.store-link {
+.store-link,
+.header-link {
   justify-content: center;
   max-inline-size: 100%;
   padding: 0.625rem 0.875rem;
@@ -84,11 +86,27 @@ a {
   text-decoration: none;
 }
 
-.store-link:hover {
+.store-link:hover,
+.header-link:hover,
+.header-link[aria-current="page"] {
   background: var(--selected);
 }
 
+.header-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.header-link[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 650;
+}
+
 .store-link,
+.header-link,
 .language {
   font-size: 0.9375rem;
 }
@@ -444,8 +462,16 @@ h2 {
     row-gap: 0;
   }
 
+  .header-links,
   .store-link {
     flex-basis: 100%;
+  }
+
+  .header-link {
+    flex-grow: 1;
+  }
+
+  .store-link {
     margin-block-end: 0.5rem;
   }
 

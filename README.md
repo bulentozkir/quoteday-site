@@ -5,6 +5,8 @@ The homepage, privacy, support, and license pages are available in 50 languages.
 Copyright pages use localized headings and navigation with the owner's supplied
 English legal terms, explicitly marked as English and left-to-right.
 Every page links to the Microsoft Store listing in its header.
+The header also has Copyright, Privacy, and Support buttons with localized labels
+and routes; the current page is highlighted.
 All page footers include the owner's copyright notice and email link.
 The copyright pages include the same ownership notice, plus the license grant,
 third-party attributions, optional network features, warranty disclaimer, and

@@ -320,15 +320,21 @@ def render(locales, locale, page, home_content, previews):
             f'hreflang="{code}" dir="{direction(code)}"{selected}>{escape(translation["name"])}</a></li>'
         )
     links = []
+    header_links = []
     for other in PAGES:
         if other == "home":
             continue
         selected = ' aria-current="page"' if other == page else ""
+        href = page_link(current, locale, other)
+        label = escape(copy[other][0])
         links.append(
-            f'<li><a href="{page_link(current, locale, other)}"{selected}>{escape(copy[other][0])}</a></li>'
+            f'<li><a href="{href}"{selected}>{label}</a></li>'
         )
+        if other in {"copyright", "privacy", "support"}:
+            header_links.append(f'<a class="header-link" href="{href}"{selected}>{label}</a>')
     language_menu = "\n          ".join(languages)
     footer = "\n        ".join(links)
+    toolbar = "\n      ".join(header_links)
     title = f"{APP} - {heading}" if page == "home" else f"{heading} · {APP}"
     description = body[1 if page == "support" else 0].replace("{app}", APP)
     canonical = page_url(locale, page)
@@ -368,6 +374,9 @@ def render(locales, locale, page, home_content, previews):
           {language_menu}
       </ul>
     </details>
+    <div class="header-links">
+      {toolbar}
+    </div>
     <a class="store-link" href="{escape(STORE_URL)}">{escape(copy["store"])}</a>
   </header>
   <main class="wrap page-{page}">
