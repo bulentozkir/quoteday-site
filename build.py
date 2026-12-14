@@ -18,7 +18,7 @@ IMAGE_SITEMAP_NS = "http://www.google.com/schemas/sitemap-image/1.1"
 APPEARANCES = ("light", "dark", "contrast-light", "contrast-dark")
 DEFAULT_APPEARANCE = "contrast-dark"
 EXAMPLE_LANGUAGES = ("en", "tr", "es")
-STORE_URL = "https://apps.microsoft.com/detail/9N9WD1ZC5W95?ocid=pdpshare&hl=en-US&gl=IN"
+STORE_URL = "https://apps.microsoft.com/detail/9n9wd1zc5w95"
 ISSUES = "https://github.com/bulentozkir/quoteday-site/issues/new"
 CONTACT = (
     'Bulent Ozkir '
@@ -301,6 +301,7 @@ def search_metadata(canonical, locale, title, description, previews, features=No
             "applicationCategory": "UtilitiesApplication",
             "softwareVersion": APP_VERSION,
             "installUrl": STORE_URL,
+            "sameAs": STORE_URL,
             "softwareHelp": page_url(locale, "support"),
             "featureList": features,
         }, ensure_ascii=False).replace("<", "\\u003c")
@@ -345,7 +346,7 @@ def render(locales, locale, page, home_content, previews):
     language_menu = "\n          ".join(languages)
     footer = "\n        ".join(links)
     toolbar = "\n      ".join(header_links)
-    title = f"{APP} - {heading}" if page == "home" else f"{heading} · {APP}"
+    title = f"{APP} - {heading} | Windows" if page == "home" else f"{heading} · {APP}"
     description = body[1 if page == "support" else 0].replace("{app}", APP)
     canonical = page_url(locale, page)
     alternates = "\n  ".join(
@@ -363,7 +364,7 @@ def render(locales, locale, page, home_content, previews):
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{escape(description)}">
-  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <title>{escape(title)}</title>
   <link rel="canonical" href="{canonical}">
   {alternates}

@@ -4,7 +4,8 @@
 The homepage, privacy, support, and license pages are available in 50 languages.
 Copyright pages use localized headings and navigation with the owner's supplied
 English legal terms, explicitly marked as English and left-to-right.
-Every page links to the Microsoft Store listing in its header.
+Every page links to the [Microsoft Store listing](https://apps.microsoft.com/detail/9n9wd1zc5w95)
+in its header.
 The header also has Copyright, Privacy, and Support buttons with localized labels
 and routes; the current page is highlighted.
 All page footers include the owner's copyright notice and email link.
@@ -116,9 +117,12 @@ GitHub Pages uses **GitHub Actions** as its source. The workflow builds and publ
 The build generates canonical URLs, language alternates, and a [sitemap](https://bulentozkir.github.io/quoteday-site/sitemap.xml)
 for all 250 pages, wallpaper previews, settings screenshots, and author portraits. Every page includes
 localized search descriptions, Open Graph and Twitter sharing metadata, and
-permission for large search image previews. Homepages include `SoftwareApplication`
+robots metadata permitting large images and unrestricted text and video preview
+lengths. Homepage search and social titles identify the Windows platform.
+Homepages include `SoftwareApplication`
 structured data with the current app version, visible settings capabilities,
-localized support URL, and Store install link. No unverified prices or ratings
+localized support URL, and the canonical Store listing as both the install link
+and application identity (`sameAs`). No unverified prices or ratings
 are generated; structured data does not guarantee a Google rich result.
 In Google Search Console, verify the site’s URL-prefix
 property and submit `sitemap.xml`.

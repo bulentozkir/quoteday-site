@@ -136,7 +136,7 @@ class SiteTests(unittest.TestCase):
                     ))
 
     def test_every_page_links_to_the_shared_store_listing(self):
-        listing = "https://apps.microsoft.com/detail/9N9WD1ZC5W95?ocid=pdpshare&hl=en-US&gl=IN"
+        listing = "https://apps.microsoft.com/detail/9n9wd1zc5w95"
         for locale in self.locales:
             for route in ROUTES:
                 with self.subTest(locale=locale, route=route):
@@ -318,7 +318,11 @@ For licensing, attribution, or support inquiries, contact: Bulent Ozkir (bulento
                         meta.get("name", meta.get("property")): meta["content"]
                         for meta in page.tags["meta"] if "content" in meta
                     }
-                    self.assertEqual(metadata["robots"], "index, follow, max-image-preview:large")
+                    self.assertEqual(
+                        metadata["robots"],
+                        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+                    )
+                    self.assertIn(f'<title>{escape(metadata["og:title"])}</title>', page.html)
                     self.assertEqual(metadata["twitter:card"], "summary_large_image")
                     self.assertEqual(metadata["twitter:title"], metadata["og:title"])
                     self.assertEqual(metadata["twitter:description"], metadata["description"])
@@ -332,6 +336,9 @@ For licensing, attribution, or support inquiries, contact: Bulent Ozkir (bulento
                         self.assertEqual(page.structured_data, [])
                     else:
                         software, = page.structured_data
+                        self.assertEqual(
+                            metadata["og:title"], f'QuoteWall - {copy["home"][0]} | Windows',
+                        )
                         self.assertEqual(software["softwareVersion"], APP_VERSION)
                         self.assertNotIn(f"QuoteWall {APP_VERSION}:", "".join(page.text))
                         self.assertNotIn(copy["home"][2], "".join(page.text))
@@ -342,6 +349,7 @@ For licensing, attribution, or support inquiries, contact: Bulent Ozkir (bulento
                         self.assertEqual(software["softwareHelp"], metadata["og:url"] + "support/")
                         store, = (a["href"] for a in page.tags["a"] if a.get("class") == "store-link")
                         self.assertEqual(software["installUrl"], store)
+                        self.assertEqual(software["sameAs"], store)
 
     def test_settings_and_five_credited_quote_portraits_are_static_and_localized(self):
         texts = json.loads((ROOT / "preview-quotes.json").read_text(encoding="utf-8"))
