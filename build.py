@@ -15,10 +15,15 @@ APP_VERSION = "0.0.8"
 SITE_URL = "https://bulentozkir.github.io/quoteday-site/"
 SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 IMAGE_SITEMAP_NS = "http://www.google.com/schemas/sitemap-image/1.1"
+VIDEO_SITEMAP_NS = "http://www.google.com/schemas/sitemap-video/1.1"
 APPEARANCES = ("light", "dark", "contrast-light", "contrast-dark")
 DEFAULT_APPEARANCE = "contrast-dark"
 EXAMPLE_LANGUAGES = ("en", "tr", "es")
 STORE_URL = "https://apps.microsoft.com/detail/9n9wd1zc5w95"
+TRAILER_VIDEO = "quotewall-trailer-price-free.mp4"
+TRAILER_POSTER = "quotewall-trailer-price-free-poster.webp"
+TRAILER_DURATION_SECONDS = 26
+TRAILER_UPLOAD_DATE = "2026-12-13T19:53:12Z"
 ISSUES = "https://github.com/bulentozkir/quoteday-site/issues/new"
 CONTACT = (
     'Bulent Ozkir '
@@ -104,10 +109,10 @@ def app_trailer(current, label):
     return f"""<section class="trailer" aria-labelledby="trailer-title">
       <h2 id="trailer-title">{escape(label)}</h2>
       <video controls playsinline preload="none" lang="en"
-        poster="{assets}/quotewall-trailer-price-free-poster.webp"
+        poster="{assets}/{TRAILER_POSTER}"
         width="1280" height="720" aria-labelledby="trailer-title">
-        <source src="{assets}/quotewall-trailer-price-free.mp4" type="video/mp4">
-        <a class="trailer-download" href="{assets}/quotewall-trailer-price-free.mp4">{APP} (MP4)</a>
+        <source src="{assets}/{TRAILER_VIDEO}" type="video/mp4">
+        <a class="trailer-download" href="{assets}/{TRAILER_VIDEO}">{APP} (MP4)</a>
       </video>
     </section>"""
 
@@ -281,12 +286,26 @@ def page_body(text, page, home_content):
     return "\n    ".join(paragraphs)
 
 
-def search_metadata(canonical, locale, title, description, previews, features=None):
+def trailer_metadata(copy):
+    return {
+        "@type": "VideoObject",
+        "@id": f"{SITE_URL}#trailer",
+        "name": copy["trailer"],
+        "description": copy["home"][1],
+        "thumbnailUrl": f"{SITE_URL}media/{TRAILER_POSTER}",
+        "contentUrl": f"{SITE_URL}media/{TRAILER_VIDEO}",
+        "uploadDate": TRAILER_UPLOAD_DATE,
+        "duration": f"PT{TRAILER_DURATION_SECONDS}S",
+        "inLanguage": "en",
+    }
+
+
+def search_metadata(canonical, locale, title, description, previews, home=None):
     theme = next(iter(previews["themes"]))
     image = f"{SITE_URL}wallpapers/{theme}/{appearance_asset(DEFAULT_APPEARANCE)}.webp"
     image_alt = escape(f"{APP_TITLE} - {previews['themes'][theme][0]}")
     structured_data = ""
-    if features is not None:
+    if home is not None:
         software = json.dumps({
             "@context": "https://schema.org",
             "@type": "SoftwareApplication",
@@ -303,7 +322,9 @@ def search_metadata(canonical, locale, title, description, previews, features=No
             "installUrl": STORE_URL,
             "sameAs": STORE_URL,
             "softwareHelp": page_url(locale, "support"),
-            "featureList": features,
+            "license": page_url(locale, "license"),
+            "featureList": home["settings"][1:],
+            "video": trailer_metadata(home),
         }, ensure_ascii=False).replace("<", "\\u003c")
         structured_data = f'\n  <script type="application/ld+json">{software}</script>'
     return f"""
@@ -346,7 +367,7 @@ def render(locales, locale, page, home_content, previews):
     language_menu = "\n          ".join(languages)
     footer = "\n        ".join(links)
     toolbar = "\n      ".join(header_links)
-    title = f"{APP} - {heading} | Windows" if page == "home" else f"{heading} · {APP}"
+    title = f"{APP} - {heading}" if page == "home" else f"{heading} · {APP}"
     description = body[1 if page == "support" else 0].replace("{app}", APP)
     canonical = page_url(locale, page)
     alternates = "\n  ".join(
@@ -355,7 +376,7 @@ def render(locales, locale, page, home_content, previews):
     )
     metadata = search_metadata(
         canonical, locale, title, description, previews,
-        copy["settings"][1:] if page == "home" else None,
+        copy if page == "home" else None,
     )
 
     return f"""<!doctype html>
@@ -408,11 +429,27 @@ def render(locales, locale, page, home_content, previews):
 
 
 def write_sitemap(output, locales, previews):
-    sitemap = Element("urlset", {"xmlns": SITEMAP_NS, "xmlns:image": IMAGE_SITEMAP_NS})
+    sitemap = Element("urlset", {
+        "xmlns": SITEMAP_NS,
+        "xmlns:image": IMAGE_SITEMAP_NS,
+        "xmlns:video": VIDEO_SITEMAP_NS,
+    })
     for code in locales:
         for page in PAGES:
             entry = SubElement(sitemap, "url")
             SubElement(entry, "loc").text = page_url(code, page)
+            if page == "home":
+                trailer = trailer_metadata(locales[code])
+                video = SubElement(entry, "video:video")
+                for field, value in {
+                    "thumbnail_loc": trailer["thumbnailUrl"],
+                    "title": trailer["name"],
+                    "description": trailer["description"],
+                    "content_loc": trailer["contentUrl"],
+                    "duration": str(TRAILER_DURATION_SECONDS),
+                    "publication_date": trailer["uploadDate"],
+                }.items():
+                    SubElement(video, f"video:{field}").text = value
             if code == "en" and page == "home":
                 for theme in previews["themes"]:
                     for appearance in APPEARANCES:

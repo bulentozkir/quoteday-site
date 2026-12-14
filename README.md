@@ -98,6 +98,11 @@ The trailer is approximately 1.0 MB, down from 8.0 MB. The tests enforce a
 Numeric price callouts are removed from the intro, feature banners, and closing
 card. The poster uses the same price-free footage; the soundtrack is retained.
 Price-free asset filenames prevent browsers from reusing older priced media.
+Each homepage describes the trailer with `VideoObject` structured data, and the
+sitemap includes its localized title, description, thumbnail, and video URL.
+The metadata records the actual 26-second duration and first successful
+publication on December 13, 2026. When replacing the trailer, keep its filenames,
+duration, and publication date in `build.py` aligned with the published asset.
 
 To regenerate, first render the app's price-free master, then encode the web
 assets. Run these commands from this repository with the app renderer's Python
@@ -115,14 +120,20 @@ Translate the `trailer` heading in `locales.json` when adding a site language.
 
 GitHub Pages uses **GitHub Actions** as its source. The workflow builds and publishes the site on pushes to `main`.
 The build generates canonical URLs, language alternates, and a [sitemap](https://bulentozkir.github.io/quoteday-site/sitemap.xml)
-for all 250 pages, wallpaper previews, settings screenshots, and author portraits. Every page includes
+for all 250 pages, wallpaper previews, settings screenshots, author portraits, and
+the trailer on all 50 homepages. Every page includes
 localized search descriptions, Open Graph and Twitter sharing metadata, and
 robots metadata permitting large images and unrestricted text and video preview
-lengths. Homepage search and social titles identify the Windows platform.
+lengths. Homepage search and social titles reuse the localized Windows heading
+without appending duplicate platform keywords.
 Homepages include `SoftwareApplication`
 structured data with the current app version, visible settings capabilities,
-localized support URL, and the canonical Store listing as both the install link
-and application identity (`sameAs`). No unverified prices or ratings
+localized support and license URLs, trailer metadata, and the canonical Store
+listing as both the install link and application identity (`sameAs`). No unverified prices or ratings
 are generated; structured data does not guarantee a Google rich result.
-In Google Search Console, verify the site’s URL-prefix
-property and submit `sitemap.xml`.
+Verify the site's URL-prefix property in Google Search Console and Bing Webmaster
+Tools, then submit <https://bulentozkir.github.io/quoteday-site/sitemap.xml>.
+Search engines control crawling, indexing, and rich-result eligibility; publishing
+metadata does not guarantee inclusion or rankings.
+For this GitHub Pages project site, any `robots.txt` policy must be hosted at
+`https://bulentozkir.github.io/robots.txt`, not under `/quoteday-site/`.

@@ -1,6 +1,7 @@
 import json
 import unittest
 from collections import defaultdict
+from datetime import datetime
 from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
@@ -246,6 +247,22 @@ For licensing, attribution, or support inquiries, contact: Bulent Ozkir (bulento
                     for href in (source["src"], video["poster"]):
                         self.assertTrue((self.output / urljoin(current, href).removeprefix(BASE)).is_file())
 
+                    software, = page.structured_data
+                    trailer = software["video"]
+                    self.assertEqual(trailer["@type"], "VideoObject")
+                    self.assertEqual(trailer["name"], copy["trailer"])
+                    self.assertEqual(trailer["description"], copy["home"][1])
+                    self.assertLessEqual(len(trailer["name"]), 100)
+                    self.assertLessEqual(len(trailer["description"]), 2048)
+                    self.assertEqual(trailer["inLanguage"], video["lang"])
+                    public = "https://bulentozkir.github.io/quoteday-site/"
+                    for field, href in (
+                        ("contentUrl", source["src"]), ("thumbnailUrl", video["poster"]),
+                    ):
+                        self.assertEqual(trailer[field], public + urljoin(current, href).removeprefix(BASE))
+                    uploaded = datetime.fromisoformat(trailer["uploadDate"].replace("Z", "+00:00"))
+                    self.assertIsNotNone(uploaded.utcoffset())
+
     def test_trailer_assets_stay_small_and_mp4_metadata_precedes_video_data(self):
         video = self.output / "media" / "quotewall-trailer-price-free.mp4"
         poster = self.output / "media" / "quotewall-trailer-price-free-poster.webp"
@@ -284,10 +301,33 @@ For licensing, attribution, or support inquiries, contact: Bulent Ozkir (bulento
         namespaces = {
             "s": "http://www.sitemaps.org/schemas/sitemap/0.9",
             "i": "http://www.google.com/schemas/sitemap-image/1.1",
+            "v": "http://www.google.com/schemas/sitemap-video/1.1",
         }
         sitemap = parse(self.output / "sitemap.xml")
         paths = sitemap.findall("s:url/s:loc", namespaces)
         self.assertCountEqual([path.text for path in paths], canonical_urls)
+
+        video_pages = sitemap.findall("s:url[v:video]", namespaces)
+        self.assertCountEqual(
+            [page.findtext("s:loc", namespaces=namespaces) for page in video_pages],
+            [public + url(locale, "").removeprefix(BASE) for locale in self.locales],
+        )
+        for entry in video_pages:
+            location = entry.findtext("s:loc", namespaces=namespaces)
+            with self.subTest(video_page=location):
+                page = Page(self.output / location.removeprefix(public) / "index.html")
+                software, = page.structured_data
+                trailer = software["video"]
+                video, = entry.findall("v:video", namespaces)
+                for field, key in (
+                    ("title", "name"), ("description", "description"),
+                    ("thumbnail_loc", "thumbnailUrl"), ("content_loc", "contentUrl"),
+                    ("publication_date", "uploadDate"),
+                ):
+                    self.assertEqual(video.findtext(f"v:{field}", namespaces=namespaces), trailer[key])
+                duration = int(video.findtext("v:duration", namespaces=namespaces))
+                self.assertGreater(duration, 0)
+                self.assertEqual(trailer["duration"], f"PT{duration}S")
 
         image_pages = sitemap.findall("s:url[i:image]", namespaces)
         self.assertEqual([page.findtext("s:loc", namespaces=namespaces) for page in image_pages], [public])
@@ -337,7 +377,7 @@ For licensing, attribution, or support inquiries, contact: Bulent Ozkir (bulento
                     else:
                         software, = page.structured_data
                         self.assertEqual(
-                            metadata["og:title"], f'QuoteWall - {copy["home"][0]} | Windows',
+                            metadata["og:title"], f'QuoteWall - {copy["home"][0]}',
                         )
                         self.assertEqual(software["softwareVersion"], APP_VERSION)
                         self.assertNotIn(f"QuoteWall {APP_VERSION}:", "".join(page.text))
@@ -347,6 +387,7 @@ For licensing, attribution, or support inquiries, contact: Bulent Ozkir (bulento
                         self.assertEqual(software["url"], metadata["og:url"])
                         self.assertEqual(software["inLanguage"], locale)
                         self.assertEqual(software["softwareHelp"], metadata["og:url"] + "support/")
+                        self.assertEqual(software["license"], metadata["og:url"] + "license/")
                         store, = (a["href"] for a in page.tags["a"] if a.get("class") == "store-link")
                         self.assertEqual(software["installUrl"], store)
                         self.assertEqual(software["sameAs"], store)
